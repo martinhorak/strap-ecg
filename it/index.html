@@ -129,7 +129,12 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .stats.in .low strong{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.95rem;color:var(--red-d);margin-bottom:14px}
-.ai-k{color:oklch(55% .2 300)}
+.ai-badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:8px 18px 8px 14px;border-radius:999px;background:oklch(62% .2 305/.12);font-weight:700;font-size:1.05rem;letter-spacing:-.005em}
+.ai-badge svg{width:22px;height:22px;flex:none}
+.ai-badge span{background:linear-gradient(90deg,#a23bd8,#5b4ee6);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] .ai-badge{background:oklch(62% .2 305/.22)}
+:root[data-theme=dark] .ai-badge span{background-image:linear-gradient(90deg,#d08bff,#9d95ff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ai-badge{background:oklch(62% .2 305/.22)}:root:not([data-theme=light]) .ai-badge span{background-image:linear-gradient(90deg,#d08bff,#9d95ff)}}
 .pulse{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 oklch(56% .2 22/.5);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px oklch(56% .2 22/0)}100%{box-shadow:0 0 0 0 oklch(56% .2 22/0)}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
@@ -286,7 +291,7 @@ footer .links a{color:var(--ink2)}
 
 <section id="ai" class="ai">
  <div class="ai-text">
-  <p class="kicker ai-k"><span aria-hidden="true">✦</span> Controllo del ritmo con IA</p>
+  <p class="ai-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aig" x1="0" x2="1"><stop offset="0" stop-color="#a23bd8"/><stop offset="1" stop-color="#5b4ee6"/></linearGradient></defs><path fill="url(#aig)" d="M10 3.5l1.6 4.4a3 3 0 0 0 1.8 1.8l4.4 1.6-4.4 1.6a3 3 0 0 0-1.8 1.8L10 19.1l-1.6-4.4a3 3 0 0 0-1.8-1.8L2.2 11.3l4.4-1.6a3 3 0 0 0 1.8-1.8zM18.5 1.5l.7 1.9a1.3 1.3 0 0 0 .8.8l1.9.7-1.9.7a1.3 1.3 0 0 0-.8.8l-.7 1.9-.7-1.9a1.3 1.3 0 0 0-.8-.8L15.1 4.9l1.9-.7a1.3 1.3 0 0 0 .8-.8zM18.5 15l.6 1.6a1 1 0 0 0 .6.6l1.6.6-1.6.6a1 1 0 0 0-.6.6l-.6 1.6-.6-1.6a1 1 0 0 0-.6-.6l-1.6-.6 1.6-.6a1 1 0 0 0 .6-.6z"/></svg><span>Controllo del ritmo con IA</span></p>
   <h2>Un risultato che capisci a colpo d’occhio</h2>
   <p>Quattro reti neurali controllano ogni 30 secondi della registrazione direttamente sul dispositivo, insieme a un rilevatore del ritmo cardiaco. L’app definisce irregolare il ritmo solo quando entrambi concordano.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Ritmo regolare</li><li><span class="dot yellow" aria-hidden="true"></span>Piccole deviazioni – comuni anche nelle persone sane</li><li><span class="dot orange" aria-hidden="true"></span>Ritmo irregolare – mostralo a un medico</li><li><span class="dot red" aria-hidden="true"></span>Ritmo irregolare prolungato – vai presto dal medico</li></ul>
