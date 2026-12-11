@@ -6,6 +6,16 @@
 <title>Privacy Policy – Strap ECG</title>
 <meta name="description" content="How Strap ECG handles your data: everything stays on your devices, with no accounts, analytics or advertising.">
 <link rel="canonical" href="https://strapecg.app/privacy.html">
+<link rel="alternate" hreflang="en" href="https://strapecg.app/privacy.html">
+<link rel="alternate" hreflang="cs" href="https://strapecg.app/cs/privacy.html">
+<link rel="alternate" hreflang="de" href="https://strapecg.app/de/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://strapecg.app/fr/privacy.html">
+<link rel="alternate" hreflang="es" href="https://strapecg.app/es/privacy.html">
+<link rel="alternate" hreflang="it" href="https://strapecg.app/it/privacy.html">
+<link rel="alternate" hreflang="pl" href="https://strapecg.app/pl/privacy.html">
+<link rel="alternate" hreflang="nl" href="https://strapecg.app/nl/privacy.html">
+<link rel="alternate" hreflang="pt-BR" href="https://strapecg.app/pt-BR/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://strapecg.app/privacy.html">
 <meta name="theme-color" content="#fbf7f4">
 <link rel="icon" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -241,7 +251,6 @@ footer .links a{color:var(--ink2)}
 @media (max-width:760px){.theme{margin-left:auto}.lang{margin-left:0}}
 
 /* dokumenty (podpora, ochrana soukromí) – stejné bloky jako hlavní stránka */
-.docnav{display:flex!important}
 .dhero{padding-bottom:clamp(40px,6vw,72px)}
 .dhero h1{font-size:clamp(2.4rem,5vw,4rem);max-width:15ch}
 .dhero .date{color:var(--ink2);font-size:.92rem;margin-top:-.4em}
@@ -280,13 +289,15 @@ footer .links a{color:var(--ink2)}
 .policy-text .cz[open] summary::after{content:"–"}
 .policy-text .cz h3{margin-top:18px}
 @media (max-width:860px){.policy{grid-template-columns:1fr}.toc{position:static}}
+.policy-text .tnote{background:var(--us);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.92rem;margin-bottom:28px}
 </style>
 </head>
 <body class="docpage">
 <header class="top">
- <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
- <nav aria-label="Main" class="docnav"><a href="./">Home</a><a href="support.html">Support</a></nav>
+ <a class="brand" href=""><img src="assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
+ <nav aria-label="Main"><a href="#how">How it works</a><a href="#ai">AI check</a><a href="#doctor">For your doctor</a><a href="#faq">FAQ</a></nav>
  <button class="theme" type="button" aria-label="Light or dark mode" title="Light or dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+ <details class="lang"><summary aria-label="Language">English</summary><ul><li><a href="privacy.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="cs/privacy.html" hreflang="cs" lang="cs">Čeština</a></li><li><a href="de/privacy.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/privacy.html" hreflang="fr" lang="fr">Français</a></li><li><a href="es/privacy.html" hreflang="es" lang="es">Español</a></li><li><a href="it/privacy.html" hreflang="it" lang="it">Italiano</a></li><li><a href="pl/privacy.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="nl/privacy.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="pt-BR/privacy.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li></ul></details>
 </header>
 <main>
 <section class="dhero">
@@ -302,46 +313,7 @@ footer .links a{color:var(--ink2)}
 <section class="policy">
  <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#summary">Summary</a></li><li><a href="#data-stored-on-your-device">Data stored on your device</a></li><li><a href="#on-device-analysis">On-device analysis</a></li><li><a href="#icloud-sync">iCloud sync</a></li><li><a href="#bluetooth">Bluetooth</a></li><li><a href="#apple-health">Apple Health</a></li><li><a href="#sharing">Sharing</a></li><li><a href="#no-accounts-analytics-or-advertising">No accounts, analytics or advertising</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li></ol></nav>
  <div class="policy-text">
-<h2 id="summary">Summary</h2>
-<p>Strap ECG does not collect, transmit or sell any personal data. Everything you record stays on your devices and, if you keep iCloud sync on, in your own iCloud account. The developer has no access to it.</p>
-
-<h2 id="data-stored-on-your-device">Data stored on your device</h2>
-<p>ECG recordings, heart rate, RR intervals and the notes you add are stored in the app's storage on your iPhone or iPad. They are included in your device backups (iCloud or computer) according to your own backup settings. Deleting a recording removes it.</p>
-
-<h2 id="on-device-analysis">On-device analysis</h2>
-<p>All analysis, including the AI rhythm assessment with its neural networks, runs entirely on your iPhone or iPad. Recordings are never uploaded for analysis and the models do not learn from your data.</p>
-
-<h2 id="icloud-sync">iCloud sync</h2>
-<p>If “Sync with iCloud” is on (the default; you can turn it off in the app's About screen), finished recordings and your age group setting are stored in the app's private area of your own iCloud account so they appear on your other devices signed in with the same Apple Account. This storage is provided by Apple under your iCloud terms; the developer cannot see or access it. Deleting a recording in the app deletes it from iCloud and your other devices too.</p>
-
-<h2 id="bluetooth">Bluetooth</h2>
-<p>The app uses Bluetooth only to connect to your chest strap and receive ECG and heart rate data. The identifier of the last connected strap is remembered on your device so it can reconnect automatically.</p>
-
-<h2 id="apple-health">Apple Health</h2>
-<p>If you choose “Use age and sex from the Health app”, Strap ECG asks for permission to read only your date of birth and biological sex from Apple Health. They are used on your device solely to show heart rate variability reference ranges for your age group and sex and are never shared or used for advertising; only the resulting age group and sex are kept in the app's settings (and synced via your iCloud if sync is on).</p>
-<p>If you turn on “Import ECGs from Apple Watch” (off by default), Strap ECG asks for permission to read the electrocardiograms you recorded with the ECG app on Apple Watch. Each ECG is copied into the app's storage on your device (and your own iCloud if sync is on), analysed on your device and shown among your recordings together with the watch's own classification. It is never sent to the developer. Turning the option off stops importing.</p>
-<p>If you turn on “Save to Apple Health” (off by default), Strap ECG writes heart rate (one value per minute), heart rate variability (SDNN) and beat-to-beat intervals from your recordings to Apple Health on your device. The ECG waveform itself is not written. The data stays in Apple Health under your control and is not sent to the developer. You can revoke read or write access at any time in Settings → Health → Data Access &amp; Devices, and delete the saved data in the Health app.</p>
-
-<h2 id="sharing">Sharing</h2>
-<p>Data leaves your device only when you explicitly export a recording (PDF, CSV or EDF) and choose where to send it using the iOS share sheet. The developer never receives these files.</p>
-
-<h2 id="no-accounts-analytics-or-advertising">No accounts, analytics or advertising</h2>
-<p>The app has no user accounts, no servers, no analytics or tracking SDKs and no advertising.</p>
-
-<h2 id="children">Children</h2>
-<p>The app does not knowingly collect any information from anyone, including children.</p>
-
-<h2 id="changes">Changes</h2>
-<p>If this policy changes, the updated version will be published on this page.</p>
-
-<h2 id="contact">Contact</h2>
-<p>Questions: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
-
-  <details class="cz" lang="cs"><summary>Česká verze</summary>
-<h3>Zásady ochrany soukromí – Strap ECG</h3>
-<p>Aplikace Strap ECG neshromažďuje, neodesílá ani neprodává žádné osobní údaje. Záznamy EKG, tepová frekvence, RR intervaly a poznámky se ukládají ve vašem iPhonu či iPadu (a v zálohách podle vašeho nastavení). Pokud je zapnutá „Synchronizace přes iCloud“ (výchozí, lze ji vypnout v obrazovce O aplikaci), dokončené záznamy a nastavená věková skupina se ukládají i do soukromé části vašeho iCloudu, aby se objevily na dalších zařízeních se stejným Apple účtem; vývojář k nim nemá přístup. Smazání záznamu v aplikaci ho smaže i z iCloudu a ostatních zařízení. Bluetooth slouží jen k připojení hrudního pásu. Veškerá analýza včetně hodnocení rytmu umělou inteligencí (neuronovými sítěmi) probíhá přímo ve vašem iPhonu nebo iPadu; záznamy se k analýze nikam neodesílají a modely se z vašich dat neučí. Pokud zvolíte „Použít věk a pohlaví z aplikace Zdraví“, aplikace z Apple Zdraví přečte pouze datum narození a biologické pohlaví, a to jen kvůli zobrazení rozmezí HRV pro váš věk a pohlaví; nikam je neodesílá. Pokud zapnete „Importovat EKG z Apple Watch“ (ve výchozím stavu vypnuto), aplikace požádá o přístup k elektrokardiogramům nahraným aplikací EKG na Apple Watch. Každé EKG zkopíruje do svého úložiště ve vašem zařízení (a do vašeho iCloudu, je-li zapnutá synchronizace), vyhodnotí ho přímo v zařízení a zobrazí mezi záznamy spolu s klasifikací hodinek; vývojáři se nikdy neodesílá. Vypnutím volby import skončí. Pokud zapnete „Ukládat do Zdraví“ (ve výchozím stavu vypnuto), aplikace zapíše do Apple Zdraví ve vašem zařízení tepovou frekvenci (jednu hodnotu za minutu), variabilitu srdečního rytmu (SDNN) a intervaly mezi stahy z vašich záznamů; samotná křivka EKG se nezapisuje. Data zůstávají v aplikaci Zdraví pod vaší kontrolou a vývojáři se neodesílají. Přístup lze kdykoli odebrat v Nastavení → Zdraví → Přístup k datům a zařízení a uložená data smazat v aplikaci Zdraví. Data opouštějí zařízení pouze tehdy, když záznam sami exportujete a sdílíte. Aplikace nemá účty, servery, analytiku ani reklamy.</p>
-
-  </details>
+<h2 id="summary">Summary</h2><p>Strap ECG does not collect, transmit or sell any personal data. Everything you record stays on your devices and, if you keep iCloud sync on, in your own iCloud account. The developer has no access to it.</p><h2 id="data-stored-on-your-device">Data stored on your device</h2><p>ECG recordings, heart rate, RR intervals and the notes you add are stored in the app's storage on your iPhone or iPad. They are included in your device backups (iCloud or computer) according to your own backup settings. Deleting a recording removes it.</p><h2 id="on-device-analysis">On-device analysis</h2><p>All analysis, including the AI rhythm assessment with its neural networks, runs entirely on your iPhone or iPad. Recordings are never uploaded for analysis and the models do not learn from your data.</p><h2 id="icloud-sync">iCloud sync</h2><p>If “Sync with iCloud” is on (the default; you can turn it off in the app's About screen), finished recordings and your age group setting are stored in the app's private area of your own iCloud account so they appear on your other devices signed in with the same Apple Account. This storage is provided by Apple under your iCloud terms; the developer cannot see or access it. Deleting a recording in the app deletes it from iCloud and your other devices too.</p><h2 id="bluetooth">Bluetooth</h2><p>The app uses Bluetooth only to connect to your chest strap and receive ECG and heart rate data. The identifier of the last connected strap is remembered on your device so it can reconnect automatically.</p><h2 id="apple-health">Apple Health</h2><p>If you choose “Use age and sex from the Health app”, Strap ECG asks for permission to read only your date of birth and biological sex from Apple Health. They are used on your device solely to show heart rate variability reference ranges for your age group and sex and are never shared or used for advertising; only the resulting age group and sex are kept in the app's settings (and synced via your iCloud if sync is on).</p><p>If you turn on “Import ECGs from Apple Watch” (off by default), Strap ECG asks for permission to read the electrocardiograms you recorded with the ECG app on Apple Watch. Each ECG is copied into the app's storage on your device (and your own iCloud if sync is on), analysed on your device and shown among your recordings together with the watch's own classification. It is never sent to the developer. Turning the option off stops importing.</p><p>If you turn on “Save to Apple Health” (off by default), Strap ECG writes heart rate (one value per minute), heart rate variability (SDNN) and beat-to-beat intervals from your recordings to Apple Health on your device. The ECG waveform itself is not written. The data stays in Apple Health under your control and is not sent to the developer. You can revoke read or write access at any time in Settings → Health → Data Access &amp; Devices, and delete the saved data in the Health app.</p><h2 id="sharing">Sharing</h2><p>Data leaves your device only when you explicitly export a recording (PDF, CSV or EDF) and choose where to send it using the iOS share sheet. The developer never receives these files.</p><h2 id="no-accounts-analytics-or-advertising">No accounts, analytics or advertising</h2><p>The app has no user accounts, no servers, no analytics or tracking SDKs and no advertising.</p><h2 id="children">Children</h2><p>The app does not knowingly collect any information from anyone, including children.</p><h2 id="changes">Changes</h2><p>If this policy changes, the updated version will be published on this page.</p><h2 id="contact">Contact</h2><p>Questions: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
  </div>
 </section>
 <section class="final">
