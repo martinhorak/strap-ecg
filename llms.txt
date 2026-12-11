@@ -1,0 +1,27 @@
+# Strap ECG
+
+> Strap ECG is an iPhone and iPad app that turns a Polar H10 chest strap into a single-lead ECG recorder. On-device AI checks the heart rhythm every 30 seconds – in real time while you record – and the app exports a PDF report for your doctor. One-time purchase, no subscription, no account. Not a medical device.
+
+## Key facts
+
+- Platform: iPhone and iPad (iOS/iPadOS 17 or later). Requires a Polar H10 chest strap (other straps only send heart rate, not the ECG signal).
+- Signal: real single-lead ECG at 130 Hz from the Polar H10, recorded for seconds up to a whole night; recording continues with the screen locked.
+- AI rhythm check: four neural networks classify every 30 seconds as regular rhythm, irregular rhythm or too noisy, combined with a beat-interval rhythm detector. A rhythm is flagged as irregular only when both methods agree.
+- Real-time alerts: while recording, the AI runs continuously; an irregular rhythm (orange or red result) triggers a notification and an in-app warning, also with the phone locked.
+- Result: one traffic-light verdict per recording – green (regular), yellow (minor deviations), orange (irregular rhythm – show a doctor), red (longer irregular rhythm – see a doctor soon) – plus findings: irregular rhythm, long pauses, early beats, brief irregular moments, heart rate and HRV (RMSSD, SDNN, pNN50) with age- and sex-specific ranges.
+- Tested accuracy: 98% of 30-second segments with atrial fibrillation recognised; 110 of 113 patients with atrial fibrillation flagged; 0 false alarms in 437 hours of healthy hearts. Tested on 2,656 hours of ECG from 172 people in four cardiologist-annotated PhysioNet databases (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm), resampled to 130 Hz like the Polar H10.
+- Export: PDF in standard ECG-paper layout (25 mm/s, 10 mm/mV) with the result and markers, EDF+ for EDFbrowser/Kubios, CSV with raw samples and RR intervals.
+- Apple Watch: optionally imports and analyses ECGs recorded with the ECG app on Apple Watch (from Apple Health).
+- Privacy: all analysis runs on the device; no accounts, servers, analytics or advertising. Optional sync via the user's own iCloud.
+- Price: one-time purchase on the App Store (US$9.99 in the United States; local prices elsewhere). No subscription or in-app purchases.
+- Languages: English, Czech, German, French, Spanish, Italian, Polish, Dutch, Portuguese (Brazil).
+- Medical status: not a medical device; it does not diagnose. The irregular-rhythm pattern most often corresponds to atrial fibrillation, which only a doctor can confirm.
+
+## Links
+
+- [Website (English)](https://strapecg.app/)
+- [App Store](https://apps.apple.com/app/id6844104440)
+- [Support](https://strapecg.app/support.html)
+- [Privacy Policy](https://strapecg.app/privacy.html)
+- Other languages: [Čeština](https://strapecg.app/cs/), [Deutsch](https://strapecg.app/de/), [Français](https://strapecg.app/fr/), [Español](https://strapecg.app/es/), [Italiano](https://strapecg.app/it/), [Polski](https://strapecg.app/pl/), [Nederlands](https://strapecg.app/nl/), [Português (Brasil)](https://strapecg.app/pt-BR/)
+- Contact: support@strapecg.app
