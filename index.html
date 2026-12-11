@@ -123,7 +123,7 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .ring circle{fill:none;stroke-width:11;stroke-linecap:round}
 .ring .track{stroke:var(--grid2)}
 .ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
-.stats.in .arc{stroke-dashoffset:13.07}
+.stats.in .arc{stroke-dashoffset:6.86}
 .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
 .low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
 .stats.in .low strong{opacity:1;transform:none}
@@ -312,7 +312,7 @@ footer .links a{color:var(--ink2)}
   <p>Four neural networks check every 30 seconds of the recording on your device, together with a heart-rhythm detector. Only when both agree does the app call the rhythm irregular.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Regular rhythm</li><li><span class="dot yellow" aria-hidden="true"></span>Minor deviations – common even in healthy people</li><li><span class="dot orange" aria-hidden="true"></span>Irregular rhythm – show it to a doctor</li><li><span class="dot red" aria-hidden="true"></span>Longer irregular rhythm – see a doctor soon</li></ul>
   <div class="stats reveal">
-   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="97">97&nbsp;%</strong></span><figcaption>of recordings with atrial fibrillation flagged (110 of 113)</figcaption></figure>
+   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="97.9" data-sep=".">97.9&nbsp;%</strong></span><figcaption>of 30-second segments with atrial fibrillation recognized – and 110 of 113 patients with AF flagged</figcaption></figure>
    <figure class="low"><strong>0</strong><figcaption>false alarms in 437 hours of healthy hearts</figcaption></figure>
   </div>
   <p class="foot">Tested on 2,656 hours of ECG from 172 people in four cardiologist-annotated databases (MIT-BIH AF, Long-Term AF, MIT-BIH Arrhythmia and Normal Sinus Rhythm), converted to 130 Hz like the Polar H10. The assessment is information, not a diagnosis.</p>
@@ -387,7 +387,7 @@ const reveal=(el,cb)=>{if(!('IntersectionObserver' in window)){el.classList.add(
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('in');cb&&cb();o.disconnect()}}),{threshold:.45}).observe(el)};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.stats.reveal').forEach(el=>reveal(el,()=>{if(still)return;const n=el.querySelector('.num'),to=+n.dataset.to,t0=performance.now(),d=1600;
- const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));n.innerHTML=v+'&nbsp;%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
+ const step=t=>{const k=Math.min(1,(t-t0)/d),v=(to*(1-Math.pow(1-k,3))).toFixed(1).replace('.',n.dataset.sep);n.innerHTML=v+'&nbsp;%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
 document.querySelectorAll('.privacy').forEach(el=>{if(!('IntersectionObserver' in window)){el.classList.add('in');return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('in');o.disconnect()}}),{threshold:.5}).observe(el)});
 </script>
