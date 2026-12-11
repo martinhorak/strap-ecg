@@ -118,13 +118,13 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .stats{display:flex;gap:40px;flex-wrap:wrap;align-items:center;margin:36px 0 16px}
 .stats figure{margin:0;display:grid;justify-items:center;text-align:center;max-width:210px}
 .stats figcaption{color:var(--ink2);font-size:.92rem;line-height:1.35;margin-top:10px}
-.ring{position:relative}
-.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring .dial{position:relative;display:block;width:150px;height:150px}
+.ring svg{display:block;width:150px;height:150px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:11;stroke-linecap:round}
 .ring .track{stroke:var(--grid2)}
 .ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
 .stats.in .arc{stroke-dashoffset:13.07}
-.ring .num{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:150px;display:grid;place-items:center;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
+.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
 .low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--orange);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
 .stats.in .low strong{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
@@ -291,7 +291,7 @@ footer .links a{color:var(--ink2)}
   <p>Vier neurale netwerken controleren elke 30 seconden van de opname direct op je apparaat, samen met een hartritmedetector. Alleen als beide het eens zijn, noemt de app het ritme onregelmatig.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Regelmatig ritme</li><li><span class="dot yellow" aria-hidden="true"></span>Kleine afwijkingen – ook bij gezonde mensen gebruikelijk</li><li><span class="dot orange" aria-hidden="true"></span>Onregelmatig ritme – laat het een arts zien</li><li><span class="dot red" aria-hidden="true"></span>Langer onregelmatig ritme – ga snel naar een arts</li></ul>
   <div class="stats reveal">
-   <figure class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="96">96&nbsp;%</strong><figcaption>van de lange testopnames met onregelmatig ritme herkend</figcaption></figure>
+   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="96">96&nbsp;%</strong></span><figcaption>van de testopnames met onregelmatig ritme herkend</figcaption></figure>
    <figure class="low"><strong>&lt;&nbsp;1&nbsp;%</strong><figcaption>valse alarmen</figcaption></figure>
   </div>
   <p class="foot">Getest op 23 lange opnames die door cardiologen zijn geannoteerd (MIT-BIH), omgezet naar 130 Hz zoals bij de Polar H10. De beoordeling is informatie, geen diagnose.</p>
