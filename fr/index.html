@@ -155,6 +155,22 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .phone{border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 30px 60px -24px oklch(20% .03 20/.45);max-width:330px;margin:0 auto;width:100%}
 @media (max-width:860px){.ai{grid-template-columns:1fr}.ai .phone{max-width:280px}}
 
+/* na co upozorní */
+.flags .lead{color:var(--ink2);max-width:60ch}
+.flag-list{list-style:none;padding:0;margin:36px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}
+.flag-list li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.flag-list h3{margin:2px 0 4px;font-size:1.08rem}
+.flag-list p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.5}
+.ficon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
+.ficon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ficon.orange{color:oklch(66% .18 55);background:oklch(72% .17 55/.14)}
+.ficon.yellow{color:oklch(70% .15 85);background:oklch(82% .16 90/.18)}
+.ficon.teal{color:oklch(62% .11 200);background:oklch(70% .11 200/.15)}
+.ficon.gray{color:var(--ink2);background:oklch(60% .01 20/.12)}
+.ficon.teal circle{fill:currentColor;stroke:none}
+.flags .foot{font-size:.88rem;color:var(--ink2);max-width:70ch}
+@media (max-width:760px){.flag-list{grid-template-columns:1fr}}
+
 /* lékař */
 .doctor{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center}
 .pdf{position:relative;aspect-ratio:1.25}
@@ -302,6 +318,13 @@ footer .links a{color:var(--ink2)}
   <p class="foot">Testé sur 234 heures d’ECG de 23 patients – environ 28 000 segments de 30 secondes, dont 93 heures de rythme irrégulier – annotés par des cardiologues (MIT-BIH) et convertis à 130 Hz comme le Polar H10. L’évaluation est une information, pas un diagnostic.</p>
  </div>
  <img class="phone" src="../assets/fr/rhythm.jpg" alt="Graphique du rythme d’un enregistrement régulier : un nuage étroit et allongé le long de la diagonale" width="620" height="1347" loading="lazy">
+</section>
+
+<section id="flags" class="flags">
+ <h2>Ce que Strap ECG peut signaler</h2>
+ <p class="lead">Chaque résultat ouvre l’endroit exact du tracé, avec une explication claire.</p>
+ <ul class="flag-list"><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,12 6,12 8.5,7 11.5,17.5 14.5,4 16.5,12 22,12"/></svg></span><div><h3>Rythme irrégulier</h3><p>Les intervalles entre battements varient au hasard pendant un certain temps, et l’IA comme le détecteur de rythme sont d’accord. Ce profil correspond le plus souvent à une fibrillation auriculaire – seul un médecin peut le confirmer.</p></div></li><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="10" y1="8.5" x2="10" y2="15.5"/><line x1="14" y1="8.5" x2="14" y2="15.5"/></svg></span><div><h3>Longues pauses entre les battements</h3><p>Plus de 2 secondes sans battement. Cela peut être anodin ou un trouble de la conduction à montrer à un médecin.</p></div></li><li><span class="ficon yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><polyline points="12.8,9.5 10.8,12.6 13.2,12.6 11.2,15.7"/></svg></span><div><h3>Battements précoces</h3><p>Un battement qui arrive nettement plus tôt que prévu, suivi d’une courte pause – généralement des extrasystoles bénignes.</p></div></li><li><span class="ficon yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1.7-4.5 3.3-4.5 5 0s3.3 4.5 5 0 3.3-4.5 5 0 3.3 4.5 5 0"/></svg></span><div><h3>Brèves irrégularités</h3><p>Courts passages de rythme inégal, le plus souvent l’accélération et le ralentissement naturels avec la respiration.</p></div></li><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20s-7-4.3-7-9.4A4 4 0 0 1 11 8a4 4 0 0 1 4.5-1.6"/><polyline points="16,13 19,10 22,13"/><line x1="19" y1="10" x2="19" y2="19"/></svg></span><div><h3>Fréquence cardiaque trop haute ou trop basse</h3><p>Moyenne, minute la plus lente et la plus rapide comparées aux valeurs habituelles – une fréquence au repos supérieure à 100/min est mise en évidence.</p></div></li><li><span class="ficon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="16" r="1.4"/><circle cx="10" cy="12.5" r="1.4"/><circle cx="13" cy="13.5" r="1.4"/><circle cx="15.5" cy="9" r="1.4"/><circle cx="18" cy="6.5" r="1.4"/><polyline points="3,3 3,21 21,21"/></svg></span><div><h3>HRV comparée à votre âge</h3><p>RMSSD, SDNN et pNN50 avec les plages habituelles pour votre tranche d’âge et votre sexe.</p></div></li><li><span class="ficon gray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.5 18.5a9.2 9.2 0 0 1 0-13M18.5 5.5a9.2 9.2 0 0 1 0 13"/><line x1="4" y1="4" x2="20" y2="20"/></svg></span><div><h3>Signal faible</h3><p>Les passages perturbés par les mouvements ou une ceinture sèche sont signalés, pour savoir à quels résultats se fier moins.</p></div></li></ul>
+ <p class="foot">L’IA recherche un rythme irrégulier et des parasites toutes les 30 secondes ; les pauses, battements précoces, la fréquence cardiaque et la HRV proviennent de l’analyse battement par battement.</p>
 </section>
 
 <section id="doctor" class="doctor">

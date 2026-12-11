@@ -155,6 +155,22 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .phone{border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 30px 60px -24px oklch(20% .03 20/.45);max-width:330px;margin:0 auto;width:100%}
 @media (max-width:860px){.ai{grid-template-columns:1fr}.ai .phone{max-width:280px}}
 
+/* na co upozorní */
+.flags .lead{color:var(--ink2);max-width:60ch}
+.flag-list{list-style:none;padding:0;margin:36px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}
+.flag-list li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.flag-list h3{margin:2px 0 4px;font-size:1.08rem}
+.flag-list p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.5}
+.ficon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
+.ficon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ficon.orange{color:oklch(66% .18 55);background:oklch(72% .17 55/.14)}
+.ficon.yellow{color:oklch(70% .15 85);background:oklch(82% .16 90/.18)}
+.ficon.teal{color:oklch(62% .11 200);background:oklch(70% .11 200/.15)}
+.ficon.gray{color:var(--ink2);background:oklch(60% .01 20/.12)}
+.ficon.teal circle{fill:currentColor;stroke:none}
+.flags .foot{font-size:.88rem;color:var(--ink2);max-width:70ch}
+@media (max-width:760px){.flag-list{grid-template-columns:1fr}}
+
 /* lékař */
 .doctor{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center}
 .pdf{position:relative;aspect-ratio:1.25}
@@ -302,6 +318,13 @@ footer .links a{color:var(--ink2)}
   <p class="foot">Getestet mit 234 Stunden EKG von 23 Patienten – rund 28.000 Abschnitte à 30 Sekunden, davon 93 Stunden mit unregelmäßigem Rhythmus –, von Kardiologen annotiert (MIT-BIH) und auf 130 Hz umgerechnet wie beim Polar H10. Die Bewertung ist eine Information, keine Diagnose.</p>
  </div>
  <img class="phone" src="../assets/de/rhythm.jpg" alt="Rhythmusdiagramm einer regelmäßigen Aufnahme: eine schmale, längliche Wolke entlang der Diagonale" width="620" height="1347" loading="lazy">
+</section>
+
+<section id="flags" class="flags">
+ <h2>Worauf Strap ECG dich hinweist</h2>
+ <p class="lead">Jeder Befund öffnet die genaue Stelle in der Kurve – verständlich erklärt.</p>
+ <ul class="flag-list"><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,12 6,12 8.5,7 11.5,17.5 14.5,4 16.5,12 22,12"/></svg></span><div><h3>Unregelmäßiger Rhythmus</h3><p>Die Abstände zwischen den Schlägen schwanken längere Zeit zufällig, und KI und Rhythmusdetektor sind sich einig. Dieses Muster entspricht am häufigsten Vorhofflimmern – nur ein Arzt kann das bestätigen.</p></div></li><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="10" y1="8.5" x2="10" y2="15.5"/><line x1="14" y1="8.5" x2="14" y2="15.5"/></svg></span><div><h3>Lange Pausen zwischen Schlägen</h3><p>Mehr als 2 Sekunden ohne Herzschlag. Das kann harmlos sein oder eine Leitungsstörung, die du einem Arzt zeigen solltest.</p></div></li><li><span class="ficon yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><polyline points="12.8,9.5 10.8,12.6 13.2,12.6 11.2,15.7"/></svg></span><div><h3>Frühe Schläge</h3><p>Ein Schlag, der deutlich früher als erwartet kommt, gefolgt von einer kurzen Pause – meist harmlose Extrasystolen.</p></div></li><li><span class="ficon yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1.7-4.5 3.3-4.5 5 0s3.3 4.5 5 0 3.3-4.5 5 0 3.3 4.5 5 0"/></svg></span><div><h3>Kurze Unregelmäßigkeiten</h3><p>Kurze Abschnitte mit ungleichmäßigem Rhythmus, meist das natürliche Schneller- und Langsamerwerden mit der Atmung.</p></div></li><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20s-7-4.3-7-9.4A4 4 0 0 1 11 8a4 4 0 0 1 4.5-1.6"/><polyline points="16,13 19,10 22,13"/><line x1="19" y1="10" x2="19" y2="19"/></svg></span><div><h3>Zu hohe oder niedrige Herzfrequenz</h3><p>Durchschnitt, langsamste und schnellste Minute im Vergleich mit typischen Werten – ein Ruhepuls über 100/min wird hervorgehoben.</p></div></li><li><span class="ficon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="16" r="1.4"/><circle cx="10" cy="12.5" r="1.4"/><circle cx="13" cy="13.5" r="1.4"/><circle cx="15.5" cy="9" r="1.4"/><circle cx="18" cy="6.5" r="1.4"/><polyline points="3,3 3,21 21,21"/></svg></span><div><h3>HRV im Altersvergleich</h3><p>RMSSD, SDNN und pNN50 mit typischen Bereichen für deine Altersgruppe und dein Geschlecht.</p></div></li><li><span class="ficon gray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.5 18.5a9.2 9.2 0 0 1 0-13M18.5 5.5a9.2 9.2 0 0 1 0 13"/><line x1="4" y1="4" x2="20" y2="20"/></svg></span><div><h3>Schwaches Signal</h3><p>Abschnitte, die durch Bewegung oder einen trockenen Gurt gestört sind, werden markiert – so weißt du, welchen Befunden du weniger trauen solltest.</p></div></li></ul>
+ <p class="foot">Die KI sucht alle 30 Sekunden nach unregelmäßigem Rhythmus und Störungen; Pausen, frühe Schläge, Herzfrequenz und HRV stammen aus der Analyse der einzelnen Schläge.</p>
 </section>
 
 <section id="doctor" class="doctor">

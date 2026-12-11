@@ -155,6 +155,22 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .phone{border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 30px 60px -24px oklch(20% .03 20/.45);max-width:330px;margin:0 auto;width:100%}
 @media (max-width:860px){.ai{grid-template-columns:1fr}.ai .phone{max-width:280px}}
 
+/* na co upozorní */
+.flags .lead{color:var(--ink2);max-width:60ch}
+.flag-list{list-style:none;padding:0;margin:36px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}
+.flag-list li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.flag-list h3{margin:2px 0 4px;font-size:1.08rem}
+.flag-list p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.5}
+.ficon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
+.ficon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ficon.orange{color:oklch(66% .18 55);background:oklch(72% .17 55/.14)}
+.ficon.yellow{color:oklch(70% .15 85);background:oklch(82% .16 90/.18)}
+.ficon.teal{color:oklch(62% .11 200);background:oklch(70% .11 200/.15)}
+.ficon.gray{color:var(--ink2);background:oklch(60% .01 20/.12)}
+.ficon.teal circle{fill:currentColor;stroke:none}
+.flags .foot{font-size:.88rem;color:var(--ink2);max-width:70ch}
+@media (max-width:760px){.flag-list{grid-template-columns:1fr}}
+
 /* lékař */
 .doctor{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center}
 .pdf{position:relative;aspect-ratio:1.25}
@@ -302,6 +318,13 @@ footer .links a{color:var(--ink2)}
   <p class="foot">Ověřeno na 234 hodinách EKG od 23 pacientů – zhruba 28 000 třicetisekundových úseků, z toho 93 hodin s nepravidelným rytmem – označených kardiology (MIT-BIH) a převedených na 130 Hz jako u Polar H10. Hodnocení je informace, ne diagnóza.</p>
  </div>
  <img class="phone" src="../assets/cs/rhythm.jpg" alt="Graf rytmu pravidelného záznamu: úzký protáhlý obláček podél úhlopříčky" width="620" height="1347" loading="lazy">
+</section>
+
+<section id="flags" class="flags">
+ <h2>Na co vás Strap ECG upozorní</h2>
+ <p class="lead">Každý nález otevře přesné místo v křivce a vysvětlí ho srozumitelně.</p>
+ <ul class="flag-list"><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,12 6,12 8.5,7 11.5,17.5 14.5,4 16.5,12 22,12"/></svg></span><div><h3>Nepravidelný rytmus</h3><p>Intervaly mezi stahy delší dobu nahodile kolísají a AI i detektor rytmu se shodují. Tento vzor nejčastěji odpovídá fibrilaci síní – potvrdit ji může jen lékař.</p></div></li><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="10" y1="8.5" x2="10" y2="15.5"/><line x1="14" y1="8.5" x2="14" y2="15.5"/></svg></span><div><h3>Dlouhé pauzy mezi stahy</h3><p>Víc než 2 sekundy bez úderu srdce. Může jít o neškodnou pauzu i o poruchu vedení, kterou stojí za to ukázat lékaři.</p></div></li><li><span class="ficon yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><polyline points="12.8,9.5 10.8,12.6 13.2,12.6 11.2,15.7"/></svg></span><div><h3>Časné stahy</h3><p>Stah, který přijde zřetelně dřív, než by měl, a po něm krátká pauza – obvykle neškodné předčasné stahy (extrasystoly).</p></div></li><li><span class="ficon yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1.7-4.5 3.3-4.5 5 0s3.3 4.5 5 0 3.3-4.5 5 0 3.3 4.5 5 0"/></svg></span><div><h3>Krátké nepravidelnosti</h3><p>Krátké úseky nerovnoměrného rytmu, většinou přirozené zrychlování a zpomalování tepu s dechem.</p></div></li><li><span class="ficon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20s-7-4.3-7-9.4A4 4 0 0 1 11 8a4 4 0 0 1 4.5-1.6"/><polyline points="16,13 19,10 22,13"/><line x1="19" y1="10" x2="19" y2="19"/></svg></span><div><h3>Příliš rychlý nebo pomalý tep</h3><p>Průměr, nejpomalejší a nejrychlejší minuta ve srovnání s typickými hodnotami – klidový tep nad 100/min se zvýrazní.</p></div></li><li><span class="ficon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="16" r="1.4"/><circle cx="10" cy="12.5" r="1.4"/><circle cx="13" cy="13.5" r="1.4"/><circle cx="15.5" cy="9" r="1.4"/><circle cx="18" cy="6.5" r="1.4"/><polyline points="3,3 3,21 21,21"/></svg></span><div><h3>HRV ve srovnání s věkem</h3><p>RMSSD, SDNN a pNN50 s typickým rozmezím pro vaši věkovou skupinu a pohlaví.</p></div></li><li><span class="ficon gray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M8.3 15.7a5.2 5.2 0 0 1 0-7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.5 18.5a9.2 9.2 0 0 1 0-13M18.5 5.5a9.2 9.2 0 0 1 0 13"/><line x1="4" y1="4" x2="20" y2="20"/></svg></span><div><h3>Slabý signál</h3><p>Úseky rušené pohybem nebo suchým pásem jsou označené, abyste věděli, kterým nálezům věřit méně.</p></div></li></ul>
+ <p class="foot">AI hledá v každých 30 sekundách nepravidelný rytmus a rušení; pauzy, časné stahy, tep a HRV pocházejí z rozboru jednotlivých stahů.</p>
 </section>
 
 <section id="doctor" class="doctor">
