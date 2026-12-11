@@ -125,7 +125,7 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
 .stats.in .arc{stroke-dashoffset:13.07}
 .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
-.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--orange);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
+.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
 .stats.in .low strong{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.95rem;color:var(--red-d);margin-bottom:14px}
@@ -312,10 +312,10 @@ footer .links a{color:var(--ink2)}
   <p>Four neural networks check every 30 seconds of the recording on your device, together with a heart-rhythm detector. Only when both agree does the app call the rhythm irregular.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Regular rhythm</li><li><span class="dot yellow" aria-hidden="true"></span>Minor deviations – common even in healthy people</li><li><span class="dot orange" aria-hidden="true"></span>Irregular rhythm – show it to a doctor</li><li><span class="dot red" aria-hidden="true"></span>Longer irregular rhythm – see a doctor soon</li></ul>
   <div class="stats reveal">
-   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="96">96&nbsp;%</strong></span><figcaption>of test recordings with an irregular rhythm flagged</figcaption></figure>
-   <figure class="low"><strong>&lt;&nbsp;1&nbsp;%</strong><figcaption>false alarms</figcaption></figure>
+   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="97">97&nbsp;%</strong></span><figcaption>of recordings with atrial fibrillation flagged (110 of 113)</figcaption></figure>
+   <figure class="low"><strong>0</strong><figcaption>false alarms in 437 hours of healthy hearts</figcaption></figure>
   </div>
-  <p class="foot">Tested on 234 hours of ECG from 23 patients – about 28,000 thirty-second segments, 93 hours of them with an irregular rhythm – annotated by cardiologists (MIT-BIH) and converted to 130 Hz like the Polar H10. The assessment is information, not a diagnosis.</p>
+  <p class="foot">Tested on 2,656 hours of ECG from 172 people in four cardiologist-annotated databases (MIT-BIH AF, Long-Term AF, MIT-BIH Arrhythmia and Normal Sinus Rhythm), converted to 130 Hz like the Polar H10. The assessment is information, not a diagnosis.</p>
  </div>
  <img class="phone" src="assets/en/rhythm.jpg" alt="Rhythm graph of a regular recording: a narrow, elongated cloud along the diagonal" width="620" height="1347" loading="lazy">
 </section>

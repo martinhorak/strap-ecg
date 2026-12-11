@@ -125,7 +125,7 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
 .stats.in .arc{stroke-dashoffset:13.07}
 .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
-.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--orange);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
+.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
 .stats.in .low strong{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.95rem;color:var(--red-d);margin-bottom:14px}
@@ -312,10 +312,10 @@ footer .links a{color:var(--ink2)}
   <p>Cztery sieci neuronowe sprawdzają każde 30 sekund zapisu bezpośrednio na urządzeniu, razem z detektorem rytmu serca. Aplikacja uznaje rytm za nieregularny tylko wtedy, gdy obie metody są zgodne.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Regularny rytm</li><li><span class="dot yellow" aria-hidden="true"></span>Drobne odchylenia – częste także u zdrowych osób</li><li><span class="dot orange" aria-hidden="true"></span>Nieregularny rytm – pokaż go lekarzowi</li><li><span class="dot red" aria-hidden="true"></span>Dłuższy nieregularny rytm – nie zwlekaj z wizytą</li></ul>
   <div class="stats reveal">
-   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="96">96&nbsp;%</strong></span><figcaption>nagrań testowych z nieregularnym rytmem wykrytych</figcaption></figure>
-   <figure class="low"><strong>&lt;&nbsp;1&nbsp;%</strong><figcaption>fałszywych alarmów</figcaption></figure>
+   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="97">97&nbsp;%</strong></span><figcaption>nagrań z migotaniem przedsionków wykrytych (110 ze 113)</figcaption></figure>
+   <figure class="low"><strong>0</strong><figcaption>fałszywych alarmów w 437 godzinach zdrowego serca</figcaption></figure>
   </div>
-  <p class="foot">Przetestowano na 234 godzinach EKG od 23 pacjentów – około 28 000 odcinków 30-sekundowych, w tym 93 godziny z nieregularnym rytmem – opisanych przez kardiologów (MIT-BIH) i przeliczonych na 130 Hz jak w Polar H10. Ocena to informacja, a nie diagnoza.</p>
+  <p class="foot">Przetestowano na 2656 godzinach EKG od 172 osób z czterech baz opisanych przez kardiologów (MIT-BIH AF, Long-Term AF, MIT-BIH Arrhythmia i Normal Sinus Rhythm), przeliczonych na 130 Hz jak w Polar H10. Ocena to informacja, a nie diagnoza.</p>
  </div>
  <img class="phone" src="../assets/pl/rhythm.jpg" alt="Wykres rytmu regularnego nagrania: wąska, wydłużona chmura wzdłuż przekątnej" width="620" height="1347" loading="lazy">
 </section>

@@ -125,7 +125,7 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
 .stats.in .arc{stroke-dashoffset:13.07}
 .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
-.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--orange);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
+.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
 .stats.in .low strong{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.95rem;color:var(--red-d);margin-bottom:14px}
@@ -312,10 +312,10 @@ footer .links a{color:var(--ink2)}
   <p>Vier neuronale Netze prüfen alle 30 Sekunden der Aufnahme direkt auf deinem Gerät, zusammen mit einem Herzrhythmus-Detektor. Nur wenn beide übereinstimmen, nennt die App den Rhythmus unregelmäßig.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Regelmäßiger Rhythmus</li><li><span class="dot yellow" aria-hidden="true"></span>Kleine Abweichungen – auch bei Gesunden häufig</li><li><span class="dot orange" aria-hidden="true"></span>Unregelmäßiger Rhythmus – zeig ihn einem Arzt</li><li><span class="dot red" aria-hidden="true"></span>Längerer unregelmäßiger Rhythmus – bald zum Arzt</li></ul>
   <div class="stats reveal">
-   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="96">96&nbsp;%</strong></span><figcaption>der Testaufnahmen mit unregelmäßigem Rhythmus erkannt</figcaption></figure>
-   <figure class="low"><strong>&lt;&nbsp;1&nbsp;%</strong><figcaption>Fehlalarme</figcaption></figure>
+   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="97">97&nbsp;%</strong></span><figcaption>der Aufnahmen mit Vorhofflimmern erkannt (110 von 113)</figcaption></figure>
+   <figure class="low"><strong>0</strong><figcaption>Fehlalarme in 437 Stunden gesunder Herzen</figcaption></figure>
   </div>
-  <p class="foot">Getestet mit 234 Stunden EKG von 23 Patienten – rund 28.000 Abschnitte à 30 Sekunden, davon 93 Stunden mit unregelmäßigem Rhythmus –, von Kardiologen annotiert (MIT-BIH) und auf 130 Hz umgerechnet wie beim Polar H10. Die Bewertung ist eine Information, keine Diagnose.</p>
+  <p class="foot">Getestet mit 2.656 Stunden EKG von 172 Personen aus vier von Kardiologen annotierten Datenbanken (MIT-BIH AF, Long-Term AF, MIT-BIH Arrhythmia und Normal Sinus Rhythm), auf 130 Hz umgerechnet wie beim Polar H10. Die Bewertung ist eine Information, keine Diagnose.</p>
  </div>
  <img class="phone" src="../assets/de/rhythm.jpg" alt="Rhythmusdiagramm einer regelmäßigen Aufnahme: eine schmale, längliche Wolke entlang der Diagonale" width="620" height="1347" loading="lazy">
 </section>
