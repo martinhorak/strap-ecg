@@ -28,6 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Strap ECG", "operatingSystem": "iOS, iPadOS", "applicationCategory": "HealthApplication", "description": "Convierte tu banda Polar H10 en un ECG de una derivación en iPhone y iPad. La IA revisa tu ritmo cardíaco directamente en el dispositivo y obtienes un PDF claro para tu médico. Compra única, sin cuenta.", "url": "https://martinhorak.github.io/strap-ecg/es/", "downloadUrl": "https://apps.apple.com/app/id6844104440", "inLanguage": "es", "image": "https://martinhorak.github.io/strap-ecg/assets/icon-512.png", "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Funciona con cualquier banda de pecho?", "acceptedAnswer": {"@type": "Answer", "text": "No, solo con el Polar H10, porque puede enviar la señal de ECG sin procesar. Otras bandas solo envían la frecuencia cardíaca."}}, {"@type": "Question", "name": "¿Es Strap ECG un producto sanitario?", "acceptedAnswer": {"@type": "Answer", "text": "No. No diagnostica, trata ni previene ninguna enfermedad. Muestra lo que midió la banda y te ayuda a hablar con tu médico."}}, {"@type": "Question", "name": "¿Qué revisa exactamente la IA?", "acceptedAnswer": {"@type": "Answer", "text": "Cada 30 segundos de la grabación se clasifican en el dispositivo como ritmo regular, irregular o señal demasiado ruidosa. Un detector aparte analiza los intervalos entre latidos y el resultado combina ambos."}}, {"@type": "Question", "name": "¿Necesito una cuenta o conexión a internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo funciona en tu iPhone o iPad. La sincronización con iCloud entre tus dispositivos es opcional."}}, {"@type": "Question", "name": "¿Cuánto tiempo puedo grabar?", "acceptedAnswer": {"@type": "Answer", "text": "Desde unos segundos hasta una noche entera. La grabación continúa con la pantalla bloqueada y la Actividad en directo te permite marcar, pausar o detener."}}, {"@type": "Question", "name": "¿Qué dispositivos son compatibles?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone y iPad con iOS / iPadOS 17 o posterior. El Apple Watch (watchOS 11 o posterior) muestra los controles de grabación y los ECG de la app ECG del Apple Watch se pueden importar desde la app Salud."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Una compra única en el App Store, sin suscripción ni compras dentro de la app."}}]}</script>
+<script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 <style>:root{
  --paper:oklch(98.4% .006 40);--ink:oklch(22% .01 20);--ink2:oklch(45% .012 20);
  --red:oklch(56% .2 22);--red-d:oklch(46% .18 22);--grid:oklch(86% .06 18);--grid2:oklch(92% .035 18);
@@ -188,21 +189,37 @@ footer{max-width:var(--wrap);margin:0 auto;padding:48px 24px 64px;color:var(--in
 footer .small{font-size:.82rem}
 footer .links a{color:var(--ink2)}
 
-@media (prefers-color-scheme:dark){
- :root{--paper:oklch(17% .01 20);--ink:oklch(95% .006 40);--ink2:oklch(75% .012 30);--line:oklch(30% .012 20);
+
+:root[data-theme=dark]{--paper:oklch(17% .01 20);--ink:oklch(95% .006 40);--ink2:oklch(75% .012 30);--line:oklch(30% .012 20);
   --card:oklch(22% .012 20);--grid:oklch(38% .07 20);--grid2:oklch(28% .04 20);--red-d:oklch(72% .17 22);
   --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(26% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
-  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(17% .01 20);--band:oklch(60% .14 60/.35);--frame:#000;--shadow:oklch(0% 0 0/.6)}
- .badge.light{background:#000;color:#fff}
- .pdf img{filter:brightness(.92)}
- .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
+  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(17% .01 20);--band:oklch(60% .14 60/.35);--frame:#000;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
+:root[data-theme=dark] .badge.light{background:#000;color:#fff}
+:root[data-theme=dark] .pdf img{filter:brightness(.92)}
+:root[data-theme=dark] .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]){--paper:oklch(17% .01 20);--ink:oklch(95% .006 40);--ink2:oklch(75% .012 30);--line:oklch(30% .012 20);
+  --card:oklch(22% .012 20);--grid:oklch(38% .07 20);--grid2:oklch(28% .04 20);--red-d:oklch(72% .17 22);
+  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(26% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
+  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(17% .01 20);--band:oklch(60% .14 60/.35);--frame:#000;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
+ :root:not([data-theme=light]) .badge.light{background:#000;color:#fff}
+:root:not([data-theme=light]) .pdf img{filter:brightness(.92)}
+:root:not([data-theme=light]) .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
 }
+.theme{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink2);cursor:pointer;padding:0}
+.theme:hover{color:var(--ink)}
+.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.theme .moon{display:none}
+:root[data-theme=dark] .theme .sun{display:none}:root[data-theme=dark] .theme .moon{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:none}:root:not([data-theme=light]) .theme .moon{display:block}}
+@media (max-width:760px){.theme{margin-left:auto}.lang{margin-left:0}}
 </style>
 </head>
 <body>
 <header class="top">
  <a class="brand" href="../es/"><img src="../assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
  <nav aria-label="Main"><a href="#how">Cómo funciona</a><a href="#ai">Revisión con IA</a><a href="#doctor">Para tu médico</a><a href="#faq">Preguntas</a></nav>
+ <button class="theme" type="button" aria-label="Modo claro u oscuro" title="Modo claro u oscuro"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
  <details class="lang"><summary aria-label="Idioma">Español</summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="../it/" hreflang="it" lang="it">Italiano</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../pt-BR/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li></ul></details>
 </header>
 
@@ -288,6 +305,9 @@ footer .links a{color:var(--ink2)}
  <p class="links"><a href="../privacy.html">Política de privacidad</a> · <a href="../support.html">Soporte</a> · © 2026 Strap ECG</p>
 </footer>
 <script>
+document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement;
+ const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const next=dark?'light':'dark';r.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}});
 document.querySelectorAll('.privacy').forEach(el=>{if(!('IntersectionObserver' in window)){el.classList.add('in');return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('in');o.disconnect()}}),{threshold:.5}).observe(el)});
 </script>
