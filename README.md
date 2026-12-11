@@ -2,7 +2,7 @@
 
 Support page and privacy policy for the Strap ECG iOS app.
 
-- Support: https://martinhorak.github.io/strap-ecg/
-- Privacy Policy: https://martinhorak.github.io/strap-ecg/privacy.html
+- Support: https://strapecg.app/
+- Privacy Policy: https://strapecg.app/privacy.html
 
 Questions or problems? Open an issue.
