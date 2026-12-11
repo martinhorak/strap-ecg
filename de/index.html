@@ -123,7 +123,7 @@ section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp
 .ring circle{fill:none;stroke-width:11;stroke-linecap:round}
 .ring .track{stroke:var(--grid2)}
 .ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
-.stats.in .arc{stroke-dashoffset:6.86}
+.stats.in .arc{stroke-dashoffset:6.53}
 .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
 .low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
 .stats.in .low strong{opacity:1;transform:none}
@@ -312,7 +312,7 @@ footer .links a{color:var(--ink2)}
   <p>Vier neuronale Netze prüfen alle 30 Sekunden der Aufnahme direkt auf deinem Gerät, zusammen mit einem Herzrhythmus-Detektor. Nur wenn beide übereinstimmen, nennt die App den Rhythmus unregelmäßig.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Regelmäßiger Rhythmus</li><li><span class="dot yellow" aria-hidden="true"></span>Kleine Abweichungen – auch bei Gesunden häufig</li><li><span class="dot orange" aria-hidden="true"></span>Unregelmäßiger Rhythmus – zeig ihn einem Arzt</li><li><span class="dot red" aria-hidden="true"></span>Längerer unregelmäßiger Rhythmus – bald zum Arzt</li></ul>
   <div class="stats reveal">
-   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="97.9" data-sep=",">97,9&nbsp;%</strong></span><figcaption>der 30-Sekunden-Abschnitte mit Vorhofflimmern erkannt – und 110 von 113 Patienten mit Vorhofflimmern</figcaption></figure>
+   <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="98">98&nbsp;%</strong></span><figcaption>der 30-Sekunden-Abschnitte mit Vorhofflimmern erkannt – und 110 von 113 Patienten mit Vorhofflimmern</figcaption></figure>
    <figure class="low"><strong>0</strong><figcaption>Fehlalarme in 437 Stunden gesunder Herzen</figcaption></figure>
   </div>
   <p class="foot">Getestet mit 2.656 Stunden EKG von 172 Personen aus vier von Kardiologen annotierten Datenbanken (MIT-BIH AF, Long-Term AF, MIT-BIH Arrhythmia und Normal Sinus Rhythm), auf 130 Hz umgerechnet wie beim Polar H10. Die Bewertung ist eine Information, keine Diagnose.</p>
@@ -387,7 +387,7 @@ const reveal=(el,cb)=>{if(!('IntersectionObserver' in window)){el.classList.add(
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('in');cb&&cb();o.disconnect()}}),{threshold:.45}).observe(el)};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.stats.reveal').forEach(el=>reveal(el,()=>{if(still)return;const n=el.querySelector('.num'),to=+n.dataset.to,t0=performance.now(),d=1600;
- const step=t=>{const k=Math.min(1,(t-t0)/d),v=(to*(1-Math.pow(1-k,3))).toFixed(1).replace('.',n.dataset.sep);n.innerHTML=v+'&nbsp;%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
+ const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));n.innerHTML=v+'&nbsp;%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
 document.querySelectorAll('.privacy').forEach(el=>{if(!('IntersectionObserver' in window)){el.classList.add('in');return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('in');o.disconnect()}}),{threshold:.5}).observe(el)});
 </script>
