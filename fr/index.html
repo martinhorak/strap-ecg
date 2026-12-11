@@ -259,26 +259,47 @@ footer .links a{color:var(--ink2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:none}:root:not([data-theme=light]) .theme .moon{display:block}}
 @media (max-width:760px){.theme{margin-left:auto}.lang{margin-left:0}}
 
-/* dokumenty (podpora, ochrana soukromí) */
-.doc{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,88px) 24px 24px}
-.doc-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.doc-head h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:.3em}
-.doc-head .eyebrow{margin-bottom:10px}
-.doc-head .lead{font-size:1.18rem;color:var(--ink2);margin:0}
-.doc-head .muted{color:var(--ink2);margin:0}
-.doc-body,.doc-alt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,4vw,44px)}
-.doc-body h2,.doc-alt h2{font-size:1.45rem;margin:1.8em 0 .5em}
-.doc-body h2:first-child,.doc-alt h2:first-child{margin-top:0}
-.doc-body h3{font-size:1.06rem;margin:1.3em 0 .35em}
-.doc-body ol,.doc-body ul{padding-left:1.3em}
-.doc-body li{margin-bottom:.55em}
-.doc-body p,.doc-alt p{color:var(--ink2)}
-.doc-body b{color:var(--ink)}
-.doc-body .note{background:var(--tag-warn);border:1px solid var(--tag-warn-b);border-radius:14px;padding:14px 18px;color:var(--ink)}
-.doc-alt{margin-top:24px}
-.doc-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:36px 0 0}
-.doc-cta p{margin:0;color:var(--ink2)}
-.doc~footer{max-width:760px}
+/* dokumenty (podpora, ochrana soukromí) – stejné bloky jako hlavní stránka */
+.docnav{display:flex!important}
+.dhero{padding-bottom:clamp(40px,6vw,72px)}
+.dhero h1{font-size:clamp(2.4rem,5vw,4rem);max-width:15ch}
+.dhero .date{color:var(--ink2);font-size:.92rem;margin-top:-.4em}
+.dstrip{position:relative;overflow:hidden;height:110px;margin-top:clamp(28px,4vw,48px);border-radius:var(--radius);border:1px solid var(--line);background-color:var(--card);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:10px 10px,10px 10px,50px 50px,50px 50px}
+.dstrip .beat{position:absolute;left:0;top:50%;width:200%;height:150px;transform:translateY(-50%);animation:scroll 22s linear infinite}
+.dstrip .beat path{fill:none;stroke:var(--red);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.dstrip .beat{animation:none}}
+.dsteps{padding-top:clamp(24px,4vw,48px)}
+.steps.five{grid-template-columns:repeat(5,1fr);gap:28px}
+.steps.five h3{font-size:1.05rem}
+.steps.five p{font-size:.95rem}
+@media (max-width:980px){.steps.five{grid-template-columns:1fr 1fr}.steps.five::before{display:none}}
+@media (max-width:600px){.steps.five{grid-template-columns:1fr}}
+.docpage .faq{padding-top:0}
+.docpage .fit{padding-top:0}
+.fit-cols p{color:var(--ink2)}
+.pill{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
+.pill:hover{background:var(--red-d);color:#fff}
+.fit-cols .warncard{background:var(--tag-warn);border-color:var(--tag-warn-b)}
+.fit-cols .warncard p{color:var(--ink)}
+.dpoints{padding-top:0;padding-bottom:clamp(24px,4vw,48px)}
+.dpoints .flag-list{margin-top:0}
+.policy{display:grid;grid-template-columns:240px 1fr;gap:clamp(32px,5vw,72px);padding-top:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:88px;font-size:.92rem}
+.toc p{font-weight:700;margin-bottom:10px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;border-left:2px solid var(--line)}
+.toc a{display:block;padding-left:14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none}
+.toc a:hover{color:var(--red-d);border-left-color:var(--red)}
+.policy-text{max-width:68ch}
+.policy-text h2{font-size:1.5rem;margin:2.2em 0 .5em;scroll-margin-top:88px}
+.policy-text h2:first-child{margin-top:0}
+.policy-text p{color:var(--ink2)}
+.policy-text .cz{margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.policy-text .cz summary{cursor:pointer;font-weight:650;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between}
+.policy-text .cz summary::-webkit-details-marker{display:none}
+.policy-text .cz summary::after{content:"+";color:var(--red);font-size:1.4rem;line-height:1}
+.policy-text .cz[open] summary::after{content:"–"}
+.policy-text .cz h3{margin-top:18px}
+@media (max-width:860px){.policy{grid-template-columns:1fr}.toc{position:static}}
 </style>
 </head>
 <body>
