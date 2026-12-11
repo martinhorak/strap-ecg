@@ -221,17 +221,17 @@ footer .small{font-size:.82rem}
 footer .links a{color:var(--ink2)}
 
 
-:root[data-theme=dark]{--paper:oklch(17% .01 20);--ink:oklch(95% .006 40);--ink2:oklch(75% .012 30);--line:oklch(30% .012 20);
-  --card:oklch(22% .012 20);--grid:oklch(38% .07 20);--grid2:oklch(28% .04 20);--red-d:oklch(72% .17 22);
-  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(26% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
-  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(17% .01 20);--band:oklch(60% .14 60/.35);--frame:#000;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
+:root[data-theme=dark]{--paper:oklch(23% .012 20);--ink:oklch(95% .006 40);--ink2:oklch(78% .012 30);--line:oklch(35% .012 20);
+  --card:oklch(28% .014 20);--grid:oklch(42% .07 20);--grid2:oklch(33% .04 20);--red-d:oklch(72% .17 22);
+  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(31% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
+  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(23% .012 20);--band:oklch(60% .14 60/.35);--frame:#0b0b0c;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
 :root[data-theme=dark]:root[data-theme=dark] .pdf img{filter:brightness(.92)}
 :root[data-theme=dark] .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
 @media (prefers-color-scheme:dark){
- :root:not([data-theme=light]){--paper:oklch(17% .01 20);--ink:oklch(95% .006 40);--ink2:oklch(75% .012 30);--line:oklch(30% .012 20);
-  --card:oklch(22% .012 20);--grid:oklch(38% .07 20);--grid2:oklch(28% .04 20);--red-d:oklch(72% .17 22);
-  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(26% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
-  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(17% .01 20);--band:oklch(60% .14 60/.35);--frame:#000;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
+ :root:not([data-theme=light]){--paper:oklch(23% .012 20);--ink:oklch(95% .006 40);--ink2:oklch(78% .012 30);--line:oklch(35% .012 20);
+  --card:oklch(28% .014 20);--grid:oklch(42% .07 20);--grid2:oklch(33% .04 20);--red-d:oklch(72% .17 22);
+  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(31% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
+  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(23% .012 20);--band:oklch(60% .14 60/.35);--frame:#0b0b0c;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
  :root:not([data-theme=light]):root:not([data-theme=light]) .pdf img{filter:brightness(.92)}
 :root:not([data-theme=light]) .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
 }
@@ -299,7 +299,7 @@ footer .links a{color:var(--ink2)}
    <figure class="ring"><span class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="96">96&nbsp;%</strong></span><figcaption>of test recordings with an irregular rhythm flagged</figcaption></figure>
    <figure class="low"><strong>&lt;&nbsp;1&nbsp;%</strong><figcaption>false alarms</figcaption></figure>
   </div>
-  <p class="foot">Tested on 23 long recordings annotated by cardiologists (MIT-BIH), converted to 130 Hz like the Polar H10. The assessment is information, not a diagnosis.</p>
+  <p class="foot">Tested on 234 hours of ECG from 23 patients – about 28,000 thirty-second segments, 93 hours of them with an irregular rhythm – annotated by cardiologists (MIT-BIH) and converted to 130 Hz like the Polar H10. The assessment is information, not a diagnosis.</p>
  </div>
  <img class="phone" src="assets/en/rhythm.jpg" alt="Rhythm graph of a regular recording: a narrow, elongated cloud along the diagonal" width="620" height="1347" loading="lazy">
 </section>
