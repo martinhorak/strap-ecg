@@ -48,7 +48,7 @@ h2{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:780}
 h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
 p{text-wrap:pretty;margin:0 0 1em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-section{max-width:var(--wrap);margin:0 auto;padding:clamp(56px,9vw,120px) 24px}
+section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp(56px,9vw,120px) 24px}
 
 /* hlavička */
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:12px max(24px,calc((100vw - var(--wrap))/2 + 24px));background:color-mix(in oklch,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -115,9 +115,37 @@ section{max-width:var(--wrap);margin:0 auto;padding:clamp(56px,9vw,120px) 24px}
 .levels li{display:flex;align-items:center;gap:14px;font-weight:550}
 .dot{flex:none;width:18px;height:18px;border-radius:50%}
 .dot.green{background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.orange{background:var(--orange)}.dot.red{background:var(--crimson)}
-.stats{display:flex;gap:36px;flex-wrap:wrap;margin:32px 0 14px}
-.stats p{margin:0;max-width:220px;color:var(--ink2);font-size:.95rem;line-height:1.35}
-.stats strong{display:block;font-family:var(--display);font-size:3rem;line-height:1;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px}
+.stats{display:flex;gap:40px;flex-wrap:wrap;align-items:center;margin:36px 0 16px}
+.stats figure{margin:0;display:grid;justify-items:center;text-align:center;max-width:210px}
+.stats figcaption{color:var(--ink2);font-size:.92rem;line-height:1.35;margin-top:10px}
+.ring{position:relative}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .track{stroke:var(--grid2)}
+.ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.stats.in .arc{stroke-dashoffset:13.07}
+.ring .num{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:150px;display:grid;place-items:center;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
+.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--orange);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
+.stats.in .low strong{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.95rem;color:var(--red-d);margin-bottom:14px}
+.ai-k{color:oklch(55% .2 300)}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 oklch(56% .2 22/.5);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px oklch(56% .2 22/0)}100%{box-shadow:0 0 0 0 oklch(56% .2 22/0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.live{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:center}
+.live-text p:not(.kicker){color:var(--ink2);max-width:56ch}
+@media (max-width:860px){.live{grid-template-columns:1fr}.live .phone{max-width:280px;order:2}}
+.table-note{font-size:.85rem;color:var(--ink2);margin-top:14px}
+.fit{padding-top:0}
+.fit-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.fit-cols>div{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,36px);background:var(--card)}
+.fit ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fit li{position:relative;padding-left:32px;color:var(--ink2)}
+.fit-yes li::before{content:"";position:absolute;left:2px;top:.42em;width:15px;height:8px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+.fit-no li::before,.fit-no li::after{content:"";position:absolute;left:3px;top:.75em;width:15px;height:2.5px;background:var(--ink2);transform:rotate(45deg)}
+.fit-no li::after{transform:rotate(-45deg)}
+@media (max-width:760px){.fit-cols{grid-template-columns:1fr}}
 .foot{font-size:.85rem;color:var(--ink2);max-width:60ch}
 .phone{border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 30px 60px -24px oklch(20% .03 20/.45);max-width:330px;margin:0 auto;width:100%}
 @media (max-width:860px){.ai{grid-template-columns:1fr}.ai .phone{max-width:280px}}
@@ -162,8 +190,7 @@ thead th{font-size:.9rem;color:var(--ink2);font-weight:650}
 thead th.us{color:var(--red-d)}
 tbody th{font-weight:550}
 td:nth-child(2){background:var(--us);font-weight:600}
-td.yes span{color:var(--green);font-weight:800;font-size:1.1rem}
-td.no span{color:var(--ink2)}
+td{color:var(--ink2)}td:nth-child(2){color:var(--ink)}
 
 /* FAQ */
 .faq{max-width:820px}
@@ -248,12 +275,25 @@ footer .links a{color:var(--ink2)}
  <ol class="steps"><li><span class="n" aria-hidden="true">1</span><h3>Ponte la banda</h3><p>Tu Polar H10 envía un ECG en directo a 130 Hz. Graba un minuto o toda la noche, incluso con la pantalla bloqueada.</p></li><li><span class="n" aria-hidden="true">2</span><h3>Toca la bandera</h3><p>Marca el momento en que notas palpitaciones: en la app, en la pantalla de bloqueo o en el Apple Watch.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Mira qué pasó</h3><p>Cada grabación se analiza: ritmo, frecuencia cardíaca, HRV y los momentos que merece la pena revisar, explicados con claridad.</p></li></ol>
 </section>
 
+<section id="live" class="live">
+ <img class="phone" src="../assets/es/live.jpg" alt="ECG en directo durante la grabación" width="620" height="1347" loading="lazy">
+ <div class="live-text">
+  <p class="kicker"><span class="pulse" aria-hidden="true"></span>Análisis en tiempo real</p>
+  <h2>Análisis en tiempo real, mientras grabas</h2>
+  <p>No tienes que esperar al final. La grabación en curso muestra el análisis hasta ahora – ritmo, frecuencia cardíaca y resultado de la IA – y se actualiza cada 30 segundos. Tu frecuencia cardíaca se ve todo el tiempo en la pantalla de bloqueo y en el Apple Watch.</p>
+ </div>
+</section>
+
 <section id="ai" class="ai">
  <div class="ai-text">
+  <p class="kicker ai-k"><span aria-hidden="true">✦</span> Revisión del ritmo con IA</p>
   <h2>Un resultado que entiendes de un vistazo</h2>
   <p>Cuatro redes neuronales revisan cada 30 segundos de la grabación en tu dispositivo, junto con un detector del ritmo cardíaco. La app solo llama irregular al ritmo cuando ambos coinciden.</p>
   <ul class="levels"><li><span class="dot green" aria-hidden="true"></span>Ritmo regular</li><li><span class="dot yellow" aria-hidden="true"></span>Pequeñas desviaciones – habituales incluso en personas sanas</li><li><span class="dot orange" aria-hidden="true"></span>Ritmo irregular – enséñaselo a un médico</li><li><span class="dot red" aria-hidden="true"></span>Ritmo irregular prolongado – ve pronto al médico</li></ul>
-  <div class="stats"><p><strong>96&nbsp;%</strong>de las grabaciones largas de prueba con ritmo irregular detectadas</p><p><strong>&lt;&nbsp;1&nbsp;%</strong>de falsas alarmas</p></div>
+  <div class="stats reveal">
+   <figure class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><strong class="num" data-to="96">96&nbsp;%</strong><figcaption>de las grabaciones largas de prueba con ritmo irregular detectadas</figcaption></figure>
+   <figure class="low"><strong>&lt;&nbsp;1&nbsp;%</strong><figcaption>de falsas alarmas</figcaption></figure>
+  </div>
   <p class="foot">Probado con 23 grabaciones largas anotadas por cardiólogos (MIT-BIH), convertidas a 130 Hz como el Polar H10. La evaluación es información, no un diagnóstico.</p>
  </div>
  <img class="phone" src="../assets/es/rhythm.jpg" alt="Gráfico del ritmo de una grabación regular: una nube estrecha y alargada a lo largo de la diagonal" width="620" height="1347" loading="lazy">
@@ -281,7 +321,16 @@ footer .links a{color:var(--ink2)}
 
 <section class="compare">
  <h2>Strap ECG frente a otras opciones</h2>
- <div class="table-wrap"><table><thead><tr><td></td><th scope="col" class=us>Strap ECG</th><th scope="col">Apps de frecuencia cardíaca</th><th scope="col">Servicios de ECG por suscripción</th></tr></thead><tbody><tr><th scope="row">Trazado de ECG completo, 130 Hz</th><td class="yes"><span>✓</span></td><td class="no"><span>–</span></td><td class="yes"><span>✓</span></td></tr><tr><th scope="row">Revisión del ritmo con IA en el dispositivo</th><td class="yes"><span>✓</span></td><td class="no"><span>–</span></td><td>a menudo en la nube</td></tr><tr><th scope="row">PDF con tiras de ECG para el médico</th><td class="yes"><span>✓</span></td><td class="no"><span>–</span></td><td class="yes"><span>✓</span></td></tr><tr><th scope="row">Exportación EDF+ y CSV</th><td class="yes"><span>✓</span></td><td>a veces CSV</td><td>rara vez</td></tr><tr><th scope="row">Usa el Polar H10 que ya tienes</th><td class="yes"><span>✓</span></td><td class="yes"><span>✓</span></td><td>exige su dispositivo</td></tr><tr><th scope="row">Precio</th><td>pago único</td><td>variable</td><td>cuota mensual</td></tr><tr><th scope="row">Funciona sin cuenta</th><td class="yes"><span>✓</span></td><td>variable</td><td class="no"><span>–</span></td></tr></tbody></table></div>
+ <div class="table-wrap"><table><thead><tr><td></td><th scope="col" class=us>Strap ECG</th><th scope="col">Apps de frecuencia cardíaca</th><th scope="col">Servicios de ECG por suscripción</th></tr></thead><tbody><tr><th scope="row">Trazado de ECG completo</th><td>Sí – una derivación, 130 Hz</td><td>Solo frecuencia cardíaca</td><td>Sí – en su propio dispositivo</td></tr><tr><th scope="row">Revisión del ritmo con IA</th><td>En tu dispositivo, cada 30 s</td><td>No</td><td>A menudo en la nube</td></tr><tr><th scope="row">Informe para el médico</th><td>PDF con tiras de ECG, EDF+, CSV</td><td>Normalmente ninguno</td><td>PDF, a veces de pago</td></tr><tr><th scope="row">Hardware</th><td>El Polar H10 que ya tienes</td><td>Cualquier banda de pecho</td><td>Su propio aparato de ECG</td></tr><tr><th scope="row">Precio</th><td>Compra única</td><td>De gratis a suscripción</td><td>Cuota mensual o anual</td></tr><tr><th scope="row">Cuenta</th><td>No hace falta</td><td>Variable</td><td>Normalmente obligatoria</td></tr><tr><th scope="row">Certificación médica</th><td>No – solo informativo</td><td>No</td><td>A menudo certificados como producto sanitario</td></tr></tbody></table></div>
+ <p class="table-note">Comparación general de productos típicos de cada categoría, a diciembre de 2026. Las funciones y precios de cada servicio varían.</p>
+</section>
+
+<section class="fit">
+ <h2>¿Es Strap ECG para ti?</h2>
+ <div class="fit-cols">
+  <div class="fit-yes"><h3>Encaja contigo si…</h3><ul><li>tienes un Polar H10 o vas a comprar uno</li><li>notas palpitaciones o latidos saltados y quieres atraparlos en el momento</li><li>quieres enseñar a tu médico un informe de ECG claro</li><li>quieres que tus datos de salud se queden en tus dispositivos</li></ul></div>
+  <div class="fit-no"><h3>No es para ti si…</h3><ul><li>necesitas un producto sanitario certificado o un diagnóstico: acude a tu médico</li><li>tienes otra banda: solo el Polar H10 envía un ECG sin procesar</li><li>usas un teléfono Android: Strap ECG es para iPhone y iPad</li></ul></div>
+ </div>
 </section>
 
 <section id="faq" class="faq">
@@ -306,6 +355,11 @@ footer .links a{color:var(--ink2)}
 document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement;
  const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
  const next=dark?'light':'dark';r.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}});
+const reveal=(el,cb)=>{if(!('IntersectionObserver' in window)){el.classList.add('in');cb&&cb();return}
+ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('in');cb&&cb();o.disconnect()}}),{threshold:.45}).observe(el)};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.stats.reveal').forEach(el=>reveal(el,()=>{if(still)return;const n=el.querySelector('.num'),to=+n.dataset.to,t0=performance.now(),d=1600;
+ const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));n.innerHTML=v+'&nbsp;%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
 document.querySelectorAll('.privacy').forEach(el=>{if(!('IntersectionObserver' in window)){el.classList.add('in');return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('in');o.disconnect()}}),{threshold:.5}).observe(el)});
 </script>
