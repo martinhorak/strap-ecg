@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strap ECG: επικύρωση ανίχνευσης ΚΜ – Strap ECG</title>
+<meta name="description" content="Αναδρομική επικύρωση της ανίχνευσης κολπικής μαρμαρυγής του Strap ECG σε 2.656 ώρες καταγραφών Holter του PhysioNet: ευαισθησία 97,9%.">
+<link rel="canonical" href="https://strapecg.app/el/validation.html">
+<link rel="alternate" hreflang="en" href="https://strapecg.app/validation.html">
+<link rel="alternate" hreflang="cs" href="https://strapecg.app/cs/validation.html">
+<link rel="alternate" hreflang="sk" href="https://strapecg.app/sk/validation.html">
+<link rel="alternate" hreflang="de" href="https://strapecg.app/de/validation.html">
+<link rel="alternate" hreflang="fr" href="https://strapecg.app/fr/validation.html">
+<link rel="alternate" hreflang="es" href="https://strapecg.app/es/validation.html">
+<link rel="alternate" hreflang="it" href="https://strapecg.app/it/validation.html">
+<link rel="alternate" hreflang="pl" href="https://strapecg.app/pl/validation.html">
+<link rel="alternate" hreflang="nl" href="https://strapecg.app/nl/validation.html">
+<link rel="alternate" hreflang="pt-BR" href="https://strapecg.app/pt-BR/validation.html">
+<link rel="alternate" hreflang="ro" href="https://strapecg.app/ro/validation.html">
+<link rel="alternate" hreflang="bg" href="https://strapecg.app/bg/validation.html">
+<link rel="alternate" hreflang="el" href="https://strapecg.app/el/validation.html">
+<link rel="alternate" hreflang="x-default" href="https://strapecg.app/validation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strap ECG">
+<meta property="og:title" content="Strap ECG: επικύρωση ανίχνευσης ΚΜ – Strap ECG">
+<meta property="og:description" content="Αναδρομική επικύρωση της ανίχνευσης κολπικής μαρμαρυγής του Strap ECG σε 2.656 ώρες καταγραφών Holter του PhysioNet: ευαισθησία 97,9%.">
+<meta property="og:url" content="https://strapecg.app/el/validation.html">
+<meta property="og:image" content="https://strapecg.app/assets/el/ai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Strap ECG: επικύρωση ανίχνευσης ΚΜ", "inLanguage": "el", "url": "https://strapecg.app/el/validation.html", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<meta name="theme-color" content="#fbf7f4">
+<link rel="icon" href="../assets/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>:root{
+ --paper:oklch(98.4% .006 40);--ink:oklch(22% .01 20);--ink2:oklch(45% .012 20);
+ --red:oklch(56% .2 22);--red-d:oklch(46% .18 22);--grid:oklch(86% .06 18);--grid2:oklch(92% .035 18);
+ --green:oklch(66% .17 145);--yellow:oklch(82% .16 90);--orange:oklch(72% .17 55);--crimson:oklch(60% .22 25);
+ --line:oklch(90% .01 30);--card:#fff;--tag-warn:oklch(97% .04 70);--tag-warn-b:oklch(84% .1 60);--us:oklch(97% .02 20);--priv:oklch(22% .01 20);--priv-fg:oklch(84% .01 30);--badge-bg:#000;--badge-fg:#fff;--n:var(--ink);--n-fg:#fff;--band:oklch(84% .12 60/.45);--frame:#111;--shadow:oklch(40% .1 20/.35);--radius:22px;--wrap:1160px;
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--red-d)}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:780}
+h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+p{text-wrap:pretty;margin:0 0 1em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp(56px,9vw,120px) 24px}
+
+/* hlavička */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:12px max(24px,calc((100vw - var(--wrap))/2 + 24px));background:color-mix(in oklch,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand img{border-radius:8px}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:.95rem}
+.top nav a{color:var(--ink2);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.lang{position:relative;font-size:.95rem}
+.lang summary{cursor:pointer;list-style:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink2)}
+.lang summary::-webkit-details-marker{display:none}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px oklch(20% .02 20/.12);min-width:180px}
+.lang li a{display:block;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none}
+.lang li a:hover,.lang li a[aria-current]{background:var(--grid2)}
+@media (max-width:760px){.top nav{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{padding-top:clamp(40px,7vw,90px);padding-bottom:40px}
+.hero-text{max-width:780px}
+.eyebrow{font-weight:650;color:var(--red-d);letter-spacing:.02em;margin-bottom:18px}
+.sub{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--ink2);max-width:640px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.note{margin:0;color:var(--ink2);font-size:.95rem}
+.badge{display:inline-block;line-height:0;border-radius:9px}
+.badge img{height:54px;width:auto}
+.badge:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+
+/* EKG pás – skutečný záznam */
+.strip{position:relative;margin:56px 0 0;padding-right:min(26%,300px)}
+.paper{position:relative;height:clamp(180px,24vw,300px);border-radius:var(--radius);overflow:hidden;
+ background-color:var(--card);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+ background-size:40px 40px,40px 40px,8px 8px,8px 8px;box-shadow:0 1px 0 var(--line),0 30px 60px -30px var(--shadow)}
+.trace{position:absolute;inset:0;width:100%;height:100%}
+.trace .line{fill:none;stroke:var(--ink);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.trace .band{fill:var(--band);opacity:0;animation:fade .8s ease 3s forwards}
+.tag{position:absolute;top:14px;font-size:.85rem;font-weight:650;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.tag.ok::before,.tag.warn::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.tag.ok::before{background:var(--green)}
+.tag.warn{white-space:normal;max-width:calc(100% - var(--onset) - 3%);opacity:0;animation:fade .6s ease 3.4s forwards;background:var(--tag-warn);border-color:var(--tag-warn-b)}
+.tag.warn::before{background:var(--orange)}
+.strip figcaption{margin-top:12px;color:var(--ink2);font-size:.9rem}
+.hero-phone{position:absolute;right:0;top:50%;transform:translateY(-46%);width:min(25%,290px);border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 40px 80px -20px oklch(20% .03 20/.5)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.trace .line{clip-path:none}.trace .band,.tag.warn{opacity:1;animation:none}}
+@media (max-width:760px){.strip{padding-right:0}.hero-phone{position:relative;transform:none;width:62%;margin:40px auto 0}.tag.warn{white-space:normal;max-width:52%}}
+
+/* chvíle – časová osa */
+.moment h2{max-width:720px}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:repeating-linear-gradient(90deg,var(--grid) 0 10px,transparent 10px 16px)}
+.steps li{position:relative}
+.steps .n{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--n);color:var(--n-fg);font-weight:750;margin-bottom:20px}
+.steps li:nth-child(2) .n{background:var(--red)}
+.steps p{color:var(--ink2)}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{display:none}}
+
+/* AI */
+.ai{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,6vw,90px);align-items:center}
+.ai-text>p{color:var(--ink2);max-width:58ch}
+.levels{list-style:none;padding:0;margin:28px 0;display:grid;gap:12px}
+.levels li{display:flex;align-items:center;gap:14px;font-weight:550}
+.dot{flex:none;width:18px;height:18px;border-radius:50%}
+.dot.green{background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.orange{background:var(--orange)}.dot.red{background:var(--crimson)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;align-items:center;margin:36px 0 16px}
+.stats figure{margin:0;display:grid;justify-items:center;text-align:center;max-width:210px}
+.stats figcaption{color:var(--ink2);font-size:.92rem;line-height:1.35;margin-top:10px}
+.ring .dial{position:relative;display:block;width:150px;height:150px}
+.ring svg{display:block;width:150px;height:150px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .track{stroke:var(--grid2)}
+.ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.stats.in .arc{stroke-dashoffset:6.53}
+.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
+.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
+.stats.in .low strong{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.95rem;color:var(--red-d);margin-bottom:14px}
+.ai-badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:8px 18px 8px 14px;border-radius:999px;background:oklch(62% .2 305/.12);font-weight:700;font-size:1.05rem;letter-spacing:-.005em}
+.ai-badge svg{width:22px;height:22px;flex:none}
+.ai-badge span{background:linear-gradient(90deg,#a23bd8,#5b4ee6);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] .ai-badge{background:oklch(62% .2 305/.22)}
+:root[data-theme=dark] .ai-badge span{background-image:linear-gradient(90deg,#d08bff,#9d95ff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ai-badge{background:oklch(62% .2 305/.22)}:root:not([data-theme=light]) .ai-badge span{background-image:linear-gradient(90deg,#d08bff,#9d95ff)}}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 oklch(56% .2 22/.5);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px oklch(56% .2 22/0)}100%{box-shadow:0 0 0 0 oklch(56% .2 22/0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.live{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:center}
+.live-text p:not(.kicker){color:var(--ink2);max-width:56ch}
+@media (max-width:860px){.live{grid-template-columns:1fr}.live .phone{max-width:280px;order:2}}
+.table-note{font-size:.85rem;color:var(--ink2);margin-top:14px}
+.fit{padding-top:0}
+.fit-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.fit-cols>div{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,36px);background:var(--card)}
+.fit ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fit li{position:relative;padding-left:32px;color:var(--ink2)}
+.fit-yes li::before{content:"";position:absolute;left:2px;top:.42em;width:15px;height:8px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+.fit-no li::before,.fit-no li::after{content:"";position:absolute;left:3px;top:.75em;width:15px;height:2.5px;background:var(--ink2);transform:rotate(45deg)}
+.fit-no li::after{transform:rotate(-45deg)}
+@media (max-width:760px){.fit-cols{grid-template-columns:1fr}}
+.foot{font-size:.85rem;color:var(--ink2);max-width:60ch}
+.phone{border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 30px 60px -24px oklch(20% .03 20/.45);max-width:330px;margin:0 auto;width:100%}
+@media (max-width:860px){.ai{grid-template-columns:1fr}.ai .phone{max-width:280px}}
+
+/* na co upozorní */
+.flags .lead{color:var(--ink2);max-width:60ch}
+.flag-list{list-style:none;padding:0;margin:36px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}
+.flag-list li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.flag-list h3{margin:2px 0 4px;font-size:1.08rem}
+.flag-list p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.5}
+.ficon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
+.ficon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ficon.orange{color:oklch(66% .18 55);background:oklch(72% .17 55/.14)}
+.ficon.yellow{color:oklch(70% .15 85);background:oklch(82% .16 90/.18)}
+.ficon.teal{color:oklch(62% .11 200);background:oklch(70% .11 200/.15)}
+.ficon.gray{color:var(--ink2);background:oklch(60% .01 20/.12)}
+.ficon.teal circle{fill:currentColor;stroke:none}
+.flags .foot{font-size:.88rem;color:var(--ink2);max-width:70ch}
+@media (max-width:760px){.flag-list{grid-template-columns:1fr}}
+
+/* lékař */
+.doctor{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center}
+.pdf{position:relative;aspect-ratio:1.25}
+.pdf img{position:absolute;width:82%;border-radius:4px;box-shadow:0 20px 50px -18px oklch(20% .03 20/.4)}
+.pdf img:first-child{left:0;top:0;transform:rotate(-2.5deg)}
+.pdf img:last-child{right:0;bottom:0;transform:rotate(1.8deg)}
+.doctor-text p{color:var(--ink2)}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+@media (max-width:860px){.doctor{grid-template-columns:1fr}}
+
+/* hodinky + soukromí */
+.pair{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+.watch{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,4vw,48px)}
+.watch .phone{max-width:240px}
+.watch p,.privacy p{color:var(--ink2)}
+.privacy{position:relative;overflow:hidden;background:var(--priv);color:#fff;border-radius:var(--radius);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
+.privacy p{color:var(--priv-fg);line-height:1.7}
+.privacy h2{color:#fff}
+.lock{position:absolute;top:clamp(28px,4vw,48px);left:clamp(28px,4vw,48px);width:96px;height:120px}
+.lock .shackle{fill:none;stroke:oklch(92% .02 20);stroke-width:9;stroke-linecap:round;transform:translateY(-16px);transition:transform .7s cubic-bezier(.3,1.6,.5,1) .2s}
+.lock .body{fill:var(--red)}
+.lock .hole{fill:var(--priv)}
+.lock .ring{fill:none;stroke:var(--red);stroke-width:2;opacity:0;transform-origin:48px 82px}
+.privacy.in .shackle{transform:none}
+.privacy.in .ring{animation:ring 1.4s ease-out .8s}
+@keyframes ring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.lock .shackle{transform:none;transition:none}}
+@media (max-width:960px){.pair{grid-template-columns:1fr}.watch{grid-template-columns:1fr}.watch .phone{max-width:220px}}
+
+/* srovnání */
+.table-wrap{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.98rem}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{font-size:.9rem;color:var(--ink2);font-weight:650}
+thead th.us{color:var(--red-d)}
+tbody th{font-weight:550}
+td:nth-child(2){background:var(--us);font-weight:600}
+td{color:var(--ink2)}td:nth-child(2){color:var(--ink)}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:650;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-weight:500;font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:12px 0 0;color:var(--ink2);max-width:68ch}
+
+/* závěr */
+.final{position:relative;overflow:hidden;isolation:isolate;max-width:none;margin:0;background:var(--red);color:#fff;text-align:center}
+.final .beat{position:absolute;left:0;right:0;top:50%;height:200px;transform:translateY(-50%);z-index:-1;opacity:.32;background-repeat:repeat-x;background-size:1440px 200px;animation:beatscroll 16s linear infinite}
+@keyframes beatscroll{to{background-position:-1440px 0}}
+.final::after{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(oklch(100% 0 0/.07) 1px,transparent 1px),linear-gradient(90deg,oklch(100% 0 0/.07) 1px,transparent 1px);background-size:40px 40px}
+@keyframes scroll{to{transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.final .beat{animation:none}}
+.final h2{color:#fff}
+.final p{color:oklch(94% .03 20);font-size:1.15rem;margin-bottom:28px}
+
+footer{max-width:var(--wrap);margin:0 auto;padding:48px 24px 64px;color:var(--ink2);font-size:.92rem}
+footer .small{font-size:.82rem}
+footer .links a{color:var(--ink2)}
+
+
+:root[data-theme=dark]{--paper:oklch(23% .012 20);--ink:oklch(95% .006 40);--ink2:oklch(78% .012 30);--line:oklch(35% .012 20);
+  --card:oklch(28% .014 20);--grid:oklch(42% .07 20);--grid2:oklch(33% .04 20);--red-d:oklch(72% .17 22);
+  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(31% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
+  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(23% .012 20);--band:oklch(60% .14 60/.35);--frame:#0b0b0c;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
+:root[data-theme=dark]:root[data-theme=dark] .pdf img{filter:brightness(.92)}
+:root[data-theme=dark] .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]){--paper:oklch(23% .012 20);--ink:oklch(95% .006 40);--ink2:oklch(78% .012 30);--line:oklch(35% .012 20);
+  --card:oklch(28% .014 20);--grid:oklch(42% .07 20);--grid2:oklch(33% .04 20);--red-d:oklch(72% .17 22);
+  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(31% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
+  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(23% .012 20);--band:oklch(60% .14 60/.35);--frame:#0b0b0c;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
+ :root:not([data-theme=light]):root:not([data-theme=light]) .pdf img{filter:brightness(.92)}
+:root:not([data-theme=light]) .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
+}
+.theme{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink2);cursor:pointer;padding:0}
+.theme:hover{color:var(--ink)}
+.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.theme .moon{display:none}
+:root[data-theme=dark] .theme .sun{display:none}:root[data-theme=dark] .theme .moon{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:none}:root:not([data-theme=light]) .theme .moon{display:block}}
+@media (max-width:760px){.theme{margin-left:auto}.lang{margin-left:0}}
+
+/* dokumenty (podpora, ochrana soukromí) – stejné bloky jako hlavní stránka */
+.dhero{padding-bottom:clamp(40px,6vw,72px)}
+.dhero h1{font-size:clamp(2.4rem,5vw,4rem);max-width:15ch}
+.dhero .date{color:var(--ink2);font-size:.92rem;margin-top:-.4em}
+.dstrip{position:relative;overflow:hidden;height:110px;margin-top:clamp(28px,4vw,48px);border-radius:var(--radius);border:1px solid var(--line);background-color:var(--card);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:10px 10px,10px 10px,50px 50px,50px 50px}
+.dstrip .beat{position:absolute;left:0;right:0;top:50%;height:150px;transform:translateY(-50%);background-repeat:repeat-x;background-size:1440px 150px;animation:beatscroll 22s linear infinite}
+@media (prefers-reduced-motion:reduce){.dstrip .beat{animation:none}}
+.dsteps{padding-top:clamp(24px,4vw,48px)}
+.steps.five{grid-template-columns:repeat(5,1fr);gap:28px}
+.steps.five h3{font-size:1.05rem}
+.steps.five p{font-size:.95rem}
+@media (max-width:980px){.steps.five{grid-template-columns:1fr 1fr}.steps.five::before{display:none}}
+@media (max-width:600px){.steps.five{grid-template-columns:1fr}}
+.docpage .faq{padding-top:0}
+.docpage .fit{padding-top:0}
+.fit-cols p{color:var(--ink2)}
+.pill{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
+.pill:hover{background:var(--red-d);color:#fff}
+.fit-cols .warncard{background:var(--tag-warn);border-color:var(--tag-warn-b)}
+.fit-cols .warncard p{color:var(--ink)}
+.dpoints{padding-top:0;padding-bottom:clamp(24px,4vw,48px)}
+.dpoints .flag-list{margin-top:0}
+.policy{display:grid;grid-template-columns:240px 1fr;gap:clamp(32px,5vw,72px);padding-top:clamp(24px,4vw,48px);align-items:start}
+.toc{position:sticky;top:88px;font-size:.92rem}
+.toc p{font-weight:700;margin-bottom:10px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;border-left:2px solid var(--line)}
+.toc a{display:block;padding-left:14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none}
+.toc a:hover{color:var(--red-d);border-left-color:var(--red)}
+.policy-text{max-width:68ch}
+.policy-text h2{font-size:1.5rem;margin:2.2em 0 .5em;scroll-margin-top:88px}
+.policy-text h2:first-child{margin-top:0}
+.policy-text p{color:var(--ink2)}
+.policy-text .cz{margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.policy-text .cz summary{cursor:pointer;font-weight:650;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between}
+.policy-text .cz summary::-webkit-details-marker{display:none}
+.policy-text .cz summary::after{content:"+";color:var(--red);font-size:1.4rem;line-height:1}
+.policy-text .cz[open] summary::after{content:"–"}
+.policy-text .cz h3{margin-top:18px}
+@media (max-width:860px){.policy{grid-template-columns:1fr}.toc{position:static}}
+.policy-text .tnote{background:var(--us);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.92rem;margin-bottom:28px}
+/* validační zpráva */
+.report{max-width:78ch;margin:0 auto;padding:clamp(28px,5vw,64px) 20px 24px}
+.report .eyebrow{color:var(--red-d);font-weight:650;font-size:.9rem;letter-spacing:.02em;margin:0 0 12px}
+.report h1{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.report .byline{color:var(--ink2);margin:0}
+.report .dl a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
+.report h2{font-size:1.45rem;margin:2em 0 .5em}
+.report h3{font-size:1.1rem;margin:1.6em 0 .4em}
+.report p,.report li{color:var(--ink2)}
+.report strong{color:var(--ink)}
+.report .abstract{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 26px 12px;margin-top:28px}
+.report .regnote{border-left:4px solid var(--orange);padding-left:18px}
+.report .refs li{font-size:.92rem}
+.report .small{font-size:.85rem;color:var(--ink2)}
+.vtable{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;font-variant-numeric:tabular-nums}
+.vtable th,.vtable td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vtable th{font-weight:650;color:var(--ink);background:var(--us)}
+.vtable td{color:var(--ink2);background:none}
+.report section{padding:0;min-height:0;border:0}
+.report section.abstract{padding:4px 26px 12px}
+.vtable tr.sum td{font-weight:650;color:var(--ink)}
+.report .tablewrap{overflow-x:auto}
+@page{margin:16mm 15mm}
+@media print{.top,.final,footer,.report .dl{display:none}.report{max-width:none;padding:0}.report .abstract{border-color:#ccc}body{background:#fff;font-size:10.5pt}.report h2{margin:1.3em 0 .4em;break-after:avoid}.report h3{break-after:avoid}.vtable{break-inside:avoid}.report li,.report p{orphans:3;widows:3}}
+</style>
+</head>
+<body class="docpage">
+<header class="top">
+ <a class="brand" href="../el/"><img src="../assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
+ <nav aria-label="Main"><a href="../el/#how">Πώς λειτουργεί</a><a href="../el/#ai">Έλεγχος AI</a><a href="../el/#doctor">Για τον γιατρό</a><a href="../el/#faq">Ερωτήσεις</a></nav>
+ <button class="theme" type="button" aria-label="Ανοιχτό ή σκούρο θέμα" title="Ανοιχτό ή σκούρο θέμα"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+ <details class="lang"><summary aria-label="Γλώσσα">Ελληνικά</summary><ul><li><a href="../validation.html" hreflang="en" lang="en">English</a></li><li><a href="../cs/validation.html" hreflang="cs" lang="cs">Čeština</a></li><li><a href="../sk/validation.html" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="../de/validation.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../fr/validation.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/validation.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/validation.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pl/validation.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../nl/validation.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../pt-BR/validation.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../ro/validation.html" hreflang="ro" lang="ro">Română</a></li><li><a href="../bg/validation.html" hreflang="bg" lang="bg">Български</a></li><li><a href="../el/validation.html" hreflang="el" lang="el" aria-current="true">Ελληνικά</a></li></ul></details>
+</header>
+<main>
+<article class="report">
+<p class="eyebrow">Αναφορά επικύρωσης · Έκδοση 1.0 · 12 Δεκεμβρίου 2026</p>
+<h1>Ανίχνευση κολπικής μαρμαρυγής σε ΗΚΓ μίας απαγωγής από θωρακικό ιμάντα: αναδρομική επικύρωση του αλγορίθμου του Strap ECG που εκτελείται στη συσκευή, σε 2.656 ώρες επισημασμένων καταγραφών Holter</h1>
+<p class="byline">Martin Horák, προγραμματιστής του Strap ECG · Επικοινωνία: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
+<p class="tnote">Πρόκειται για μετάφραση· έγκυρη είναι η αγγλική έκδοση. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
+<p class="dl"><a href="../validation/strap-ecg-validation-report-el.pdf">Λήψη σε PDF</a></p>
+
+<section class="abstract">
+<h2>Περίληψη</h2>
+<p><strong>Υπόβαθρο.</strong> Το Strap ECG είναι εφαρμογή για iPhone που καταγράφει ΗΚΓ μίας απαγωγής από τον θωρακικό ιμάντα Polar H10 (130 Hz) και αξιολογεί τον καρδιακό ρυθμό στη συσκευή. Συνδυάζει έναν ανιχνευτή ακανονιστίας των διαστημάτων RR με ένα σύνολο τεσσάρων νευρωνικών δικτύων. Αξιολογήσαμε πόσο καλά η πλήρης ανάλυση, όπως διατίθεται στην εφαρμογή, αναγνωρίζει την κολπική μαρμαρυγή (ΚΜ) και πόσο συχνά προκαλεί ψευδείς συναγερμούς.</p>
+<p><strong>Μέθοδοι.</strong> 173 καταγραφές από 172 άτομα σε τέσσερις δημόσιες βάσεις δεδομένων του PhysioNet με επισημάνσεις καρδιολόγων (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm· 2.656 ώρες, εκ των οποίων 1.127 ώρες ΚΜ) επαναδειγματοληπτήθηκαν στα 130 Hz και υποβλήθηκαν σε επεξεργασία με τον ίδιο κώδικα Swift και Core ML με την εφαρμογή. Αναφέρουμε την ευαισθησία και το ποσοστό ψευδώς θετικών ανά τμήμα 30 δευτερολέπτων, καθώς και την ανίχνευση ανά καταγραφή, με διαστήματα εμπιστοσύνης 95% κατά Wilson.</p>
+<p><strong>Αποτελέσματα.</strong> Το συνδυασμένο αποτέλεσμα της εφαρμογής επισήμανε το 97,9% (95% ΔΕ 97,8–98,0) των 125.946 τμημάτων με ΚΜ, με ποσοστό ψευδώς θετικών 2,5% (2,5–2,6) σε 164.055 τμήματα χωρίς ΚΜ. 110 από τις 113 καταγραφές με ΚΜ (97,3%, 92,5–99,1) έλαβαν πορτοκαλί ή κόκκινο αποτέλεσμα· οι τρεις καταγραφές που διέφυγαν περιείχαν μόνο 1,4–1,6 λεπτά ΚΜ και εμφανίστηκαν με κίτρινο. Σε 437 ώρες φυσιολογικού φλεβοκομβικού ρυθμού από 18 υγιή άτομα δεν σημειώθηκε κανένας ψευδής συναγερμός (0 από 45.899 τμήματα· ανώτερο όριο 95% ΔΕ 0,008%).</p>
+<p><strong>Συμπεράσματα.</strong> Σε αναδρομικά δεδομένα αναφοράς, η ανάλυση στη συσκευή ανιχνεύει την ΚΜ με υψηλή ευαισθησία και ελάχιστους ψευδείς συναγερμούς σε υγιή ρυθμό. Οι ψευδείς συναγερμοί συγκεντρώνονται σε ασθενείς με άλλες αρρυθμίες. Απαιτείται ακόμη προοπτική μελέτη με το Polar H10 φορεμένο στο στήθος. Το Strap ECG δεν είναι ιατροτεχνολογικό προϊόν.</p>
+</section>
+
+<section>
+<h2>1. Υπόβαθρο</h2>
+<p>Η κολπική μαρμαρυγή είναι η συχνότερη εμμένουσα αρρυθμία και είναι συχνά παροξυσμική και ασυμπτωματική, οπότε μπορεί να διαφύγει σε ένα σύντομο ΗΚΓ στο ιατρείο. Καταναλωτικοί θωρακικοί ιμάντες όπως το Polar H10 παρέχουν συνεχές ΗΚΓ μίας απαγωγής καλής ποιότητας για ώρες ή για μια ολόκληρη νύχτα. Το Strap ECG καταγράφει αυτό το σήμα σε iPhone ή iPad, επιτρέπει στον χρήστη να σημειώνει συμπτώματα και συνοψίζει τον ρυθμό σε ένα αποτέλεσμα σε χρώματα φαναριού (πράσινο, κίτρινο, πορτοκαλί, κόκκινο), με αναφορά PDF και EDF για τον γιατρό.</p>
+<p>Σκοπός αυτής της αναφοράς είναι να περιγράψει τον αλγόριθμο και να μετρήσει, με διαφάνεια και αναπαραγώγιμο τρόπο, την απόδοσή του σε καταγραφές στις οποίες ο πραγματικός ρυθμός είναι γνωστός.</p>
+</section>
+
+<section>
+<h2>2. Αλγόριθμος υπό αξιολόγηση</h2>
+<p>Όλη η επεξεργασία γίνεται στη συσκευή· κανένα δεδομένο δεν φεύγει από το τηλέφωνο. Η έκδοση που αξιολογήθηκε είναι αυτή του Strap ECG 1.7 (build 19).</p>
+<ol>
+<li><strong>Ανίχνευση παλμών και ανάλυση διαστημάτων RR.</strong> Τα κύματα R ανιχνεύονται στο σήμα των 130 Hz· παράθυρα 30 δευτερολέπτων διαστημάτων RR βαθμολογούνται ως προς την ακανονιστία (μέτρα διαδοχικών διαφορών και διασποράς). Τα κατώφλια επιλέχθηκαν με διασταυρούμενη επικύρωση ανά καταγραφή στη βάση δεδομένων MIT-BIH AF. Τα τμήματα με κακή ποιότητα σήματος εξαιρούνται.</li>
+<li><strong>Νευρωνικά δίκτυα.</strong> Ένα σύνολο τεσσάρων δημοσιευμένων συνελικτικών δικτύων και δικτύων προσοχής (ECG-DualNet, άδεια MIT), εκπαιδευμένων αποκλειστικά στα δεδομένα μίας απαγωγής του PhysioNet/CinC Challenge 2017, ταξινομεί κάθε παράθυρο 30 δευτερολέπτων ως φυσιολογικό ρυθμό, άλλο ρυθμό, ΚΜ ή θόρυβο. Τα μοντέλα εκτελούνται σε Core ML με βάρη 8 bit· η συμφωνία με τα μοντέλα πλήρους ακρίβειας είναι 99,5–100%. Καμία από τις βάσεις δεδομένων ελέγχου δεν χρησιμοποιήθηκε για την εκπαίδευση.</li>
+<li><strong>Συνδυασμός (αποτέλεσμα της εφαρμογής).</strong> Ένα διάστημα <em>επιβεβαιώνεται</em> ως ακανόνιστος ρυθμός όταν ο ανιχνευτής RR και η AI συμφωνούν για τουλάχιστον 30 δευτερόλεπτα. Η καταγραφή εμφανίζεται <em>πορτοκαλί</em> όταν ο επιβεβαιωμένος ακανόνιστος ρυθμός διαρκεί συνολικά τουλάχιστον 60 δευτερόλεπτα (ή το μισό μιας σύντομης καταγραφής) ή όταν εμφανιστεί παύση (διάστημα μεγαλύτερο από 2 s και από 1,7× την τοπική διάμεσο, σε καθαρό σήμα)· <em>κόκκινη</em> όταν ο επιβεβαιωμένος ακανόνιστος ρυθμός διαρκεί συνολικά τουλάχιστον 10 λεπτά ή 5 λεπτά συνεχόμενα, ή όταν μια παύση φτάσει τα 3 δευτερόλεπτα· <em>κίτρινη</em> για σύντομες ή μη επιβεβαιωμένες ακανονιστίες ή συχνούς πρόωρους παλμούς· <em>πράσινη</em> σε κάθε άλλη περίπτωση.</li>
+</ol>
+</section>
+
+<section>
+<h2>3. Δεδομένα και μέθοδοι</h2>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Βάση δεδομένων (PhysioNet)</th><th>Καταγραφές</th><th>Ώρες</th><th>Ώρες ΚΜ</th><th>Πληθυσμός</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Atrial Fibrillation</td><td>23</td><td>234</td><td>93</td><td>Ασθενείς με παροξυσμική ΚΜ</td></tr>
+<tr><td>Long-Term AF</td><td>84</td><td>1.961</td><td>1.031</td><td>Ασθενείς με παροξυσμική ή εμμένουσα ΚΜ</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>48</td><td>24</td><td>2</td><td>Μικτές αρρυθμίες (47 άτομα)</td></tr>
+<tr><td>MIT-BIH Normal Sinus Rhythm</td><td>18</td><td>437</td><td>0</td><td>Υγιείς ενήλικες</td></tr>
+<tr class="sum"><td>Σύνολο</td><td>173</td><td>2.656</td><td>1.127</td><td>172 άτομα</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Σήμα.</strong> Το πρώτο κανάλι κάθε καταγραφής Holter επαναδειγματοληπτήθηκε στα 130 Hz (πολυφασικό φίλτρο) ώστε να αντιστοιχεί στο Polar H10 και υποβλήθηκε σε επεξεργασία με τον ίδιο κώδικα Swift και τα ίδια μοντέλα Core ML με την εφαρμογή (έκδοση γραμμής εντολών της ανάλυσης της εφαρμογής).</li>
+<li><strong>Πρότυπο αναφοράς.</strong> Οι επισημάνσεις ρυθμού των καρδιολόγων. Ένα τμήμα 30 δευτερολέπτων θεωρείται ΚΜ όταν περισσότερα από 15 s του έχουν επισημανθεί ως ΚΜ. Εξαιρέθηκαν τα τμήματα με περισσότερα από 10 s θορύβου που επισήμανε η εφαρμογή, καθώς και τα τμήματα όπου κυριαρχεί κολπικός πτερυγισμός (συχνά ρυθμικός και όχι στόχος της μεθόδου).</li>
+<li><strong>Μετρικές ανά τμήμα.</strong> Ευαισθησία = επισημασμένα τμήματα ΚΜ / όλα τα τμήματα ΚΜ· ποσοστό ψευδώς θετικών = επισημασμένα τμήματα χωρίς ΚΜ / όλα τα τμήματα χωρίς ΚΜ. Ένα τμήμα θεωρείται επισημασμένο όταν περισσότερα από 15 s του βρίσκονται μέσα σε διάστημα που ανέφερε η μέθοδος.</li>
+<li><strong>Μετρικές ανά καταγραφή.</strong> Μια καταγραφή με τουλάχιστον ένα λεπτό ΚΜ θεωρείται ότι ανιχνεύθηκε όταν το αποτέλεσμα της εφαρμογής είναι πορτοκαλί ή κόκκινο.</li>
+<li><strong>Στατιστική.</strong> Διαστήματα εμπιστοσύνης 95% κατά Wilson (Wilson score). Τα τμήματα της ίδιας καταγραφής δεν είναι ανεξάρτητα, οπότε τα διαστήματα σε επίπεδο τμήματος είναι αισιόδοξα· γι’ αυτό αναφέρονται και τα διαστήματα σε επίπεδο καταγραφής.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Αποτελέσματα</h2>
+<h3>4.1 Επίπεδο τμήματος (30 s)</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Μέθοδος</th><th>Ευαισθησία (125.946 τμήματα ΚΜ)</th><th>Ποσοστό ψευδώς θετικών (164.055 τμήματα χωρίς ΚΜ)</th></tr></thead>
+<tbody>
+<tr><td>Μόνο ο ανιχνευτής διαστημάτων RR</td><td>97,6% (97,5–97,6)</td><td>6,5% (6,4–6,6)</td></tr>
+<tr><td>Μόνο το σύνολο AI</td><td>91,7% (91,6–91,9)</td><td>1,7% (1,7–1,8)</td></tr>
+<tr class="sum"><td>Αποτέλεσμα εφαρμογής (συμφωνία και των δύο)</td><td>97,9% (97,8–98,0)</td><td>2,5% (2,5–2,6)</td></tr>
+</tbody>
+</table></div>
+<p>Η απαίτηση συμφωνίας των δύο μεθόδων διατηρεί την ευαισθησία του ανιχνευτή RR, ενώ μειώνει τα ψευδώς θετικά του περισσότερο από το μισό.</p>
+
+<h3>4.2 Ανά βάση δεδομένων (αποτέλεσμα εφαρμογής)</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Βάση δεδομένων</th><th>Ευαισθησία</th><th>Ποσοστό ψευδώς θετικών</th><th>Καταγραφές με ΚΜ που ανιχνεύθηκαν</th><th>Καταγραφές χωρίς ΚΜ με πορτοκαλί/κόκκινο</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH AF</td><td>97,9% (97,6–98,2)</td><td>1,0% (0,9–1,2)</td><td>22 / 23</td><td>–</td></tr>
+<tr><td>Long-Term AF</td><td>97,9% (97,8–98,0)</td><td>4,0% (3,9–4,1)</td><td>80 / 82</td><td>0 / 1</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>100% (98,3–100)</td><td>2,3% (1,8–3,0)</td><td>8 / 8</td><td>2 / 40</td></tr>
+<tr><td>Normal Sinus Rhythm</td><td>–</td><td>0,0% (0,0–0,008)</td><td>–</td><td>0 / 18</td></tr>
+<tr class="sum"><td>Σύνολο</td><td>97,9% (97,8–98,0)</td><td>2,5% (2,5–2,6)</td><td>110 / 113 (97,3%, 92,5–99,1)</td><td>2 / 59 (3,4%, 0,9–11,5)</td></tr>
+</tbody>
+</table></div>
+
+<h3>4.3 Καταγραφές που διέφυγαν και ψευδείς συναγερμοί</h3>
+<ul>
+<li><strong>Διέφυγαν:</strong> MIT-BIH AF 05091 (1,4 λεπτά ΚΜ σε 10 ώρες), Long-Term AF 08 (1,6 λεπτά) και 37 (1,5 λεπτά). Και οι τρεις εμφανίστηκαν με κίτρινο (σύντομες ακανονιστίες), όχι με πράσινο.</li>
+<li><strong>Ψευδείς συναγερμοί</strong> εμφανίστηκαν κυρίως σε άτομα με γνωστές αρρυθμίες: στη βάση δεδομένων Long-Term AF επισημάνθηκε το 3,7% των τμημάτων χωρίς ΚΜ που απείχαν περισσότερο από 2 λεπτά από επεισόδιο ΚΜ (συχνή εκτοπία, φλεβοκομβική βραδυκαρδία και άλλοι ρυθμοί σε ασθενείς με ΚΜ). Κοντά στην αρχή ή στο τέλος ενός επεισοδίου ΚΜ το ποσοστό είναι υψηλότερο, επειδή τα όρια των επισημάνσεων και τα παράθυρα των 30 δευτερολέπτων δεν συμπίπτουν ακριβώς.</li>
+<li>Στη βάση δεδομένων MIT-BIH Arrhythmia δύο καταγραφές χωρίς ΚΜ ήταν πορτοκαλί: η 207 (διάφορες κοιλιακές και υπερκοιλιακές αρρυθμίες) και η 232 (φλεβοκομβική βραδυκαρδία με μακρές παύσεις). Και στις δύο περιπτώσεις θα ήταν σκόπιμη η αξιολόγηση από γιατρό.</li>
+<li>Σε υγιή άτομα (βάση δεδομένων Normal Sinus Rhythm, 437 ώρες) ούτε η AI ούτε το συνδυασμένο αποτέλεσμα προκάλεσαν έστω και έναν ψευδή συναγερμό. Ο ανιχνευτής RR μόνος του επισήμανε το 2,7% αυτών των τμημάτων, γι’ αυτό η εφαρμογή απαιτεί συμφωνία με την AI πριν εμφανίσει πορτοκαλί.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Περιορισμοί</h2>
+<ul>
+<li><strong>Αναδρομική, όχι προοπτική μελέτη.</strong> Οι καταγραφές αναφοράς προέρχονται από κλινικά ηλεκτρόδια Holter, όχι από Polar H10 φορεμένο στο στήθος. Η θέση των ηλεκτροδίων, τα τεχνήματα κίνησης και η επαφή με το δέρμα διαφέρουν στην πραγματική χρήση.</li>
+<li><strong>Επαναδειγματοληψία.</strong> Τα σήματα επαναδειγματοληπτήθηκαν στα 130 Hz για να προσομοιάσουν το Polar H10· αυτό δεν αναπαράγει το φιλτράρισμα του ίδιου του ιμάντα.</li>
+<li><strong>Ρύθμιση κατωφλίων.</strong> Τα κατώφλια RR επιλέχθηκαν με διασταυρούμενη επικύρωση ανά καταγραφή στη βάση δεδομένων MIT-BIH AF, οπότε τα αποτελέσματα σε αυτή τη βάση δεδομένων μπορεί να είναι ελαφρώς αισιόδοξα. Οι άλλες τρεις βάσεις δεδομένων δεν χρησιμοποιήθηκαν για καμία ρύθμιση.</li>
+<li><strong>Παλαιές καταγραφές, περιορισμένη ποικιλομορφία.</strong> Οι βάσεις δεδομένων καταγράφηκαν κυρίως από τη δεκαετία του 1980 έως τη δεκαετία του 2000 στις ΗΠΑ· η ηλικία, το φύλο και η εθνοτική καταγωγή αναφέρονται ελλιπώς.</li>
+<li><strong>Ανεξαρτησία τμημάτων.</strong> Τα διαστήματα εμπιστοσύνης σε επίπεδο τμήματος αγνοούν τη συσχέτιση εντός των καταγραφών.</li>
+<li><strong>Εύρος.</strong> Αξιολογήθηκε μόνο η κολπική μαρμαρυγή. Η εφαρμογή δεν ανιχνεύει εμφράγματα ή άλλες οξείες καταστάσεις.</li>
+<li><strong>Σύγκρουση συμφερόντων.</strong> Ο συγγραφέας αναπτύσσει και πωλεί την εφαρμογή. Ο κώδικας ανάλυσης και τα αποτελέσματα ανά καταγραφή διατίθενται κατόπιν αιτήματος, ώστε τα αποτελέσματα να μπορούν να αναπαραχθούν ανεξάρτητα.</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Συμπέρασμα</h2>
+<p>Σε 2.656 ώρες δημόσιων καταγραφών αναφοράς, η ανάλυση του Strap ECG στη συσκευή επισήμανε το 97,9% των τμημάτων 30 δευτερολέπτων με κολπική μαρμαρυγή και 110 από τις 113 καταγραφές με ΚΜ, χωρίς κανέναν ψευδή συναγερμό σε 437 ώρες υγιούς ρυθμού. Τα αποτελέσματα αυτά υποστηρίζουν τη χρήση της εφαρμογής ως εργαλείου για την καταγραφή επεισοδίων και την προσκόμιση μιας καταγραφής στον γιατρό, όχι ως μέσου διάγνωσης. Το επόμενο βήμα είναι μια προοπτική σύγκριση με κλινικό Holter σε άτομα που φορούν Polar H10.</p>
+</section>
+
+<section class="regnote">
+<h2>Κανονιστικό καθεστώς</h2>
+<p>Το Strap ECG δεν είναι ιατροτεχνολογικό προϊόν και δεν προορίζεται για τη διάγνωση, τη θεραπεία ή την πρόληψη οποιασδήποτε ασθένειας. Η ανάλυση είναι αυτόματη και μπορεί να είναι λανθασμένη· μόνο γιατρός μπορεί να θέσει διάγνωση. Αν δεν αισθάνεστε καλά, ζητήστε αμέσως ιατρική βοήθεια.</p>
+</section>
+
+<section class="refs">
+<h2>Δεδομένα και βιβλιογραφία</h2>
+<ol>
+<li>Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. <em>Circulation</em> 2000;101(23):e215–e220.</li>
+<li>Moody GB, Mark RG. A new method for detecting atrial fibrillation using R-R intervals. <em>Computers in Cardiology</em> 1983;10:227–230. (MIT-BIH Atrial Fibrillation Database)</li>
+<li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
+<li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
+<li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
+<li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
+<li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
+</ol>
+<p class="small">Τα δεδομένα του PhysioNet χρησιμοποιούνται βάσει της άδειας Open Data Commons Attribution License v1.0. Τα Polar και H10 είναι εμπορικά σήματα της Polar Electro Oy· το Strap ECG δεν συνδέεται με την Polar ούτε έχει την έγκρισή της.</p>
+</section>
+</article>
+
+<section class="final">
+ <div class="beat" aria-hidden="true" style="background-image:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221440%22%20height%3D%22200%22%20viewBox%3D%220%200%201440%20200%22%3E%3Cpath%20d%3D%22M0%2C124.0%20L2%2C124.0%20L4%2C124.0%20L6%2C124.0%20L8%2C124.0%20L10%2C124.0%20L12%2C124.0%20L14%2C124.0%20L16%2C123.9%20L18%2C123.6%20L20%2C122.2%20L22%2C118.7%20L24%2C114.2%20L26%2C112.0%20L28%2C114.5%20L30%2C119.1%20L32%2C122.3%20L34%2C123.6%20L36%2C123.9%20L38%2C124.0%20L40%2C124.0%20L42%2C127.9%20L44%2C113.6%20L46%2C24.3%20L48%2C108.2%20L50%2C150.4%20L52%2C126.1%20L54%2C124.0%20L56%2C124.0%20L58%2C124.0%20L60%2C124.0%20L62%2C124.0%20L64%2C124.0%20L66%2C123.9%20L68%2C123.8%20L70%2C123.4%20L72%2C122.3%20L74%2C120.2%20L76%2C116.6%20L78%2C111.8%20L80%2C106.7%20L82%2C103.0%20L84%2C102.1%20L86%2C104.5%20L88%2C109.1%20L90%2C114.2%20L92%2C118.5%20L94%2C121.4%20L96%2C122.9%20L98%2C123.6%20L100%2C123.9%20L102%2C124.0%20L104%2C124.0%20L106%2C124.0%20L108%2C124.0%20L110%2C124.0%20L112%2C124.0%20L114%2C124.0%20L116%2C124.0%20L118%2C124.0%20L120%2C124.0%20L122%2C124.0%20L124%2C124.0%20L126%2C124.0%20L128%2C124.0%20L130%2C124.0%20L132%2C124.0%20L134%2C124.0%20L136%2C124.0%20L138%2C124.0%20L140%2C124.0%20L142%2C124.0%20L144%2C124.0%20L146%2C124.0%20L148%2C124.0%20L150%2C124.0%20L152%2C124.0%20L154%2C124.0%20L156%2C124.0%20L158%2C124.0%20L160%2C123.9%20L162%2C123.6%20L164%2C122.2%20L166%2C118.7%20L168%2C114.2%20L170%2C112.0%20L172%2C114.5%20L174%2C119.1%20L176%2C122.3%20L178%2C123.6%20L180%2C123.9%20L182%2C124.0%20L184%2C124.0%20L186%2C127.9%20L188%2C113.6%20L190%2C24.3%20L192%2C108.2%20L194%2C150.4%20L196%2C126.1%20L198%2C124.0%20L200%2C124.0%20L202%2C124.0%20L204%2C124.0%20L206%2C124.0%20L208%2C124.0%20L210%2C123.9%20L212%2C123.8%20L214%2C123.4%20L216%2C122.3%20L218%2C120.2%20L220%2C116.6%20L222%2C111.8%20L224%2C106.7%20L226%2C103.0%20L228%2C102.1%20L230%2C104.5%20L232%2C109.1%20L234%2C114.2%20L236%2C118.5%20L238%2C121.4%20L240%2C122.9%20L242%2C123.6%20L244%2C123.9%20L246%2C124.0%20L248%2C124.0%20L250%2C124.0%20L252%2C124.0%20L254%2C124.0%20L256%2C124.0%20L258%2C124.0%20L260%2C124.0%20L262%2C124.0%20L264%2C124.0%20L266%2C124.0%20L268%2C124.0%20L270%2C124.0%20L272%2C124.0%20L274%2C124.0%20L276%2C124.0%20L278%2C124.0%20L280%2C124.0%20L282%2C124.0%20L284%2C124.0%20L286%2C124.0%20L288%2C124.0%20L290%2C124.0%20L292%2C124.0%20L294%2C124.0%20L296%2C124.0%20L298%2C124.0%20L300%2C124.0%20L302%2C124.0%20L304%2C123.9%20L306%2C123.6%20L308%2C122.2%20L310%2C118.7%20L312%2C114.2%20L314%2C112.0%20L316%2C114.5%20L318%2C119.1%20L320%2C122.3%20L322%2C123.6%20L324%2C123.9%20L326%2C124.0%20L328%2C124.0%20L330%2C127.9%20L332%2C113.6%20L334%2C24.3%20L336%2C108.2%20L338%2C150.4%20L340%2C126.1%20L342%2C124.0%20L344%2C124.0%20L346%2C124.0%20L348%2C124.0%20L350%2C124.0%20L352%2C124.0%20L354%2C123.9%20L356%2C123.8%20L358%2C123.4%20L360%2C122.3%20L362%2C120.2%20L364%2C116.6%20L366%2C111.8%20L368%2C106.7%20L370%2C103.0%20L372%2C102.1%20L374%2C104.5%20L376%2C109.1%20L378%2C114.2%20L380%2C118.5%20L382%2C121.4%20L384%2C122.9%20L386%2C123.6%20L388%2C123.9%20L390%2C124.0%20L392%2C124.0%20L394%2C124.0%20L396%2C124.0%20L398%2C124.0%20L400%2C124.0%20L402%2C124.0%20L404%2C124.0%20L406%2C124.0%20L408%2C124.0%20L410%2C124.0%20L412%2C124.0%20L414%2C124.0%20L416%2C124.0%20L418%2C124.0%20L420%2C124.0%20L422%2C124.0%20L424%2C124.0%20L426%2C124.0%20L428%2C124.0%20L430%2C124.0%20L432%2C124.0%20L434%2C124.0%20L436%2C124.0%20L438%2C124.0%20L440%2C124.0%20L442%2C124.0%20L444%2C124.0%20L446%2C124.0%20L448%2C123.9%20L450%2C123.6%20L452%2C122.2%20L454%2C118.7%20L456%2C114.2%20L458%2C112.0%20L460%2C114.5%20L462%2C119.1%20L464%2C122.3%20L466%2C123.6%20L468%2C123.9%20L470%2C124.0%20L472%2C124.0%20L474%2C127.9%20L476%2C113.6%20L478%2C24.3%20L480%2C108.2%20L482%2C150.4%20L484%2C126.1%20L486%2C124.0%20L488%2C124.0%20L490%2C124.0%20L492%2C124.0%20L494%2C124.0%20L496%2C124.0%20L498%2C123.9%20L500%2C123.8%20L502%2C123.4%20L504%2C122.3%20L506%2C120.2%20L508%2C116.6%20L510%2C111.8%20L512%2C106.7%20L514%2C103.0%20L516%2C102.1%20L518%2C104.5%20L520%2C109.1%20L522%2C114.2%20L524%2C118.5%20L526%2C121.4%20L528%2C122.9%20L530%2C123.6%20L532%2C123.9%20L534%2C124.0%20L536%2C124.0%20L538%2C124.0%20L540%2C124.0%20L542%2C124.0%20L544%2C124.0%20L546%2C124.0%20L548%2C124.0%20L550%2C124.0%20L552%2C124.0%20L554%2C124.0%20L556%2C124.0%20L558%2C124.0%20L560%2C124.0%20L562%2C124.0%20L564%2C124.0%20L566%2C124.0%20L568%2C124.0%20L570%2C124.0%20L572%2C124.0%20L574%2C124.0%20L576%2C124.0%20L578%2C124.0%20L580%2C124.0%20L582%2C124.0%20L584%2C124.0%20L586%2C124.0%20L588%2C124.0%20L590%2C124.0%20L592%2C123.9%20L594%2C123.6%20L596%2C122.2%20L598%2C118.7%20L600%2C114.2%20L602%2C112.0%20L604%2C114.5%20L606%2C119.1%20L608%2C122.3%20L610%2C123.6%20L612%2C123.9%20L614%2C124.0%20L616%2C124.0%20L618%2C127.9%20L620%2C113.6%20L622%2C24.3%20L624%2C108.2%20L626%2C150.4%20L628%2C126.1%20L630%2C124.0%20L632%2C124.0%20L634%2C124.0%20L636%2C124.0%20L638%2C124.0%20L640%2C124.0%20L642%2C123.9%20L644%2C123.8%20L646%2C123.4%20L648%2C122.3%20L650%2C120.2%20L652%2C116.6%20L654%2C111.8%20L656%2C106.7%20L658%2C103.0%20L660%2C102.1%20L662%2C104.5%20L664%2C109.1%20L666%2C114.2%20L668%2C118.5%20L670%2C121.4%20L672%2C122.9%20L674%2C123.6%20L676%2C123.9%20L678%2C124.0%20L680%2C124.0%20L682%2C124.0%20L684%2C124.0%20L686%2C124.0%20L688%2C124.0%20L690%2C124.0%20L692%2C124.0%20L694%2C124.0%20L696%2C124.0%20L698%2C124.0%20L700%2C124.0%20L702%2C124.0%20L704%2C124.0%20L706%2C124.0%20L708%2C124.0%20L710%2C124.0%20L712%2C124.0%20L714%2C124.0%20L716%2C124.0%20L718%2C124.0%20L720%2C124.0%20L722%2C124.0%20L724%2C124.0%20L726%2C124.0%20L728%2C124.0%20L730%2C124.0%20L732%2C124.0%20L734%2C124.0%20L736%2C123.9%20L738%2C123.6%20L740%2C122.2%20L742%2C118.7%20L744%2C114.2%20L746%2C112.0%20L748%2C114.5%20L750%2C119.1%20L752%2C122.3%20L754%2C123.6%20L756%2C123.9%20L758%2C124.0%20L760%2C124.0%20L762%2C127.9%20L764%2C113.6%20L766%2C24.3%20L768%2C108.2%20L770%2C150.4%20L772%2C126.1%20L774%2C124.0%20L776%2C124.0%20L778%2C124.0%20L780%2C124.0%20L782%2C124.0%20L784%2C124.0%20L786%2C123.9%20L788%2C123.8%20L790%2C123.4%20L792%2C122.3%20L794%2C120.2%20L796%2C116.6%20L798%2C111.8%20L800%2C106.7%20L802%2C103.0%20L804%2C102.1%20L806%2C104.5%20L808%2C109.1%20L810%2C114.2%20L812%2C118.5%20L814%2C121.4%20L816%2C122.9%20L818%2C123.6%20L820%2C123.9%20L822%2C124.0%20L824%2C124.0%20L826%2C124.0%20L828%2C124.0%20L830%2C124.0%20L832%2C124.0%20L834%2C124.0%20L836%2C124.0%20L838%2C124.0%20L840%2C124.0%20L842%2C124.0%20L844%2C124.0%20L846%2C124.0%20L848%2C124.0%20L850%2C124.0%20L852%2C124.0%20L854%2C124.0%20L856%2C124.0%20L858%2C124.0%20L860%2C124.0%20L862%2C124.0%20L864%2C124.0%20L866%2C124.0%20L868%2C124.0%20L870%2C124.0%20L872%2C124.0%20L874%2C124.0%20L876%2C124.0%20L878%2C124.0%20L880%2C123.9%20L882%2C123.6%20L884%2C122.2%20L886%2C118.7%20L888%2C114.2%20L890%2C112.0%20L892%2C114.5%20L894%2C119.1%20L896%2C122.3%20L898%2C123.6%20L900%2C123.9%20L902%2C124.0%20L904%2C124.0%20L906%2C127.9%20L908%2C113.6%20L910%2C24.3%20L912%2C108.2%20L914%2C150.4%20L916%2C126.1%20L918%2C124.0%20L920%2C124.0%20L922%2C124.0%20L924%2C124.0%20L926%2C124.0%20L928%2C124.0%20L930%2C123.9%20L932%2C123.8%20L934%2C123.4%20L936%2C122.3%20L938%2C120.2%20L940%2C116.6%20L942%2C111.8%20L944%2C106.7%20L946%2C103.0%20L948%2C102.1%20L950%2C104.5%20L952%2C109.1%20L954%2C114.2%20L956%2C118.5%20L958%2C121.4%20L960%2C122.9%20L962%2C123.6%20L964%2C123.9%20L966%2C124.0%20L968%2C124.0%20L970%2C124.0%20L972%2C124.0%20L974%2C124.0%20L976%2C124.0%20L978%2C124.0%20L980%2C124.0%20L982%2C124.0%20L984%2C124.0%20L986%2C124.0%20L988%2C124.0%20L990%2C124.0%20L992%2C124.0%20L994%2C124.0%20L996%2C124.0%20L998%2C124.0%20L1000%2C124.0%20L1002%2C124.0%20L1004%2C124.0%20L1006%2C124.0%20L1008%2C124.0%20L1010%2C124.0%20L1012%2C124.0%20L1014%2C124.0%20L1016%2C124.0%20L1018%2C124.0%20L1020%2C124.0%20L1022%2C124.0%20L1024%2C123.9%20L1026%2C123.6%20L1028%2C122.2%20L1030%2C118.7%20L1032%2C114.2%20L1034%2C112.0%20L1036%2C114.5%20L1038%2C119.1%20L1040%2C122.3%20L1042%2C123.6%20L1044%2C123.9%20L1046%2C124.0%20L1048%2C124.0%20L1050%2C127.9%20L1052%2C113.6%20L1054%2C24.3%20L1056%2C108.2%20L1058%2C150.4%20L1060%2C126.1%20L1062%2C124.0%20L1064%2C124.0%20L1066%2C124.0%20L1068%2C124.0%20L1070%2C124.0%20L1072%2C124.0%20L1074%2C123.9%20L1076%2C123.8%20L1078%2C123.4%20L1080%2C122.3%20L1082%2C120.2%20L1084%2C116.6%20L1086%2C111.8%20L1088%2C106.7%20L1090%2C103.0%20L1092%2C102.1%20L1094%2C104.5%20L1096%2C109.1%20L1098%2C114.2%20L1100%2C118.5%20L1102%2C121.4%20L1104%2C122.9%20L1106%2C123.6%20L1108%2C123.9%20L1110%2C124.0%20L1112%2C124.0%20L1114%2C124.0%20L1116%2C124.0%20L1118%2C124.0%20L1120%2C124.0%20L1122%2C124.0%20L1124%2C124.0%20L1126%2C124.0%20L1128%2C124.0%20L1130%2C124.0%20L1132%2C124.0%20L1134%2C124.0%20L1136%2C124.0%20L1138%2C124.0%20L1140%2C124.0%20L1142%2C124.0%20L1144%2C124.0%20L1146%2C124.0%20L1148%2C124.0%20L1150%2C124.0%20L1152%2C124.0%20L1154%2C124.0%20L1156%2C124.0%20L1158%2C124.0%20L1160%2C124.0%20L1162%2C124.0%20L1164%2C124.0%20L1166%2C124.0%20L1168%2C123.9%20L1170%2C123.6%20L1172%2C122.2%20L1174%2C118.7%20L1176%2C114.2%20L1178%2C112.0%20L1180%2C114.5%20L1182%2C119.1%20L1184%2C122.3%20L1186%2C123.6%20L1188%2C123.9%20L1190%2C124.0%20L1192%2C124.0%20L1194%2C127.9%20L1196%2C113.6%20L1198%2C24.3%20L1200%2C108.2%20L1202%2C150.4%20L1204%2C126.1%20L1206%2C124.0%20L1208%2C124.0%20L1210%2C124.0%20L1212%2C124.0%20L1214%2C124.0%20L1216%2C124.0%20L1218%2C123.9%20L1220%2C123.8%20L1222%2C123.4%20L1224%2C122.3%20L1226%2C120.2%20L1228%2C116.6%20L1230%2C111.8%20L1232%2C106.7%20L1234%2C103.0%20L1236%2C102.1%20L1238%2C104.5%20L1240%2C109.1%20L1242%2C114.2%20L1244%2C118.5%20L1246%2C121.4%20L1248%2C122.9%20L1250%2C123.6%20L1252%2C123.9%20L1254%2C124.0%20L1256%2C124.0%20L1258%2C124.0%20L1260%2C124.0%20L1262%2C124.0%20L1264%2C124.0%20L1266%2C124.0%20L1268%2C124.0%20L1270%2C124.0%20L1272%2C124.0%20L1274%2C124.0%20L1276%2C124.0%20L1278%2C124.0%20L1280%2C124.0%20L1282%2C124.0%20L1284%2C124.0%20L1286%2C124.0%20L1288%2C124.0%20L1290%2C124.0%20L1292%2C124.0%20L1294%2C124.0%20L1296%2C124.0%20L1298%2C124.0%20L1300%2C124.0%20L1302%2C124.0%20L1304%2C124.0%20L1306%2C124.0%20L1308%2C124.0%20L1310%2C124.0%20L1312%2C123.9%20L1314%2C123.6%20L1316%2C122.2%20L1318%2C118.7%20L1320%2C114.2%20L1322%2C112.0%20L1324%2C114.5%20L1326%2C119.1%20L1328%2C122.3%20L1330%2C123.6%20L1332%2C123.9%20L1334%2C124.0%20L1336%2C124.0%20L1338%2C127.9%20L1340%2C113.6%20L1342%2C24.3%20L1344%2C108.2%20L1346%2C150.4%20L1348%2C126.1%20L1350%2C124.0%20L1352%2C124.0%20L1354%2C124.0%20L1356%2C124.0%20L1358%2C124.0%20L1360%2C124.0%20L1362%2C123.9%20L1364%2C123.8%20L1366%2C123.4%20L1368%2C122.3%20L1370%2C120.2%20L1372%2C116.6%20L1374%2C111.8%20L1376%2C106.7%20L1378%2C103.0%20L1380%2C102.1%20L1382%2C104.5%20L1384%2C109.1%20L1386%2C114.2%20L1388%2C118.5%20L1390%2C121.4%20L1392%2C122.9%20L1394%2C123.6%20L1396%2C123.9%20L1398%2C124.0%20L1400%2C124.0%20L1402%2C124.0%20L1404%2C124.0%20L1406%2C124.0%20L1408%2C124.0%20L1410%2C124.0%20L1412%2C124.0%20L1414%2C124.0%20L1416%2C124.0%20L1418%2C124.0%20L1420%2C124.0%20L1422%2C124.0%20L1424%2C124.0%20L1426%2C124.0%20L1428%2C124.0%20L1430%2C124.0%20L1432%2C124.0%20L1434%2C124.0%20L1436%2C124.0%20L1438%2C124.0%20L1440%2C124.0%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E&quot;)"></div>
+ <h2>Βάλτε το Polar H10 σας σε δουλειά.</h2>
+ <p>Κατεβάστε το Strap ECG και καταγράψτε το πρώτο σας ΗΚΓ σε ένα λεπτό.</p>
+ <a class="badge light" href="https://apps.apple.com/app/id6844104440" rel="noopener"><img src="../assets/badges/el.svg" alt="Λήψη από το App Store" width="162" height="54"></a>
+</section>
+</main>
+<footer>
+ <p>Το Strap ECG δεν είναι ιατροτεχνολογικό προϊόν και δεν διαγιγνώσκει, θεραπεύει ή προλαμβάνει καμία ασθένεια. Αν δεν αισθάνεστε καλά, ζητήστε αμέσως ιατρική βοήθεια.</p>
+ <p class="small">Τα Polar και H10 είναι εμπορικά σήματα της Polar Electro Oy. Το Strap ECG δεν συνδέεται με την Polar ούτε εγκρίνεται από αυτήν. Τα Apple, το λογότυπο Apple, iPhone, iPad και Apple Watch είναι εμπορικά σήματα της Apple Inc.</p>
+ <p class="links"><a href="privacy.html">Πολιτική απορρήτου</a> · <a href="support.html">Υποστήριξη</a> · <a href="validation.html">Αναφορά επικύρωσης</a> · © 2026 Strap ECG</p>
+</footer>
+<script>
+document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement;
+ const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const next=dark?'light':'dark';r.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}});
+</script>
+</body>
+</html>
