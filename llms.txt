@@ -14,7 +14,7 @@
 - Apple Watch: optionally imports and analyses ECGs recorded with the ECG app on Apple Watch (from Apple Health).
 - Privacy: all analysis runs on the device; no accounts, servers, analytics or advertising. Optional sync via the user's own iCloud.
 - Price: one-time purchase on the App Store (US$9.99 in the United States; local prices elsewhere). No subscription or in-app purchases.
-- Languages: English, Czech, German, French, Spanish, Italian, Polish, Dutch, Portuguese (Brazil).
+- Languages: English, Czech, German, French, Spanish, Italian, Polish, Dutch, Portuguese (Brazil), Slovak, Romanian, Bulgarian, Greek.
 - Medical status: not a medical device; it does not diagnose. The irregular-rhythm pattern most often corresponds to atrial fibrillation, which only a doctor can confirm.
 
 ## Links
@@ -23,5 +23,5 @@
 - [App Store](https://apps.apple.com/app/id6844104440)
 - [Support](https://strapecg.app/support.html)
 - [Privacy Policy](https://strapecg.app/privacy.html)
-- Other languages: [Čeština](https://strapecg.app/cs/), [Deutsch](https://strapecg.app/de/), [Français](https://strapecg.app/fr/), [Español](https://strapecg.app/es/), [Italiano](https://strapecg.app/it/), [Polski](https://strapecg.app/pl/), [Nederlands](https://strapecg.app/nl/), [Português (Brasil)](https://strapecg.app/pt-BR/)
+- Other languages: [Čeština](https://strapecg.app/cs/), [Deutsch](https://strapecg.app/de/), [Français](https://strapecg.app/fr/), [Español](https://strapecg.app/es/), [Italiano](https://strapecg.app/it/), [Polski](https://strapecg.app/pl/), [Nederlands](https://strapecg.app/nl/), [Português (Brasil)](https://strapecg.app/pt-BR/), [Slovenčina](https://strapecg.app/sk/), [Română](https://strapecg.app/ro/), [Български](https://strapecg.app/bg/), [Ελληνικά](https://strapecg.app/el/)
 - Contact: support@strapecg.app
