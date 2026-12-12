@@ -302,12 +302,36 @@ footer .links a{color:var(--ink2)}
 .policy-text .cz h3{margin-top:18px}
 @media (max-width:860px){.policy{grid-template-columns:1fr}.toc{position:static}}
 .policy-text .tnote{background:var(--us);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.92rem;margin-bottom:28px}
+/* validační zpráva */
+.report{max-width:78ch;margin:0 auto;padding:clamp(28px,5vw,64px) 20px 24px}
+.report .eyebrow{color:var(--red-d);font-weight:650;font-size:.9rem;letter-spacing:.02em;margin:0 0 12px}
+.report h1{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.report .byline{color:var(--ink2);margin:0}
+.report .pdf a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
+.report h2{font-size:1.45rem;margin:2em 0 .5em}
+.report h3{font-size:1.1rem;margin:1.6em 0 .4em}
+.report p,.report li{color:var(--ink2)}
+.report strong{color:var(--ink)}
+.report .abstract{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 26px 12px;margin-top:28px}
+.report .regnote{border-left:4px solid var(--orange);padding-left:18px}
+.report .refs li{font-size:.92rem}
+.report .small{font-size:.85rem;color:var(--ink2)}
+.vtable{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;font-variant-numeric:tabular-nums}
+.vtable th,.vtable td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vtable th{font-weight:650;color:var(--ink);background:var(--us)}
+.vtable td{color:var(--ink2);background:none}
+.report section{padding:0;min-height:0;border:0}
+.report section.abstract{padding:4px 26px 12px}
+.vtable tr.sum td{font-weight:650;color:var(--ink)}
+.report .tablewrap{overflow-x:auto}
+@page{margin:16mm 15mm}
+@media print{.top,.final,footer,.report .pdf{display:none}.report{max-width:none;padding:0}.report .abstract{border-color:#ccc}body{background:#fff;font-size:10.5pt}.report h2{margin:1.3em 0 .4em;break-after:avoid}.report h3{break-after:avoid}.vtable{break-inside:avoid}.report li,.report p{orphans:3;widows:3}}
 </style>
 </head>
 <body class="docpage">
 <header class="top">
- <a class="brand" href=""><img src="assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
- <nav aria-label="Main"><a href="#how">How it works</a><a href="#ai">AI check</a><a href="#doctor">For your doctor</a><a href="#faq">FAQ</a></nav>
+ <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
+ <nav aria-label="Main"><a href="./#how">How it works</a><a href="./#ai">AI check</a><a href="./#doctor">For your doctor</a><a href="./#faq">FAQ</a></nav>
  <button class="theme" type="button" aria-label="Light or dark mode" title="Light or dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
  <details class="lang"><summary aria-label="Language">English</summary><ul><li><a href="support.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="cs/support.html" hreflang="cs" lang="cs">Čeština</a></li><li><a href="sk/support.html" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="de/support.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="fr/support.html" hreflang="fr" lang="fr">Français</a></li><li><a href="es/support.html" hreflang="es" lang="es">Español</a></li><li><a href="it/support.html" hreflang="it" lang="it">Italiano</a></li><li><a href="pl/support.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="nl/support.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="pt-BR/support.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="ro/support.html" hreflang="ro" lang="ro">Română</a></li><li><a href="bg/support.html" hreflang="bg" lang="bg">Български</a></li><li><a href="el/support.html" hreflang="el" lang="el">Ελληνικά</a></li></ul></details>
 </header>
@@ -342,7 +366,7 @@ footer .links a{color:var(--ink2)}
 <footer>
  <p>Strap ECG is not a medical device and does not diagnose, treat or prevent any disease. If you feel unwell, seek medical help immediately.</p>
  <p class="small">Polar and H10 are trademarks of Polar Electro Oy. Strap ECG is not affiliated with or endorsed by Polar. Apple, the Apple logo, iPhone, iPad and Apple Watch are trademarks of Apple Inc.</p>
- <p class="links"><a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a> · © 2026 Strap ECG</p>
+ <p class="links"><a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a> · <a href="validation.html" hreflang="en">Validation report</a> · © 2026 Strap ECG</p>
 </footer>
 <script>
 document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement;

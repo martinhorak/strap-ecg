@@ -303,6 +303,30 @@ footer .links a{color:var(--ink2)}
 .policy-text .cz h3{margin-top:18px}
 @media (max-width:860px){.policy{grid-template-columns:1fr}.toc{position:static}}
 .policy-text .tnote{background:var(--us);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.92rem;margin-bottom:28px}
+/* validační zpráva */
+.report{max-width:78ch;margin:0 auto;padding:clamp(28px,5vw,64px) 20px 24px}
+.report .eyebrow{color:var(--red-d);font-weight:650;font-size:.9rem;letter-spacing:.02em;margin:0 0 12px}
+.report h1{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.report .byline{color:var(--ink2);margin:0}
+.report .pdf a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
+.report h2{font-size:1.45rem;margin:2em 0 .5em}
+.report h3{font-size:1.1rem;margin:1.6em 0 .4em}
+.report p,.report li{color:var(--ink2)}
+.report strong{color:var(--ink)}
+.report .abstract{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 26px 12px;margin-top:28px}
+.report .regnote{border-left:4px solid var(--orange);padding-left:18px}
+.report .refs li{font-size:.92rem}
+.report .small{font-size:.85rem;color:var(--ink2)}
+.vtable{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;font-variant-numeric:tabular-nums}
+.vtable th,.vtable td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vtable th{font-weight:650;color:var(--ink);background:var(--us)}
+.vtable td{color:var(--ink2);background:none}
+.report section{padding:0;min-height:0;border:0}
+.report section.abstract{padding:4px 26px 12px}
+.vtable tr.sum td{font-weight:650;color:var(--ink)}
+.report .tablewrap{overflow-x:auto}
+@page{margin:16mm 15mm}
+@media print{.top,.final,footer,.report .pdf{display:none}.report{max-width:none;padding:0}.report .abstract{border-color:#ccc}body{background:#fff;font-size:10.5pt}.report h2{margin:1.3em 0 .4em;break-after:avoid}.report h3{break-after:avoid}.vtable{break-inside:avoid}.report li,.report p{orphans:3;widows:3}}
 </style>
 </head>
 <body>
@@ -361,6 +385,7 @@ footer .links a{color:var(--ink2)}
    <figure class="low"><strong>0</strong><figcaption>Fehlalarme in 437 Stunden gesunder Herzen</figcaption></figure>
   </div>
   <p class="foot">Getestet mit 2.656 Stunden EKG von 172 Personen aus vier von Kardiologen annotierten Datenbanken (MIT-BIH AF, Long-Term AF, MIT-BIH Arrhythmia und Normal Sinus Rhythm), auf 130 Hz umgerechnet wie beim Polar H10. Die Bewertung ist eine Information, keine Diagnose.</p>
+  <p class="foot report-link"><a href="../validation.html" hreflang="en">Vollständiger Validierungsbericht (Englisch) →</a></p>
  </div>
  <img class="phone" src="../assets/de/rhythm.jpg" alt="Rhythmusdiagramm einer regelmäßigen Aufnahme: eine schmale, längliche Wolke entlang der Diagonale" width="620" height="1347" loading="lazy">
 </section>
@@ -422,7 +447,7 @@ footer .links a{color:var(--ink2)}
 <footer>
  <p>Strap ECG ist kein Medizinprodukt und dient nicht der Diagnose, Behandlung oder Vorbeugung von Krankheiten. Wenn du dich unwohl fühlst, such sofort ärztliche Hilfe.</p>
  <p class="small">Polar und H10 sind Marken der Polar Electro Oy. Strap ECG steht in keiner Verbindung zu Polar und wird von Polar nicht unterstützt. Apple, das Apple Logo, iPhone, iPad und Apple Watch sind Marken der Apple Inc.</p>
- <p class="links"><a href="privacy.html">Datenschutzerklärung</a> · <a href="support.html">Support</a> · © 2026 Strap ECG</p>
+ <p class="links"><a href="privacy.html">Datenschutzerklärung</a> · <a href="support.html">Support</a> · <a href="../validation.html" hreflang="en">Validierungsbericht</a> · © 2026 Strap ECG</p>
 </footer>
 <script>
 document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement;
