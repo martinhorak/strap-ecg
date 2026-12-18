@@ -348,7 +348,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Methods.</strong> 173 recordings from 172 people in four public PhysioNet databases annotated by cardiologists (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2,656 hours, 1,127 hours of AF) were resampled to 130 Hz and processed with the same Swift and Core ML code as the app. We report sensitivity and false-positive rate per 30-second segment, and detection per recording, with 95% Wilson confidence intervals.</p>
 <p><strong>Results.</strong> The app's combined result flagged 97.9% (95% CI 97.8–98.0) of 125,946 AF segments, with a false-positive rate of 2.5% (2.5–2.6) in 164,055 non-AF segments. 110 of 113 recordings with AF (97.3%, 92.5–99.1) received an orange or red result; the three missed recordings contained only 1.4–1.6 minutes of AF and were shown in yellow. In 437 hours of normal sinus rhythm from 18 healthy people there was no false alarm (0 of 45,899 segments; upper 95% bound 0.008%).</p>
 <p><strong>Conclusions.</strong> On retrospective reference data the on-device analysis detects AF with high sensitivity and very few false alarms in healthy rhythm. False alarms concentrate in patients with other arrhythmias. A prospective study with the Polar H10 worn on the chest is still needed. Strap ECG is not a medical device.</p>
-<p><strong>Update 1.1 – premature beats and repeating patterns.</strong> On 197 recordings with beat-by-beat cardiologist labels (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98.6 hours, 39,469 isolated premature beats) the revised early-beat detector in Strap ECG 1.10 found 29.0% of isolated premature beats (previous version 18.6%), and 96–99.6% of its findings were true premature beats. The new detector of bigeminy and trigeminy found 57% of bigeminy and 81% of trigeminy episodes lasting at least 10 seconds, with 92% and 94% of the reported time correct (section 5).</p>
+<p><strong>Update 1.1 – premature beats and repeating patterns.</strong> On 197 recordings with beat-by-beat cardiologist labels (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98.6 hours, 39,469 isolated premature beats) the revised early-beat detector in Strap ECG 1.10 found 29.0% of isolated premature beats (previous version 18.6%), and 96–99.6% of its findings were true premature beats. The new detector of bigeminy and trigeminy found 57% of bigeminy and 81% of trigeminy episodes lasting at least 10 seconds, with 92% and 94% of the reported time correct (section 5). Counting premature beats inside detected bigeminy and trigeminy as well, the app covered 36.2% of all 52,967 premature beats outside atrial fibrillation, flutter and tachycardia (previous version 14.1%).</p>
 </section>
 
 <section>
@@ -463,6 +463,14 @@ footer .links a{color:var(--ink2)}
 </tbody>
 </table></div>
 <p>Two observations shaped the method. With wide ventricular beats the beat detector often places the peak at a different point of the complex, so the short–long timing is blurred, while the shape alternates very clearly (correlation with the typical beat about 0.99, 0.05, 0.99, 0.05). The detector therefore also accepts a premature beat recognised by its different shape. Conversely, a tall T wave occasionally counted as a beat creates a perfectly regular short–long rhythm; requiring at least 0.40 s between a beat and the premature beat removed most of these false patterns (INCART bigeminy precision 75% → 93%). The lower trigeminy precision in MIT-BIH comes almost entirely from record 208, where a ventricular beat and a fusion beat alternate with normal beats – a closely related pattern not counted as trigeminy by the reference.</p>
+<h3>5.4 All premature beats</h3>
+<p>The share of all premature beats – isolated, in pairs or in patterns, outside atrial fibrillation, flutter and tachycardia – that the app reports, either as an early beat or as part of a bigeminy or trigeminy episode.</p>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Database</th><th>Premature beats</th><th>As early beats</th><th>As early beats or in a pattern</th><th>Previous version</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>8,642</td><td>16.4%</td><td>32.6% (31.7–33.6)</td><td>6.4%</td></tr><tr><td>MIT-BIH Supraventricular</td><td>22,164</td><td>20.6%</td><td>32.4% (31.8–33.1)</td><td>15.9%</td></tr><tr><td>INCART</td><td>22,161</td><td>25.9%</td><td>41.2% (40.6–41.9)</td><td>15.3%</td></tr><tr class="sum"><td>Total</td><td>52,967</td><td>22.1%</td><td>36.2% (35.8–36.6)</td><td>14.1%</td></tr>
+</tbody>
+</table></div>
 </section>
 
 <section>
