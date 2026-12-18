@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Rapporto di validazione · Versione 1.1 · 18 dicembre 2026</p>
+<p class="eyebrow">Rapporto di validazione · Versione 1.2 · 18 dicembre 2026</p>
 <h1>Rilevamento della fibrillazione atriale in un ECG a una derivazione da fascia toracica: validazione retrospettiva dell’algoritmo on-device di Strap ECG su 2.656 ore di registrazioni Holter annotate</h1>
 <p class="byline">Martin Horák, sviluppatore di Strap ECG · Contatto: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">Questa è una traduzione; fa fede la versione inglese. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,7 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Metodi.</strong> 173 registrazioni di 172 persone provenienti da quattro database pubblici PhysioNet annotati da cardiologi (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2.656 ore, di cui 1.127 ore di FA) sono state ricampionate a 130 Hz ed elaborate con lo stesso codice Swift e Core ML dell’app. Riportiamo la sensibilità e il tasso di falsi positivi per segmento di 30 secondi, nonché il rilevamento per registrazione, con intervalli di confidenza di Wilson al 95%.</p>
 <p><strong>Risultati.</strong> Il risultato combinato dell’app ha segnalato il 97,9% (IC 95% 97,8–98,0) di 125.946 segmenti con FA, con un tasso di falsi positivi del 2,5% (2,5–2,6) su 164.055 segmenti senza FA. 110 delle 113 registrazioni con FA (97,3%, 92,5–99,1) hanno ricevuto un risultato arancione o rosso; le tre registrazioni non rilevate contenevano solo 1,4–1,6 minuti di FA e sono state mostrate in giallo. In 437 ore di ritmo sinusale normale di 18 persone sane non si è verificato alcun falso allarme (0 su 45.899 segmenti; limite superiore al 95% 0,008%).</p>
 <p><strong>Conclusioni.</strong> Su dati di riferimento retrospettivi, l’analisi on-device rileva la FA con elevata sensibilità e pochissimi falsi allarmi in presenza di ritmo sano. I falsi allarmi si concentrano nei pazienti con altre aritmie. È ancora necessario uno studio prospettico con la Polar H10 indossata sul torace. Strap ECG non è un dispositivo medico.</p>
-<p><strong>Aggiornamento 1.1 – battiti prematuri e pattern ripetitivi.</strong> Su 197 registrazioni in cui i cardiologi hanno annotato ogni singolo battito (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 ore, 39.469 battiti prematuri isolati), il rilevatore rivisto dei battiti prematuri di Strap ECG 1.10 ha individuato il 29,0% dei battiti prematuri isolati (versione precedente 18,6%), e il 96–99,6% dei suoi rilevamenti erano veri battiti prematuri. Il nuovo rilevatore di bigeminismo e trigeminismo ha individuato il 57% degli episodi di bigeminismo e l’81% degli episodi di trigeminismo della durata di almeno 10 secondi, con rispettivamente il 92% e il 94% del tempo segnalato corretto (sezione 5). Contando anche i battiti prematuri all’interno di bigeminismo e trigeminismo rilevati, l’app ha coperto il 36,2% dei 52.967 battiti prematuri al di fuori di fibrillazione e flutter atriale e tachicardia (versione precedente 14,1%).</p>
+<p><strong>Aggiornamento 1.2 – battiti prematuri, il loro tipo e pattern ripetitivi.</strong> Strap ECG 1.10 combina regole con un’IA sul dispositivo che valuta ogni battito. Su 197 registrazioni in cui i cardiologi hanno annotato ogni singolo battito (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 ore, 52.967 battiti prematuri), l’app ha individuato il 47,0% (IC 95% 46,5–47,5) dei battiti prematuri isolati (solo regole nella versione 1.9: 27,9%) e il 46,9% di tutti i battiti prematuri, compresi quelli all’interno di bigeminismo o trigeminismo (1.9: 36,1%), mentre il 98,4% dei suoi rilevamenti erano veri battiti prematuri. Un battito segnalato come ventricolare era ventricolare nel 97,3% dei casi, uno segnalato come probabilmente atriale era sopraventricolare nell’81,3%. I risultati dell’IA derivano dall’addestramento su due database e dal test sul terzo (sezione 5).</p>
 </section>
 
 <section>
@@ -360,11 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Algoritmo valutato</h2>
-<p>Tutta l’elaborazione avviene sul dispositivo; nessun dato lascia il telefono. L’analisi della fibrillazione atriale valutata è quella di Strap ECG 1.7 (build 19) ed è rimasta invariata nelle versioni successive; i battiti prematuri e i pattern sono valutati come in Strap ECG 1.10.</p>
+<p>Tutta l’elaborazione avviene sul dispositivo; nessun dato lascia il telefono. L’analisi della fibrillazione atriale valutata è quella di Strap ECG 1.7 (build 19); le versioni successive aggiungono una ricerca dei battiti persi dopo picchi di rumore, ricontrollata su tutti e quattro i database con risultati identici (sezione 4). I battiti prematuri e i pattern sono valutati come in Strap ECG 1.10.</p>
 <ol>
 <li><strong>Rilevamento dei battiti e analisi degli intervalli RR.</strong> I picchi R vengono rilevati nel segnale a 130 Hz; per finestre di 30 secondi di intervalli RR viene calcolato un punteggio di irregolarità (misure di differenze successive e di dispersione). Le soglie sono state scelte mediante validazione incrociata per registrazione sul database MIT-BIH AF. I segmenti con scarsa qualità del segnale vengono esclusi.</li>
 <li><strong>Reti neurali.</strong> Un ensemble di quattro reti convoluzionali e di attenzione pubblicate (ECG-DualNet, licenza MIT), addestrate esclusivamente sui dati a una derivazione della PhysioNet/CinC Challenge 2017, classifica ogni finestra di 30 secondi come normale, altro ritmo, FA o rumore. I modelli vengono eseguiti in Core ML con pesi a 8 bit; la concordanza con i modelli a precisione piena è del 99,5–100%. Nessuno dei database di test è stato usato per l’addestramento.</li>
-<li><strong>Battiti prematuri e pattern</strong> (sezione 5). Un battito è considerato prematuro quando il suo intervallo è più breve di almeno il 15% rispetto al precedente ed è seguito da una pausa più lunga; il battito stesso può avere una morfologia diversa. Un battito prematuro ogni due, ripetuto almeno quattro volte, viene segnalato come bigeminismo; uno ogni tre, ripetuto almeno tre volte, come trigeminismo. Battiti prematuri frequenti (più dell’1% dei battiti) o un pattern ripetitivo danno un risultato giallo.</li>
+<li><strong>Battiti prematuri, il loro tipo e pattern</strong> (sezione 5). Le regole segnalano un battito il cui intervallo è più breve di almeno il 15% rispetto al precedente ed è seguito da una pausa più lunga. Inoltre, un’IA sul dispositivo (una piccola rete convoluzionale e alberi con gradient boosting, mediati) classifica ogni battito come normale, sopraventricolare, ventricolare o non-battito (un’onda T o rumore conteggiati dal rilevatore); vengono aggiunti i battiti con probabilità di essere prematuri superiore al 99%, e ogni battito prematuro viene etichettato come ventricolare o probabilmente atriale. Un battito prematuro ogni due, ripetuto almeno quattro volte, viene segnalato come bigeminismo; uno ogni tre, ripetuto almeno tre volte, come trigeminismo. Battiti prematuri frequenti (più dell’1% dei battiti) o un pattern ripetitivo danno un risultato giallo.</li>
 <li><strong>Combinazione (risultato dell’app).</strong> Un periodo è <em>confermato</em> come ritmo irregolare quando il rilevatore RR e l’IA concordano per almeno 30 secondi. La registrazione è mostrata in <em>arancione</em> quando il ritmo irregolare confermato dura complessivamente almeno 60 secondi (o metà di una registrazione breve) oppure quando compare una pausa (un intervallo superiore a 2 s e a 1,7 volte la mediana locale, su segnale pulito); in <em>rosso</em> quando il ritmo irregolare confermato dura complessivamente almeno 10 minuti o 5 minuti consecutivi, oppure una pausa raggiunge 3 secondi; in <em>giallo</em> in caso di irregolarità brevi o non confermate o di battiti prematuri frequenti; in <em>verde</em> negli altri casi.</li>
 </ol>
 </section>
@@ -421,57 +421,73 @@ footer .links a{color:var(--ink2)}
 <li><strong>I falsi allarmi</strong> si sono verificati soprattutto in persone con aritmie note: nel database Long-Term AF è stato segnalato il 3,7% dei segmenti senza FA distanti più di 2 minuti da un episodio di FA (ectopia frequente, bradicardia sinusale e altri ritmi in pazienti con FA). In prossimità dell’inizio o della fine di un episodio di FA il tasso è più elevato, perché i confini delle annotazioni e le finestre di 30 secondi non coincidono esattamente.</li>
 <li>Nel database MIT-BIH Arrhythmia due registrazioni senza FA sono risultate arancioni: la 207 (diverse aritmie ventricolari e sopraventricolari) e la 232 (bradicardia sinusale con pause lunghe). In entrambi i casi sarebbe opportuna una valutazione medica.</li>
 <li>Nelle persone sane (database Normal Sinus Rhythm, 437 h) né l’IA né il risultato combinato hanno prodotto un solo falso allarme. Il rilevatore RR da solo ha segnalato il 2,7% di questi segmenti, motivo per cui l’app richiede la concordanza con l’IA prima di mostrare l’arancione.</li>
+<li><strong>Ricontrollo con Strap ECG 1.10.</strong> La versione 1.10 aggiunge una ricerca dei battiti che il rilevatore ha perso subito dopo un picco di rumore. Tutti e quattro i database sono stati rielaborati: il risultato dell’app è stato identico (sensibilità 97,9%, tasso di falsi positivi 2,5%, 110 delle 113 registrazioni con FA, nessun falso allarme in 437 ore di ritmo sinusale normale).</li>
 </ul>
 </section>
 
 <section>
-<h2>5. Battiti prematuri, bigeminismo e trigeminismo</h2>
-<p>Sezione aggiunta nella versione 1.1 di questo rapporto. Il rilevamento di battiti prematuri, bigeminismo e trigeminismo è valutato come in Strap ECG 1.10.</p>
+<h2>5. Battiti prematuri, il loro tipo, bigeminismo e trigeminismo</h2>
+<p>Sezione aggiunta nella versione 1.1 e aggiornata nella versione 1.2 di questo rapporto per Strap ECG 1.10, che alle regole della versione 1.9 aggiunge un’IA sul dispositivo per i singoli battiti.</p>
 <h3>5.1 Dati e metodi</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Database (PhysioNet)</th><th>Registrazioni</th><th>Ore</th><th>Battiti prematuri isolati (ventricolari / sopraventricolari)</th><th>Battiti normali</th></tr></thead>
+<thead><tr><th>Database (PhysioNet)</th><th>Registrazioni</th><th>Ore</th><th>Battiti prematuri (isolati)</th><th>Battiti normali</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia (senza 4 registrazioni con pacemaker)</td><td>44</td><td>22,1</td><td>3.367 (2.681 / 686)</td><td>90.125</td></tr>
-<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16.735 (8.320 / 8.415)</td><td>162.339</td></tr>
-<tr><td>St Petersburg INCART 12-lead Arrhythmia (derivazione II)</td><td>75</td><td>37,5</td><td>19.367 (17.554 / 1.813)</td><td>153.676</td></tr>
-<tr class="sum"><td>Totale</td><td>197</td><td>98,6</td><td>39.469 (28.555 / 10.914)</td><td>406.140</td></tr>
+<tr><td>MIT-BIH Arrhythmia (senza 4 registrazioni con pacemaker)</td><td>44</td><td>22,1</td><td>8.642 (5.498)</td><td>90.125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>22.164 (16.735)</td><td>162.339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (derivazione II)</td><td>75</td><td>37,5</td><td>22.161 (19.367)</td><td>153.676</td></tr>
+<tr class="sum"><td>Totale</td><td>197</td><td>98,6</td><td>52.967 (41.600)</td><td>406.140</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Riferimento.</strong> Annotazione di ogni battito eseguita da cardiologi. Un battito prematuro <em>isolato</em> è un battito prematuro ventricolare o sopraventricolare preceduto e seguito da un battito normale, al di fuori di fibrillazione atriale, flutter e tachicardia. Un rilevamento corrisponde a un battito annotato se cade entro 0,3 s da esso.</li>
+<li><strong>Riferimento.</strong> Annotazione di ogni battito eseguita da cardiologi. I battiti prematuri sono battiti prematuri ventricolari o sopraventricolari al di fuori di fibrillazione atriale, flutter e tachicardia; quelli <em>isolati</em> sono preceduti e seguiti da un battito normale. Un rilevamento corrisponde a un battito annotato se cade entro 0,3 s da esso.</li>
+<li><strong>Addestramento e test dell’IA.</strong> L’IA vede ogni battito come lo vede l’app: il segnale filtrato e i battiti rilevati dal codice dell’app stessa, una finestra di 1,4 secondi attorno al battito e gli intervalli circostanti. È stata addestrata su 466.097 battiti, inclusi 9.004 rilevamenti senza annotazione del cardiologo (onde T e rumore conteggiati come battiti), affinché impari a scartarli. Tutti i valori dell’IA riportati di seguito derivano dall’addestramento su due database e dal test sul terzo, mai sugli stessi pazienti; l’app applica poi le stesse salvaguardie dell’uso reale (nessun rilevamento dell’IA accanto a battiti rumorosi o all’interno di periodi di ritmo irregolare).</li>
 <li><strong>Bigeminismo e trigeminismo.</strong> Gli episodi di riferimento sono le annotazioni del ritmo per bigeminismo e trigeminismo, ove disponibili, più ogni sequenza nelle annotazioni dei battiti in cui un battito ogni due è prematuro almeno quattro volte di seguito, oppure uno ogni tre almeno tre volte. Un episodio della durata di almeno 10 s è considerato individuato quando l’app segnala lo stesso pattern per almeno metà della sua durata; la precisione è la quota del tempo segnalato che ricade in un qualsiasi bigeminismo o trigeminismo (±2 s).</li>
 <li><strong>Segnale.</strong> Come nella sezione 3: un canale ricampionato a 130 Hz ed elaborato dal codice Swift dell’app stessa.</li>
 </ul>
-<h3>5.2 Battiti prematuri</h3>
+<h3>5.2 Battiti prematuri isolati</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Database</th><th>Battiti prematuri isolati individuati (versione precedente)</th><th>Ventricolari / sopraventricolari</th><th>Rilevamenti che sono veri battiti prematuri</th><th>Falsi rilevamenti ogni 10.000 battiti normali (versione precedente)</th></tr></thead>
+<thead><tr><th>Database</th><th>Individuati – 1.9 (regole)</th><th>Individuati – 1.10 (regole + IA)</th><th>Ventricolari / sopraventricolari (1.10)</th><th>Rilevamenti che sono veri battiti prematuri (1.10)</th><th>Falsi rilevamenti ogni 10.000 battiti normali (1.9 → 1.10)</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>35,9% (34,3–37,5) (12,5%)</td><td>36,9% / 32,1%</td><td>99,6%</td><td>0,3 (1,2)</td></tr>
-<tr><td>MIT-BIH Supraventricular</td><td>27,0% (26,4–27,7) (21,0%)</td><td>26,6% / 27,5%</td><td>96,0%</td><td>11,6 (5,7)</td></tr>
-<tr><td>INCART</td><td>29,6% (29,0–30,3) (17,5%)</td><td>27,6% / 49,3%</td><td>98,8%</td><td>4,2 (0,5)</td></tr>
-<tr class="sum"><td>Totale</td><td>29,0% (28,6–29,5) (18,6%)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>24,2%</td><td>51,0% (49,7–52,3)</td><td>53,2% / 35,8%</td><td>99,0%</td><td>0,2 → 3,2</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0%</td><td>36,2% (35,5–36,9)</td><td>41,6% / 30,8%</td><td>96,6%</td><td>11,1 → 13,1</td></tr>
+<tr><td>INCART</td><td>29,6%</td><td>55,2% (54,5–55,9)</td><td>55,3% / 54,7%</td><td>99,4%</td><td>3,9 → 4,4</td></tr>
+<tr class="sum"><td>Totale</td><td>27,9%</td><td>47,0% (46,5–47,5)</td><td>51,2% / 35,1%</td><td>98,4%</td><td>6,0 → 7,6</td></tr>
 </tbody>
 </table></div>
-<p>Il rilevatore è volutamente prudente: segnala un battito prematuro solo quando è chiaramente anticipato, seguito da una pausa, circondato da un segnale pulito e non all’interno di un periodo di ritmo irregolare. Nel database MIT-BIH Arrhythmia è stato individuato il 77,5% dei battiti prematuri isolati anticipati di almeno il 15% e con battiti vicini puliti. La maggior parte dei battiti non rilevati è anticipata di meno del 15% (cosa che la sola tempistica non può distinguere dalla normale variazione della frequenza cardiaca), si trova accanto a rumore oppure fa parte di un bigeminismo o trigeminismo, che vengono segnalati separatamente. Nel database Supraventricular i falsi rilevamenti provengono principalmente da quattro registrazioni: tipicamente un battito circa 400 ms dopo il precedente, tra intervalli di 680 e 820 ms, seguito da una pausa e annotato come normale; per tempistica questi battiti si comportano come battiti prematuri.</p>
-<h3>5.3 Bigeminismo e trigeminismo</h3>
+<p>L’IA aggiunge soprattutto battiti prematuri ventricolari, riconosciuti dalla loro morfologia; i battiti sopraventricolari hanno una morfologia normale e vengono individuati soprattutto in base alla tempistica. I battiti anticipati di meno del 15% circa non possono essere distinti dalla normale variazione della frequenza cardiaca. Nel test sul database escluso dall’addestramento, l’IA ha classificato come prematuri lo 0% (MIT-BIH, INCART) e il 2,4% (Supraventricular) dei rilevamenti che non erano veri battiti. Nel database Supraventricular molti falsi rilevamenti provengono da quattro registrazioni con battiti che per tempistica si comportano come battiti prematuri ma sono annotati come normali.</p>
+<h3>5.3 Ventricolare o atriale</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Database</th><th>Segnalati come ventricolari – corretti</th><th>Segnalati come probabilmente atriali – corretti</th><th>Complessivo</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>99,0% (2.670)</td><td>65,9% (349)</td><td>95,2%</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>89,8% (3.837)</td><td>95,9% (2.342)</td><td>92,1%</td></tr>
+<tr><td>INCART</td><td>99,9% (9.249)</td><td>63,0% (1.576)</td><td>94,5%</td></tr>
+<tr class="sum"><td>Totale</td><td>97,3% (15.756)</td><td>81,3% (4.267)</td><td>93,9%</td></tr>
+</tbody>
+</table></div>
+<p>Tra i veri battiti prematuri individuati dall’app. I battiti prematuri ventricolari sono quelli di cui i medici chiedono più spesso in caso di palpitazioni; l’app li etichetta in modo affidabile. Un’etichetta sopraventricolare viene mostrata come «probabilmente atriale».</p>
+<h3>5.4 Bigeminismo e trigeminismo</h3>
 <div class="tablewrap"><table class="vtable">
 <thead><tr><th>Database</th><th>Episodi di bigeminismo individuati</th><th>Bigeminismo: quota corretta del tempo segnalato</th><th>Episodi di trigeminismo individuati</th><th>Trigeminismo: quota corretta del tempo segnalato</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51%, 40–62)</td><td>89%</td><td>23 / 51 (45%, 32–59)</td><td>74%</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>37 / 74 (50%, 39–61)</td><td>89%</td><td>23 / 51 (45%, 32–59)</td><td>74%</td></tr>
 <tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64%, 54–72)</td><td>95%</td><td>86 / 118 (73%, 64–80)</td><td>90%</td></tr>
 <tr><td>INCART</td><td>84 / 154 (55%, 47–62)</td><td>93%</td><td>209 / 226 (92%, 88–95)</td><td>99%</td></tr>
-<tr class="sum"><td>Totale</td><td>189 / 333 (57%, 51–62)</td><td>92%</td><td>318 / 395 (81%, 76–84)</td><td>94%</td></tr>
+<tr class="sum"><td>Totale</td><td>188 / 333 (56%, 51–62)</td><td>93%</td><td>318 / 395 (81%, 76–84)</td><td>94%</td></tr>
 </tbody>
 </table></div>
-<p>Due osservazioni hanno orientato il metodo. Con battiti ventricolari larghi, il rilevatore dei battiti colloca spesso il picco in un punto diverso del complesso, per cui l’alternanza breve–lungo risulta sfumata, mentre la morfologia si alterna in modo molto netto (correlazione con il battito tipico di circa 0,99; 0,05; 0,99; 0,05). Il rilevatore accetta quindi anche un battito prematuro riconosciuto dalla sua morfologia diversa. Al contrario, un’onda T alta, occasionalmente conteggiata come battito, crea un ritmo breve–lungo perfettamente regolare; richiedere almeno 0,40 s tra un battito e il battito prematuro ha eliminato la maggior parte di questi falsi pattern (precisione del bigeminismo in INCART 75% → 93%). La minore precisione del trigeminismo in MIT-BIH deriva quasi interamente dalla registrazione 208, in cui un battito ventricolare e un battito di fusione si alternano con battiti normali – un pattern strettamente correlato che il riferimento non considera trigeminismo.</p>
-<h3>5.4 Tutti i battiti prematuri</h3>
-<p>Quota di tutti i battiti prematuri – isolati, a coppie o in pattern, al di fuori di fibrillazione e flutter atriale e tachicardia – che l’app segnala, come battito precoce o come parte di un episodio di bigeminismo o trigeminismo.</p>
+<p>Con battiti ventricolari larghi, il rilevatore dei battiti colloca spesso il picco in un punto diverso del complesso, per cui l’alternanza breve–lungo risulta sfumata mentre la morfologia si alterna in modo netto; il rilevatore dei pattern accetta quindi anche un battito prematuro riconosciuto dalla sua morfologia. Un’onda T alta, occasionalmente conteggiata come battito, crea un ritmo breve–lungo regolare; richiedere almeno 0,40 s tra un battito e il battito prematuro elimina la maggior parte di questi casi. La minore precisione del trigeminismo in MIT-BIH deriva quasi interamente dalla registrazione 208 (battiti ventricolari e di fusione che si alternano con battiti normali).</p>
+<h3>5.5 Tutti i battiti prematuri</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Database</th><th>Battiti prematuri</th><th>Come battiti precoci</th><th>Come battiti precoci o in un pattern</th><th>Versione precedente</th></tr></thead>
+<thead><tr><th>Database</th><th>Battiti prematuri</th><th>1.9 (regole, pattern inclusi)</th><th>1.10 come battiti precoci</th><th>1.10 come battiti precoci o in un pattern</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>8.642</td><td>16,4%</td><td>32,6% (31,7–33,6)</td><td>6,4%</td></tr><tr><td>MIT-BIH Supraventricular</td><td>22.164</td><td>20,6%</td><td>32,4% (31,8–33,1)</td><td>15,9%</td></tr><tr><td>INCART</td><td>22.161</td><td>25,9%</td><td>41,2% (40,6–41,9)</td><td>15,3%</td></tr><tr class="sum"><td>Totale</td><td>52.967</td><td>22,1%</td><td>36,2% (35,8–36,6)</td><td>14,1%</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>8.642</td><td>32,6%</td><td>34,9%</td><td>45,5% (44,5–46,6)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>22.164</td><td>32,4%</td><td>27,9%</td><td>36,7% (36,1–37,3)</td></tr>
+<tr><td>INCART</td><td>22.161</td><td>41,2%</td><td>48,9%</td><td>57,6% (56,9–58,2)</td></tr>
+<tr class="sum"><td>Totale</td><td>52.967</td><td>36,1%</td><td>37,8%</td><td>46,9% (46,4–47,3)</td></tr>
 </tbody>
 </table></div>
+<p>Tutti i battiti prematuri – isolati, a coppie o in pattern – al di fuori di fibrillazione e flutter atriale e tachicardia, considerati individuati quando l’app li segnala come battito precoce o come parte di un episodio di bigeminismo o trigeminismo.</p>
 </section>
 
 <section>
@@ -482,15 +498,15 @@ footer .links a{color:var(--ink2)}
 <li><strong>Taratura delle soglie.</strong> Le soglie RR sono state scelte mediante validazione incrociata per registrazione sul database MIT-BIH AF, per cui i risultati su tale database possono essere leggermente ottimistici. Gli altri tre database non sono stati usati per alcuna taratura.</li>
 <li><strong>Registrazioni datate, diversità limitata.</strong> I database sono stati registrati prevalentemente tra gli anni Ottanta e i Duemila negli Stati Uniti; età, sesso ed etnia sono riportati in modo incompleto.</li>
 <li><strong>Indipendenza dei segmenti.</strong> Gli intervalli di confidenza a livello di segmento ignorano la correlazione all’interno delle registrazioni.</li>
-<li><strong>Ambito.</strong> Sono stati valutati fibrillazione atriale, battiti prematuri, bigeminismo e trigeminismo. L’app non rileva infarti né altre condizioni acute e non distingue i battiti prematuri ventricolari da quelli sopraventricolari.</li>
-<li><strong>Taratura dei rilevatori di battiti prematuri e pattern.</strong> Le soglie per i battiti prematuri sono state sviluppate sul database MIT-BIH Arrhythmia e poi verificate senza modifiche sugli altri due database. Le soglie per bigeminismo e trigeminismo sono state scelte su tutti e tre i database (un numero ridotto di parametri), per cui tali risultati possono essere ottimistici. Le annotazioni dei battiti possono contenere errori, il che influisce sia sulla sensibilità sia sui falsi rilevamenti.</li>
+<li><strong>Ambito.</strong> Sono stati valutati fibrillazione atriale, battiti prematuri e il loro tipo, bigeminismo e trigeminismo. L’app non rileva infarti né altre condizioni acute. Il tipo di un battito prematuro è una stima ricavata da una sola derivazione; le classificazioni sopraventricolari sono meno affidabili (81%) di quelle ventricolari (97%).</li>
+<li><strong>Taratura dei rilevatori di battiti prematuri e pattern.</strong> Le soglie delle regole per i battiti prematuri sono state sviluppate sul database MIT-BIH Arrhythmia e verificate senza modifiche sugli altri due database. L’IA è stata valutata solo sul database escluso dall’addestramento; la versione nell’app è addestrata su tutti e tre. Le soglie per bigeminismo e trigeminismo sono state scelte su tutti e tre i database (un numero ridotto di parametri), per cui tali risultati possono essere ottimistici. Le annotazioni dei battiti possono contenere errori e l’IA non è ancora stata testata su registrazioni con fascia toracica annotate da un cardiologo.</li>
 <li><strong>Conflitto di interessi.</strong> L’autore sviluppa e vende l’app. Il codice di analisi e i risultati per singola registrazione sono disponibili su richiesta, affinché i risultati possano essere riprodotti in modo indipendente.</li>
 </ul>
 </section>
 
 <section>
 <h2>7. Conclusione</h2>
-<p>Su 2.656 ore di registrazioni di riferimento pubbliche, l’analisi on-device di Strap ECG ha segnalato il 97,9% dei segmenti di 30 secondi con fibrillazione atriale e 110 delle 113 registrazioni con FA, senza alcun falso allarme in 437 ore di ritmo sano. I battiti prematuri vengono segnalati in modo prudente – meno di un terzo di tutti i battiti prematuri isolati, ma quasi tutti quelli segnalati sono reali – e la maggior parte degli episodi di bigeminismo e trigeminismo viene riconosciuta. Questi risultati supportano l’uso dell’app come strumento per catturare gli episodi e portare una registrazione al medico, non come diagnosi. Il passo successivo è un confronto prospettico con un Holter clinico in persone che indossano una Polar H10.</p>
+<p>Su 2.656 ore di registrazioni di riferimento pubbliche, l’analisi on-device di Strap ECG ha segnalato il 97,9% dei segmenti di 30 secondi con fibrillazione atriale e 110 delle 113 registrazioni con FA, senza alcun falso allarme in 437 ore di ritmo sano. Con l’IA della versione 1.10 l’app riconosce circa la metà di tutti i battiti prematuri, quasi tutti quelli segnalati sono reali e i battiti prematuri ventricolari vengono identificati in modo affidabile: un’informazione che i medici usano per decidere se servono altri esami. Questi risultati supportano l’uso dell’app come strumento per catturare gli episodi e portare una registrazione al medico, non come diagnosi. Il passo successivo è un confronto prospettico con un Holter clinico in persone che indossano una Polar H10.</p>
 </section>
 
 <section class="regnote">

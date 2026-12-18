@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Validační zpráva · Verze 1.1 · 18. prosince 2026</p>
+<p class="eyebrow">Validační zpráva · Verze 1.2 · 18. prosince 2026</p>
 <h1>Detekce fibrilace síní v jednosvodovém EKG z hrudního pásu: retrospektivní validace algoritmu Strap ECG běžícího v zařízení na 2 656 hodinách anotovaných holterovských záznamů</h1>
 <p class="byline">Martin Horák, vývojář Strap ECG · Kontakt: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">Toto je překlad; závazná je anglická verze. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,7 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Metody.</strong> 173 záznamů od 172 osob ze čtyř veřejných databází PhysioNet anotovaných kardiology (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2 656 hodin, z toho 1 127 hodin FS) bylo převzorkováno na 130 Hz a zpracováno stejným kódem ve Swiftu a Core ML jako v aplikaci. Uvádíme senzitivitu a míru falešně pozitivních výsledků pro 30sekundové úseky a detekci na úrovni záznamů s 95% Wilsonovými intervaly spolehlivosti.</p>
 <p><strong>Výsledky.</strong> Kombinovaný výsledek aplikace označil 97,9 % (95% IS 97,8–98,0) ze 125 946 úseků s FS, při míře falešně pozitivních výsledků 2,5 % (2,5–2,6) ve 164 055 úsecích bez FS. 110 ze 113 záznamů s FS (97,3 %, 92,5–99,1) dostalo oranžový nebo červený výsledek; tři nezachycené záznamy obsahovaly jen 1,4–1,6 minuty FS a byly zobrazeny žlutě. Ve 437 hodinách normálního sinusového rytmu od 18 zdravých osob nedošlo k žádnému planému poplachu (0 ze 45 899 úseků; horní 95% mez 0,008 %).</p>
 <p><strong>Závěry.</strong> Na retrospektivních referenčních datech analýza v zařízení rozpoznává FS s vysokou senzitivitou a při zdravém rytmu vyvolává jen velmi málo planých poplachů. Plané poplachy se soustřeďují u pacientů s jinými arytmiemi. Stále je potřeba prospektivní studie s pásem Polar H10 nošeným na hrudi. Strap ECG není zdravotnický prostředek.</p>
-<p><strong>Aktualizace 1.1 – předčasné stahy a opakující se vzory.</strong> Na 197 záznamech, ve kterých kardiologové označili každý stah (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 hodiny, 39 469 ojedinělých předčasných stahů), zachytil upravený detektor předčasných stahů ve Strap ECG 1.10 29,0 % ojedinělých předčasných stahů (předchozí verze 18,6 %) a 96–99,6 % jeho nálezů byly skutečné předčasné stahy. Nový detektor bigeminie a trigeminie našel 57 % epizod bigeminie a 81 % epizod trigeminie trvajících aspoň 10 sekund; správně bylo 92 %, resp. 94 % ohlášeného času (kapitola 5). Pokud se počítají i předčasné stahy uvnitř rozpoznané bigeminie a trigeminie, aplikace zachytila 36,2 % ze všech 52 967 předčasných stahů mimo fibrilaci a flutter síní a tachykardii (předchozí verze 14,1 %).</p>
+<p><strong>Aktualizace 1.2 – předčasné stahy, jejich typ a opakující se vzory.</strong> Strap ECG 1.10 kombinuje pravidla s AI přímo v zařízení, která posuzuje každý stah. Na 197 záznamech, ve kterých kardiologové označili každý stah (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 hodiny, 52 967 předčasných stahů), zachytila aplikace 47,0 % (95% IS 46,5–47,5) ojedinělých předčasných stahů (samotná pravidla ve verzi 1.9: 27,9 %) a 46,9 % všech předčasných stahů včetně těch uvnitř bigeminie nebo trigeminie (1.9: 36,1 %), přičemž 98,4 % jejích nálezů byly skutečné předčasné stahy. Stah ohlášený jako komorový byl komorový v 97,3 % případů, stah ohlášený jako pravděpodobně síňový byl supraventrikulární v 81,3 %. Výsledky AI pocházejí z trénování na dvou databázích a testování na třetí (kapitola 5).</p>
 </section>
 
 <section>
@@ -360,11 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Testovaný algoritmus</h2>
-<p>Veškeré zpracování probíhá v zařízení; žádná data neopouštějí telefon. Analýza fibrilace síní byla hodnocena ve verzi obsažené ve Strap ECG 1.7 (build 19) a v dalších verzích se nezměnila; předčasné stahy a vzory jsou hodnoceny tak, jak jsou ve Strap ECG 1.10.</p>
+<p>Veškeré zpracování probíhá v zařízení; žádná data neopouštějí telefon. Analýza fibrilace síní byla hodnocena ve verzi obsažené ve Strap ECG 1.7 (build 19); pozdější verze přidávají dohledání stahů nezachycených po špičkách rušení, znovu ověřené na všech čtyřech databázích se shodnými výsledky (kapitola 4). Předčasné stahy a vzory jsou hodnoceny tak, jak jsou ve Strap ECG 1.10.</p>
 <ol>
 <li><strong>Detekce úderů a analýza RR intervalů.</strong> V signálu 130 Hz se detekují R kmity; 30sekundová okna RR intervalů se hodnotí z hlediska nepravidelnosti (míry založené na rozdílech po sobě jdoucích intervalů a na rozptylu). Prahy byly zvoleny křížovou validací po jednotlivých záznamech na databázi MIT-BIH AF. Úseky se špatnou kvalitou signálu se vylučují.</li>
 <li><strong>Neuronové sítě.</strong> Soubor čtyř publikovaných konvolučních a attention sítí (ECG-DualNet, licence MIT), trénovaných výhradně na jednosvodových datech PhysioNet/CinC Challenge 2017, klasifikuje každé 30sekundové okno jako normální rytmus, jiný rytmus, FS nebo šum. Modely běží v Core ML s 8bitovými vahami; shoda s modely v plné přesnosti je 99,5–100 %. Žádná z testovacích databází nebyla použita k trénování.</li>
-<li><strong>Předčasné stahy a vzory</strong> (kapitola 5). Stah se počítá jako předčasný, když je jeho interval aspoň o 15 % kratší než předchozí a následuje delší pauza; samotný stah smí mít jiný tvar. Předčasný každý druhý stah opakovaně aspoň čtyřikrát se hlásí jako bigeminie, každý třetí aspoň třikrát jako trigeminie. Časté předčasné stahy (více než 1 % stahů) nebo opakující se vzor dávají žlutý výsledek.</li>
+<li><strong>Předčasné stahy, jejich typ a vzory</strong> (kapitola 5). Pravidla ohlásí stah, jehož interval je aspoň o 15 % kratší než předchozí a po kterém následuje delší pauza. Navíc AI v zařízení (malá konvoluční síť a gradientně posilované rozhodovací stromy, zprůměrované) zařadí každý stah jako normální, supraventrikulární, komorový nebo „není stah“ (vlna T nebo rušení, které detektor započítal); stahy s pravděpodobností předčasného stahu nad 99 % se přidají a každý předčasný stah se označí jako komorový nebo pravděpodobně síňový. Předčasný každý druhý stah opakovaně aspoň čtyřikrát se hlásí jako bigeminie, každý třetí aspoň třikrát jako trigeminie. Časté předčasné stahy (více než 1 % stahů) nebo opakující se vzor dávají žlutý výsledek.</li>
 <li><strong>Kombinace (výsledek aplikace).</strong> Úsek je <em>potvrzen</em> jako nepravidelný rytmus, když se detektor RR a AI shodují alespoň po dobu 30 sekund. Záznam se zobrazí <em>oranžově</em>, když potvrzený nepravidelný rytmus trvá celkem alespoň 60 sekund (nebo polovinu krátkého záznamu) nebo když se objeví pauza (interval delší než 2 s a 1,7× lokální medián, při čistém signálu); <em>červeně</em>, když potvrzený nepravidelný rytmus trvá celkem alespoň 10 minut nebo 5 minut v kuse, nebo pauza dosáhne 3 sekund; <em>žlutě</em> při krátkých nebo nepotvrzených nepravidelnostech či častých předčasných stazích; jinak <em>zeleně</em>.</li>
 </ol>
 </section>
@@ -421,57 +421,73 @@ footer .links a{color:var(--ink2)}
 <li><strong>Plané poplachy</strong> se vyskytovaly převážně u osob se známými arytmiemi: v databázi Long-Term AF bylo označeno 3,7 % úseků bez FS vzdálených více než 2 minuty od epizody FS (časté ektopické stahy, sinusová bradykardie a jiné rytmy u pacientů s FS). V blízkosti začátku nebo konce epizody FS je míra vyšší, protože hranice anotací a 30sekundová okna se přesně nekryjí.</li>
 <li>V databázi MIT-BIH Arrhythmia byly oranžově zobrazeny dva záznamy bez FS: 207 (několik komorových a supraventrikulárních arytmií) a 232 (sinusová bradykardie s dlouhými pauzami). V obou případech by bylo vhodné posouzení lékařem.</li>
 <li>U zdravých osob (Normal Sinus Rhythm Database, 437 h) nevyvolala AI ani kombinovaný výsledek jediný planý poplach. Samotný detektor RR označil 2,7 % těchto úseků, a proto aplikace před zobrazením oranžové vyžaduje shodu s AI.</li>
+<li><strong>Nové ověření se Strap ECG 1.10.</strong> Verze 1.10 přidává dohledání stahů, které detektor nezachytil těsně po špičce rušení. Všechny čtyři databáze byly zpracovány znovu: výsledek aplikace byl shodný (senzitivita 97,9 %, míra falešně pozitivních výsledků 2,5 %, 110 ze 113 záznamů s FS, žádný planý poplach za 437 hodin normálního sinusového rytmu).</li>
 </ul>
 </section>
 
 <section>
-<h2>5. Předčasné stahy, bigeminie a trigeminie</h2>
-<p>Doplněno ve verzi 1.1 této zprávy. Detekce předčasných stahů, bigeminie a trigeminie je hodnocena tak, jak je ve Strap ECG 1.10.</p>
+<h2>5. Předčasné stahy, jejich typ, bigeminie a trigeminie</h2>
+<p>Doplněno ve verzi 1.1 a aktualizováno ve verzi 1.2 této zprávy pro Strap ECG 1.10, který k pravidlům verze 1.9 přidává AI v zařízení pro jednotlivé stahy.</p>
 <h3>5.1 Data a metody</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Databáze (PhysioNet)</th><th>Záznamy</th><th>Hodiny</th><th>Ojedinělé předčasné stahy (komorové / supraventrikulární)</th><th>Normální stahy</th></tr></thead>
+<thead><tr><th>Databáze (PhysioNet)</th><th>Záznamy</th><th>Hodiny</th><th>Předčasné stahy (ojedinělé)</th><th>Normální stahy</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia (bez 4 záznamů s kardiostimulátorem)</td><td>44</td><td>22,1</td><td>3 367 (2 681 / 686)</td><td>90 125</td></tr>
-<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16 735 (8 320 / 8 415)</td><td>162 339</td></tr>
-<tr><td>St Petersburg INCART 12-lead Arrhythmia (svod II)</td><td>75</td><td>37,5</td><td>19 367 (17 554 / 1 813)</td><td>153 676</td></tr>
-<tr class="sum"><td>Celkem</td><td>197</td><td>98,6</td><td>39 469 (28 555 / 10 914)</td><td>406 140</td></tr>
+<tr><td>MIT-BIH Arrhythmia (bez 4 záznamů s kardiostimulátorem)</td><td>44</td><td>22,1</td><td>8 642 (5 498)</td><td>90 125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>22 164 (16 735)</td><td>162 339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (svod II)</td><td>75</td><td>37,5</td><td>22 161 (19 367)</td><td>153 676</td></tr>
+<tr class="sum"><td>Celkem</td><td>197</td><td>98,6</td><td>52 967 (41 600)</td><td>406 140</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Reference.</strong> Označení každého stahu kardiology. <em>Ojedinělý</em> předčasný stah je komorový nebo supraventrikulární předčasný stah, který má po obou stranách normální stah a není uvnitř fibrilace či flutteru síní ani tachykardie. Nález odpovídá označenému stahu, pokud je od něj nejvýše 0,3 s.</li>
+<li><strong>Reference.</strong> Označení každého stahu kardiology. Předčasné stahy jsou komorové nebo supraventrikulární předčasné stahy mimo fibrilaci či flutter síní a tachykardii; <em>ojedinělé</em> mají po obou stranách normální stah. Nález odpovídá označenému stahu, pokud je od něj nejvýše 0,3 s.</li>
+<li><strong>Trénování a testování AI.</strong> AI vidí každý stah stejně jako aplikace: signál filtrovaný a stahy detekované vlastním kódem aplikace, 1,4sekundové okno kolem stahu a okolní intervaly. Byla natrénována na 466 097 stazích, z toho 9 004 detekcích bez označení kardiologem (vlny T a rušení započítané jako stahy), aby se je naučila odmítat. Všechna čísla AI níže pocházejí z trénování na dvou databázích a testování na třetí, nikdy na stejných pacientech; aplikace pak uplatňuje stejné pojistky jako při běžném používání (žádné nálezy AI vedle stahů s rušením ani v úsecích nepravidelného rytmu).</li>
 <li><strong>Bigeminie a trigeminie.</strong> Referenční epizody jsou rytmické anotace bigeminie a trigeminie, kde existují, a navíc každý úsek v označení stahů, kde je předčasný každý druhý stah aspoň čtyřikrát po sobě, nebo každý třetí aspoň třikrát. Epizoda dlouhá aspoň 10 s se počítá jako nalezená, když aplikace ohlásí stejný vzor aspoň na její polovině; přesnost je podíl ohlášeného času, který leží v jakékoli bigeminii nebo trigeminii (±2 s).</li>
 <li><strong>Signál.</strong> Jako v kapitole 3: jeden kanál převzorkovaný na 130 Hz a zpracovaný vlastním kódem aplikace ve Swiftu.</li>
 </ul>
-<h3>5.2 Předčasné stahy</h3>
+<h3>5.2 Ojedinělé předčasné stahy</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Databáze</th><th>Nalezené ojedinělé předčasné stahy (předchozí verze)</th><th>Komorové / supraventrikulární</th><th>Nálezy, které jsou skutečné předčasné stahy</th><th>Plané nálezy na 10 000 normálních stahů (předchozí)</th></tr></thead>
+<thead><tr><th>Databáze</th><th>Nalezené – 1.9 (pravidla)</th><th>Nalezené – 1.10 (pravidla + AI)</th><th>Komorové / supraventrikulární (1.10)</th><th>Nálezy, které jsou skutečné předčasné stahy (1.10)</th><th>Plané nálezy na 10 000 normálních stahů (1.9 → 1.10)</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>35,9 % (34,3–37,5) (12,5 %)</td><td>36,9 % / 32,1 %</td><td>99,6 %</td><td>0,3 (1,2)</td></tr>
-<tr><td>MIT-BIH Supraventricular</td><td>27,0 % (26,4–27,7) (21,0 %)</td><td>26,6 % / 27,5 %</td><td>96,0 %</td><td>11,6 (5,7)</td></tr>
-<tr><td>INCART</td><td>29,6 % (29,0–30,3) (17,5 %)</td><td>27,6 % / 49,3 %</td><td>98,8 %</td><td>4,2 (0,5)</td></tr>
-<tr class="sum"><td>Celkem</td><td>29,0 % (28,6–29,5) (18,6 %)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>24,2 %</td><td>51,0 % (49,7–52,3)</td><td>53,2 % / 35,8 %</td><td>99,0 %</td><td>0,2 → 3,2</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0 %</td><td>36,2 % (35,5–36,9)</td><td>41,6 % / 30,8 %</td><td>96,6 %</td><td>11,1 → 13,1</td></tr>
+<tr><td>INCART</td><td>29,6 %</td><td>55,2 % (54,5–55,9)</td><td>55,3 % / 54,7 %</td><td>99,4 %</td><td>3,9 → 4,4</td></tr>
+<tr class="sum"><td>Celkem</td><td>27,9 %</td><td>47,0 % (46,5–47,5)</td><td>51,2 % / 35,1 %</td><td>98,4 %</td><td>6,0 → 7,6</td></tr>
 </tbody>
 </table></div>
-<p>Detektor je záměrně opatrný: předčasný stah ohlásí, jen když přijde zřetelně dřív, následuje pauza, okolní signál je čistý a stah neleží v úseku nepravidelného rytmu. V databázi MIT-BIH Arrhythmia našel 77,5 % ojedinělých předčasných stahů, které přišly aspoň o 15 % dřív a mají čisté sousedy. Většina nezachycených stahů přišla o méně než 15 % dřív (to samotné časování neodliší od přirozeného kolísání tepu), leží vedle rušení, nebo je součástí bigeminie či trigeminie, které se hlásí zvlášť. V databázi Supraventricular pocházejí plané nálezy hlavně ze čtyř záznamů, typicky stah asi 400 ms po předchozím mezi intervaly 680 a 820 ms, po kterém následuje pauza, označený jako normální; časováním se takové stahy chovají jako předčasné.</p>
-<h3>5.3 Bigeminie a trigeminie</h3>
+<p>AI přidává hlavně komorové předčasné stahy, které rozpozná podle tvaru; supraventrikulární stahy mají normální tvar a nacházejí se hlavně podle časování. Stahy, které přijdou o méně než asi 15 % dřív, nelze odlišit od přirozeného kolísání tepu. Při testu na vynechané databázi AI ohodnotila jako předčasné 0 % (MIT-BIH, INCART) a 2,4 % (Supraventricular) detekcí, které nebyly skutečnými stahy. V databázi Supraventricular pochází mnoho planých nálezů ze čtyř záznamů se stahy, které se časováním chovají jako předčasné, ale jsou označené jako normální.</p>
+<h3>5.3 Komorový, nebo síňový</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Databáze</th><th>Ohlášené jako komorové – správně</th><th>Ohlášené jako pravděpodobně síňové – správně</th><th>Celkově</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>99,0 % (2 670)</td><td>65,9 % (349)</td><td>95,2 %</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>89,8 % (3 837)</td><td>95,9 % (2 342)</td><td>92,1 %</td></tr>
+<tr><td>INCART</td><td>99,9 % (9 249)</td><td>63,0 % (1 576)</td><td>94,5 %</td></tr>
+<tr class="sum"><td>Celkem</td><td>97,3 % (15 756)</td><td>81,3 % (4 267)</td><td>93,9 %</td></tr>
+</tbody>
+</table></div>
+<p>Mezi skutečnými předčasnými stahy, které aplikace našla. Na komorové předčasné stahy se lékaři při bušení srdce ptají nejčastěji; aplikace je označuje spolehlivě. Supraventrikulární označení se zobrazuje jako „pravděpodobně síňový“.</p>
+<h3>5.4 Bigeminie a trigeminie</h3>
 <div class="tablewrap"><table class="vtable">
 <thead><tr><th>Databáze</th><th>Nalezené epizody bigeminie</th><th>Bigeminie: správný podíl ohlášeného času</th><th>Nalezené epizody trigeminie</th><th>Trigeminie: správný podíl ohlášeného času</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51 %, 40–62)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>37 / 74 (50 %, 39–61)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr>
 <tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64 %, 54–72)</td><td>95 %</td><td>86 / 118 (73 %, 64–80)</td><td>90 %</td></tr>
 <tr><td>INCART</td><td>84 / 154 (55 %, 47–62)</td><td>93 %</td><td>209 / 226 (92 %, 88–95)</td><td>99 %</td></tr>
-<tr class="sum"><td>Celkem</td><td>189 / 333 (57 %, 51–62)</td><td>92 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr>
+<tr class="sum"><td>Celkem</td><td>188 / 333 (56 %, 51–62)</td><td>93 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr>
 </tbody>
 </table></div>
-<p>Metodu ovlivnila dvě zjištění. U širokých komorových stahů detektor často umístí vrchol na jiné místo komplexu, takže se střídání krátký–dlouhý interval rozmaže, zatímco tvar se střídá velmi zřetelně (korelace s typickým stahem asi 0,99; 0,05; 0,99; 0,05). Detektor proto přijímá i předčasný stah rozpoznaný podle odlišného tvaru. Naopak vysoká vlna T, kterou detektor občas započítá jako stah, vytvoří dokonale pravidelný rytmus krátký–dlouhý; požadavek aspoň 0,40 s mezi stahem a předčasným stahem odstranil většinu těchto falešných vzorů (přesnost bigeminie v INCART 75 % → 93 %). Nižší přesnost trigeminie v MIT-BIH pochází téměř celá ze záznamu 208, kde se s normálními stahy střídá komorový a fúzní stah – blízce příbuzný vzor, který reference za trigeminii nepočítá.</p>
-<h3>5.4 Všechny předčasné stahy</h3>
-<p>Podíl všech předčasných stahů – ojedinělých, ve dvojicích i ve vzorech, mimo fibrilaci a flutter síní a tachykardii –, které aplikace ohlásí, buď jako časný stah, nebo jako součást epizody bigeminie či trigeminie.</p>
+<p>U širokých komorových stahů detektor často umístí vrchol na jiné místo komplexu, takže se střídání krátký–dlouhý interval rozmaže, zatímco tvar se střídá zřetelně; detektor vzorů proto přijímá i předčasný stah rozpoznaný podle tvaru. Vysoká vlna T, kterou detektor občas započítá jako stah, vytvoří pravidelný rytmus krátký–dlouhý; požadavek aspoň 0,40 s mezi stahem a předčasným stahem většinu z nich odstraní. Nižší přesnost trigeminie v MIT-BIH pochází téměř celá ze záznamu 208 (komorové a fúzní stahy střídající se s normálními stahy).</p>
+<h3>5.5 Všechny předčasné stahy</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Databáze</th><th>Předčasné stahy</th><th>Jako časné stahy</th><th>Jako časné stahy nebo ve vzoru</th><th>Předchozí verze</th></tr></thead>
+<thead><tr><th>Databáze</th><th>Předčasné stahy</th><th>1.9 (pravidla, vč. vzorů)</th><th>1.10 jako časné stahy</th><th>1.10 jako časné stahy nebo ve vzoru</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>8 642</td><td>16,4 %</td><td>32,6 % (31,7–33,6)</td><td>6,4 %</td></tr><tr><td>MIT-BIH Supraventricular</td><td>22 164</td><td>20,6 %</td><td>32,4 % (31,8–33,1)</td><td>15,9 %</td></tr><tr><td>INCART</td><td>22 161</td><td>25,9 %</td><td>41,2 % (40,6–41,9)</td><td>15,3 %</td></tr><tr class="sum"><td>Celkem</td><td>52 967</td><td>22,1 %</td><td>36,2 % (35,8–36,6)</td><td>14,1 %</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>8 642</td><td>32,6 %</td><td>34,9 %</td><td>45,5 % (44,5–46,6)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>22 164</td><td>32,4 %</td><td>27,9 %</td><td>36,7 % (36,1–37,3)</td></tr>
+<tr><td>INCART</td><td>22 161</td><td>41,2 %</td><td>48,9 %</td><td>57,6 % (56,9–58,2)</td></tr>
+<tr class="sum"><td>Celkem</td><td>52 967</td><td>36,1 %</td><td>37,8 %</td><td>46,9 % (46,4–47,3)</td></tr>
 </tbody>
 </table></div>
+<p>Všechny předčasné stahy – ojedinělé, ve dvojicích i ve vzorech – mimo fibrilaci a flutter síní a tachykardii, počítané jako nalezené, když je aplikace ohlásí jako časný stah nebo jako součást epizody bigeminie či trigeminie.</p>
 </section>
 
 <section>
@@ -482,15 +498,15 @@ footer .links a{color:var(--ink2)}
 <li><strong>Ladění prahů.</strong> Prahy RR byly zvoleny křížovou validací po jednotlivých záznamech na databázi MIT-BIH AF, takže výsledky na této databázi mohou být mírně optimistické. Ostatní tři databáze nebyly k žádnému ladění použity.</li>
 <li><strong>Starší záznamy, omezená rozmanitost.</strong> Databáze byly pořízeny převážně v 80. letech až v prvním desetiletí 21. století v USA; věk, pohlaví a etnicita jsou uvedeny neúplně.</li>
 <li><strong>Nezávislost úseků.</strong> Intervaly spolehlivosti na úrovni úseků nezohledňují korelaci uvnitř záznamů.</li>
-<li><strong>Rozsah.</strong> Hodnocena byla fibrilace síní, předčasné stahy, bigeminie a trigeminie. Aplikace nerozpoznává infarkt ani jiné akutní stavy a nerozlišuje komorové a supraventrikulární předčasné stahy.</li>
-<li><strong>Ladění detektorů předčasných stahů a vzorů.</strong> Prahy pro předčasné stahy vznikly na databázi MIT-BIH Arrhythmia a na dalších dvou databázích byly ověřeny beze změny. Prahy pro bigeminii a trigeminii byly zvoleny na všech třech databázích (malý počet parametrů), takže tyto výsledky mohou být optimistické. Označení stahů může obsahovat chyby, což ovlivňuje senzitivitu i plané nálezy.</li>
+<li><strong>Rozsah.</strong> Hodnocena byla fibrilace síní, předčasné stahy a jejich typ, bigeminie a trigeminie. Aplikace nerozpoznává infarkt ani jiné akutní stavy. Typ předčasného stahu je odhad z jednoho svodu; supraventrikulární určení jsou méně spolehlivá (81 %) než komorová (97 %).</li>
+<li><strong>Ladění detektorů předčasných stahů a vzorů.</strong> Prahy pravidel pro předčasné stahy vznikly na databázi MIT-BIH Arrhythmia a na dalších dvou databázích byly ověřeny beze změny. AI byla hodnocena jen na databázi vynechané z trénování; verze v aplikaci je natrénována na všech třech. Prahy pro bigeminii a trigeminii byly zvoleny na všech třech databázích (malý počet parametrů), takže tyto výsledky mohou být optimistické. Označení stahů může obsahovat chyby a AI zatím nebyla testována na záznamech z hrudního pásu označených kardiologem.</li>
 <li><strong>Střet zájmů.</strong> Autor aplikaci vyvíjí a prodává. Analytický kód a výsledky pro jednotlivé záznamy jsou k dispozici na vyžádání, aby bylo možné výsledky nezávisle reprodukovat.</li>
 </ul>
 </section>
 
 <section>
 <h2>7. Závěr</h2>
-<p>Na 2 656 hodinách veřejných referenčních záznamů označila analýza Strap ECG v zařízení 97,9 % 30sekundových úseků s fibrilací síní a 110 ze 113 záznamů s FS, bez jediného planého poplachu za 437 hodin zdravého rytmu. Předčasné stahy hlásí opatrně – méně než třetinu všech ojedinělých předčasných stahů, ale téměř všechny ohlášené jsou skutečné – a většinu epizod bigeminie a trigeminie rozpozná. Tyto výsledky podporují používání aplikace jako nástroje k zachycení epizod a k předání záznamu lékaři, nikoli jako diagnózy. Dalším krokem je prospektivní srovnání s klinickým Holterem u osob nosících Polar H10.</p>
+<p>Na 2 656 hodinách veřejných referenčních záznamů označila analýza Strap ECG v zařízení 97,9 % 30sekundových úseků s fibrilací síní a 110 ze 113 záznamů s FS, bez jediného planého poplachu za 437 hodin zdravého rytmu. S AI ve verzi 1.10 aplikace rozpozná asi polovinu všech předčasných stahů, téměř všechny ohlášené stahy jsou skutečné a komorové předčasné stahy určuje spolehlivě – to je informace, podle které lékař rozhoduje, zda jsou potřeba další vyšetření. Tyto výsledky podporují používání aplikace jako nástroje k zachycení epizod a k předání záznamu lékaři, nikoli jako diagnózy. Dalším krokem je prospektivní srovnání s klinickým Holterem u osob nosících Polar H10.</p>
 </section>
 
 <section class="regnote">

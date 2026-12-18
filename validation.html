@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Validation report · Version 1.1 · 18 December 2026</p>
+<p class="eyebrow">Validation report · Version 1.2 · 18 December 2026</p>
 <h1>Detecting atrial fibrillation in a single-lead chest-strap ECG: retrospective validation of the Strap ECG on-device algorithm on 2,656 hours of annotated Holter recordings</h1>
 <p class="byline">Martin Horák, developer of Strap ECG · Contact: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="dl"><a href="validation/strap-ecg-validation-report.pdf">Download as PDF</a></p>
@@ -348,7 +348,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Methods.</strong> 173 recordings from 172 people in four public PhysioNet databases annotated by cardiologists (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2,656 hours, 1,127 hours of AF) were resampled to 130 Hz and processed with the same Swift and Core ML code as the app. We report sensitivity and false-positive rate per 30-second segment, and detection per recording, with 95% Wilson confidence intervals.</p>
 <p><strong>Results.</strong> The app's combined result flagged 97.9% (95% CI 97.8–98.0) of 125,946 AF segments, with a false-positive rate of 2.5% (2.5–2.6) in 164,055 non-AF segments. 110 of 113 recordings with AF (97.3%, 92.5–99.1) received an orange or red result; the three missed recordings contained only 1.4–1.6 minutes of AF and were shown in yellow. In 437 hours of normal sinus rhythm from 18 healthy people there was no false alarm (0 of 45,899 segments; upper 95% bound 0.008%).</p>
 <p><strong>Conclusions.</strong> On retrospective reference data the on-device analysis detects AF with high sensitivity and very few false alarms in healthy rhythm. False alarms concentrate in patients with other arrhythmias. A prospective study with the Polar H10 worn on the chest is still needed. Strap ECG is not a medical device.</p>
-<p><strong>Update 1.1 – premature beats and repeating patterns.</strong> On 197 recordings with beat-by-beat cardiologist labels (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98.6 hours, 39,469 isolated premature beats) the revised early-beat detector in Strap ECG 1.10 found 29.0% of isolated premature beats (previous version 18.6%), and 96–99.6% of its findings were true premature beats. The new detector of bigeminy and trigeminy found 57% of bigeminy and 81% of trigeminy episodes lasting at least 10 seconds, with 92% and 94% of the reported time correct (section 5). Counting premature beats inside detected bigeminy and trigeminy as well, the app covered 36.2% of all 52,967 premature beats outside atrial fibrillation, flutter and tachycardia (previous version 14.1%).</p>
+<p><strong>Update 1.2 – premature beats, their type and repeating patterns.</strong> Strap ECG 1.10 combines rules with an on-device AI that judges every beat. On 197 recordings with beat-by-beat cardiologist labels (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98.6 hours, 52,967 premature beats) it found 47.0% (95% CI 46.5–47.5) of isolated premature beats (rules alone in version 1.9: 27.9%) and 46.9% of all premature beats including those inside bigeminy or trigeminy (1.9: 36.1%), while 98.4% of its findings were true premature beats. A beat reported as ventricular was ventricular in 97.3% of cases, one reported as likely atrial was supraventricular in 81.3%. AI results come from training on two databases and testing on the third (section 5).</p>
 </section>
 
 <section>
@@ -359,11 +359,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Algorithm under test</h2>
-<p>All processing runs on the device; no data leave the phone. The atrial fibrillation analysis evaluated is the one in Strap ECG 1.7 (build 19) and is unchanged in later versions; premature beats and patterns are evaluated as in Strap ECG 1.10.</p>
+<p>All processing runs on the device; no data leave the phone. The atrial fibrillation analysis evaluated is the one in Strap ECG 1.7 (build 19); later versions add a search for beats missed after noise spikes, re-checked on all four databases with identical results (section 4). Premature beats and patterns are evaluated as in Strap ECG 1.10.</p>
 <ol>
 <li><strong>Beat detection and RR-interval analysis.</strong> R peaks are detected in the 130 Hz signal; 30-second windows of RR intervals are scored for irregularity (successive-difference and dispersion measures). Thresholds were chosen with record-wise cross-validation on the MIT-BIH AF Database. Segments with poor signal quality are excluded.</li>
 <li><strong>Neural networks.</strong> An ensemble of four published convolutional and attention networks (ECG-DualNet, MIT licence) trained only on the PhysioNet/CinC Challenge 2017 single-lead data classifies each 30-second window as normal, other rhythm, AF or noise. The models run in Core ML with 8-bit weights; agreement with the full-precision models is 99.5–100%. None of the test databases was used for training.</li>
-<li><strong>Premature beats and patterns</strong> (section 5). A beat counts as premature when its interval is at least 15% shorter than the previous one and followed by a longer pause; the beat itself may have a different shape. Every second premature beat repeated at least four times is reported as bigeminy, every third at least three times as trigeminy. Frequent premature beats (more than 1% of beats) or a repeating pattern give a yellow result.</li>
+<li><strong>Premature beats, their type and patterns</strong> (section 5). Rules report a beat whose interval is at least 15% shorter than the previous one and followed by a longer pause. In addition, an on-device AI (a small convolutional network and gradient-boosted trees, averaged) classifies every beat as normal, supraventricular, ventricular or not a beat (a T wave or noise counted by the detector); beats above 99% probability of being premature are added, and each premature beat is labelled ventricular or likely atrial. Every second premature beat repeated at least four times is reported as bigeminy, every third at least three times as trigeminy. Frequent premature beats (more than 1% of beats) or a repeating pattern give a yellow result.</li>
 <li><strong>Combination (app result).</strong> A period is <em>confirmed</em> as irregular rhythm when the RR detector and the AI agree for at least 30 seconds. The recording is shown <em>orange</em> when confirmed irregular rhythm lasts at least 60 seconds in total (or half of a short recording) or when a pause occurs (an interval longer than 2 s and 1.7× the local median, on a clean signal); <em>red</em> when confirmed irregular rhythm lasts at least 10 minutes in total or 5 minutes at once, or a pause reaches 3 seconds; <em>yellow</em> for brief or unconfirmed irregularities or frequent early beats; <em>green</em> otherwise.</li>
 </ol>
 </section>
@@ -420,57 +420,73 @@ footer .links a{color:var(--ink2)}
 <li><strong>False alarms</strong> occurred mostly in people with known arrhythmias: in the Long-Term AF database 3.7% of non-AF segments more than 2 minutes away from an AF episode were flagged (frequent ectopy, sinus bradycardia and other rhythms in AF patients). Near the start or end of an AF episode the rate is higher because annotation boundaries and 30-second windows do not align exactly.</li>
 <li>In the MIT-BIH Arrhythmia Database two recordings without AF were orange: 207 (several ventricular and supraventricular arrhythmias) and 232 (sinus bradycardia with long pauses). In both, a doctor's review would be appropriate.</li>
 <li>In healthy people (Normal Sinus Rhythm Database, 437 h) neither the AI nor the combined result produced a single false alarm. The RR detector alone flagged 2.7% of these segments, which is why the app requires agreement with the AI before showing orange.</li>
+<li><strong>Re-check with Strap ECG 1.10.</strong> Version 1.10 adds a search for beats the detector missed right after a noise spike. All four databases were processed again: the app result was identical (97.9% sensitivity, 2.5% false-positive rate, 110 of 113 AF recordings, no false alarm in 437 hours of normal sinus rhythm).</li>
 </ul>
 </section>
 
 <section>
-<h2>5. Premature beats, bigeminy and trigeminy</h2>
-<p>Added in version 1.1 of this report. Premature-beat, bigeminy and trigeminy detection is evaluated as in Strap ECG 1.10.</p>
+<h2>5. Premature beats, their type, bigeminy and trigeminy</h2>
+<p>Added in version 1.1 and updated in version 1.2 of this report for Strap ECG 1.10, which adds an on-device AI for individual beats to the rules of version 1.9.</p>
 <h3>5.1 Data and methods</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Database (PhysioNet)</th><th>Recordings</th><th>Hours</th><th>Isolated premature beats (ventricular / supraventricular)</th><th>Normal beats</th></tr></thead>
+<thead><tr><th>Database (PhysioNet)</th><th>Recordings</th><th>Hours</th><th>Premature beats (isolated)</th><th>Normal beats</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia (without 4 paced records)</td><td>44</td><td>22.1</td><td>3,367 (2,681 / 686)</td><td>90,125</td></tr>
-<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39.0</td><td>16,735 (8,320 / 8,415)</td><td>162,339</td></tr>
-<tr><td>St Petersburg INCART 12-lead Arrhythmia (lead II)</td><td>75</td><td>37.5</td><td>19,367 (17,554 / 1,813)</td><td>153,676</td></tr>
-<tr class="sum"><td>Total</td><td>197</td><td>98.6</td><td>39,469 (28,555 / 10,914)</td><td>406,140</td></tr>
+<tr><td>MIT-BIH Arrhythmia (without 4 paced records)</td><td>44</td><td>22.1</td><td>8,642 (5,498)</td><td>90,125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39.0</td><td>22,164 (16,735)</td><td>162,339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (lead II)</td><td>75</td><td>37.5</td><td>22,161 (19,367)</td><td>153,676</td></tr>
+<tr class="sum"><td>Total</td><td>197</td><td>98.6</td><td>52,967 (41,600)</td><td>406,140</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Reference.</strong> Cardiologists' label of every beat. An <em>isolated</em> premature beat is a ventricular or supraventricular premature beat with a normal beat on both sides, outside atrial fibrillation, flutter and tachycardia. A detection matches a labelled beat within 0.3 s.</li>
-<li><strong>Bigeminy and trigeminy.</strong> Reference episodes are the rhythm annotations for bigeminy and trigeminy where available, plus every run in the beat labels where every second beat is premature at least four times in a row, or every third beat at least three times. An episode lasting at least 10 s counts as found when the app reports the same pattern for at least half of it; precision is the share of the reported time that lies within any bigeminy or trigeminy (±2 s).</li>
+<li><strong>Reference.</strong> Cardiologists' label of every beat. Premature beats are ventricular or supraventricular premature beats outside atrial fibrillation, flutter and tachycardia; <em>isolated</em> ones have a normal beat on both sides. A finding matches a labelled beat within 0.3 s.</li>
+<li><strong>AI training and testing.</strong> The AI sees each beat as the app does: the signal filtered and the beats detected by the app's own code, a 1.4-second window around the beat and the surrounding intervals. It was trained on 466,097 beats, including 9,004 detections without a cardiologist's label (T waves and noise counted as beats), so that it learns to reject them. All AI numbers below come from training on two databases and testing on the third, never on the same patients; the app then applies the same safeguards as in use (no AI findings next to noisy beats or inside irregular-rhythm periods).</li>
+<li><strong>Bigeminy and trigeminy.</strong> Reference episodes are the rhythm annotations for bigeminy and trigeminy where available, plus every run in the beat labels where every second beat is premature at least four times in a row, or every third beat at least three times. An episode lasting at least 10 s counts as found when the app reports the same pattern for at least half of it; precision is the share of the reported time within any bigeminy or trigeminy (±2 s).</li>
 <li><strong>Signal.</strong> As in section 3: one channel resampled to 130 Hz and processed by the app's own Swift code.</li>
 </ul>
-<h3>5.2 Premature beats</h3>
+<h3>5.2 Isolated premature beats</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Database</th><th>Isolated premature beats found (previous version)</th><th>Ventricular / supraventricular</th><th>Findings that are true premature beats</th><th>False findings per 10,000 normal beats (previous)</th></tr></thead>
+<thead><tr><th>Database</th><th>Found – 1.9 (rules)</th><th>Found – 1.10 (rules + AI)</th><th>Ventricular / supraventricular (1.10)</th><th>Findings that are true premature beats (1.10)</th><th>False findings per 10,000 normal beats (1.9 → 1.10)</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>35.9% (34.3–37.5) (12.5%)</td><td>36.9% / 32.1%</td><td>99.6%</td><td>0.3 (1.2)</td></tr>
-<tr><td>MIT-BIH Supraventricular</td><td>27.0% (26.4–27.7) (21.0%)</td><td>26.6% / 27.5%</td><td>96.0%</td><td>11.6 (5.7)</td></tr>
-<tr><td>INCART</td><td>29.6% (29.0–30.3) (17.5%)</td><td>27.6% / 49.3%</td><td>98.8%</td><td>4.2 (0.5)</td></tr>
-<tr class="sum"><td>Total</td><td>29.0% (28.6–29.5) (18.6%)</td><td></td><td></td><td>6.3 (2.7)</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>24.2%</td><td>51.0% (49.7–52.3)</td><td>53.2% / 35.8%</td><td>99.0%</td><td>0.2 → 3.2</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27.0%</td><td>36.2% (35.5–36.9)</td><td>41.6% / 30.8%</td><td>96.6%</td><td>11.1 → 13.1</td></tr>
+<tr><td>INCART</td><td>29.6%</td><td>55.2% (54.5–55.9)</td><td>55.3% / 54.7%</td><td>99.4%</td><td>3.9 → 4.4</td></tr>
+<tr class="sum"><td>Total</td><td>27.9%</td><td>47.0% (46.5–47.5)</td><td>51.2% / 35.1%</td><td>98.4%</td><td>6.0 → 7.6</td></tr>
 </tbody>
 </table></div>
-<p>The detector is deliberately conservative: it reports a premature beat only when it is clearly early, followed by a pause and surrounded by a clean signal, and not inside an irregular-rhythm period. On the MIT-BIH Arrhythmia Database, 77.5% of isolated premature beats that are at least 15% early and have clean neighbours were found. Most misses are beats less than 15% early (which timing alone cannot separate from normal variation of heart rate), beats next to noise and beats within bigeminy or trigeminy, which are reported separately. In the Supraventricular database the false findings come mainly from four recordings, typically a beat about 400 ms after the previous one between intervals of 680 and 820 ms followed by a pause, labelled as normal; by timing these behave like premature beats.</p>
-<h3>5.3 Bigeminy and trigeminy</h3>
+<p>The AI mainly adds ventricular premature beats, recognised by their shape; supraventricular beats have a normal shape and are found mostly by their timing. Beats that come less than about 15% early cannot be told from normal variation of heart rate. When tested on the left-out database, the AI rated 0% (MIT-BIH, INCART) and 2.4% (Supraventricular) of detections that were not real beats as premature. In the Supraventricular database many false findings come from four recordings with beats that behave like premature beats by timing but are labelled normal.</p>
+<h3>5.3 Ventricular or atrial</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Database</th><th>Reported as ventricular – correct</th><th>Reported as likely atrial – correct</th><th>Overall</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>99.0% (2,670)</td><td>65.9% (349)</td><td>95.2%</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>89.8% (3,837)</td><td>95.9% (2,342)</td><td>92.1%</td></tr>
+<tr><td>INCART</td><td>99.9% (9,249)</td><td>63.0% (1,576)</td><td>94.5%</td></tr>
+<tr class="sum"><td>Total</td><td>97.3% (15,756)</td><td>81.3% (4,267)</td><td>93.9%</td></tr>
+</tbody>
+</table></div>
+<p>Among true premature beats found by the app. Ventricular premature beats are what doctors most often ask about in palpitations; the app labels them reliably. A supraventricular label is shown as “likely atrial”.</p>
+<h3>5.4 Bigeminy and trigeminy</h3>
 <div class="tablewrap"><table class="vtable">
 <thead><tr><th>Database</th><th>Bigeminy episodes found</th><th>Bigeminy: correct share of reported time</th><th>Trigeminy episodes found</th><th>Trigeminy: correct share of reported time</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51%, 40–62)</td><td>89%</td><td>23 / 51 (45%, 32–59)</td><td>74%</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>37 / 74 (50%, 39–61)</td><td>89%</td><td>23 / 51 (45%, 32–59)</td><td>74%</td></tr>
 <tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64%, 54–72)</td><td>95%</td><td>86 / 118 (73%, 64–80)</td><td>90%</td></tr>
 <tr><td>INCART</td><td>84 / 154 (55%, 47–62)</td><td>93%</td><td>209 / 226 (92%, 88–95)</td><td>99%</td></tr>
-<tr class="sum"><td>Total</td><td>189 / 333 (57%, 51–62)</td><td>92%</td><td>318 / 395 (81%, 76–84)</td><td>94%</td></tr>
+<tr class="sum"><td>Total</td><td>188 / 333 (56%, 51–62)</td><td>93%</td><td>318 / 395 (81%, 76–84)</td><td>94%</td></tr>
 </tbody>
 </table></div>
-<p>Two observations shaped the method. With wide ventricular beats the beat detector often places the peak at a different point of the complex, so the short–long timing is blurred, while the shape alternates very clearly (correlation with the typical beat about 0.99, 0.05, 0.99, 0.05). The detector therefore also accepts a premature beat recognised by its different shape. Conversely, a tall T wave occasionally counted as a beat creates a perfectly regular short–long rhythm; requiring at least 0.40 s between a beat and the premature beat removed most of these false patterns (INCART bigeminy precision 75% → 93%). The lower trigeminy precision in MIT-BIH comes almost entirely from record 208, where a ventricular beat and a fusion beat alternate with normal beats – a closely related pattern not counted as trigeminy by the reference.</p>
-<h3>5.4 All premature beats</h3>
-<p>The share of all premature beats – isolated, in pairs or in patterns, outside atrial fibrillation, flutter and tachycardia – that the app reports, either as an early beat or as part of a bigeminy or trigeminy episode.</p>
+<p>With wide ventricular beats the beat detector often places the peak at a different point of the complex, so the short–long timing is blurred while the shape alternates clearly; the pattern detector therefore also accepts a premature beat recognised by its shape. A tall T wave occasionally counted as a beat creates a regular short–long rhythm; requiring at least 0.40 s between a beat and the premature beat removes most of these. The lower trigeminy precision in MIT-BIH comes almost entirely from record 208 (ventricular and fusion beats alternating with normal beats).</p>
+<h3>5.5 All premature beats</h3>
 <div class="tablewrap"><table class="vtable">
-<thead><tr><th>Database</th><th>Premature beats</th><th>As early beats</th><th>As early beats or in a pattern</th><th>Previous version</th></tr></thead>
+<thead><tr><th>Database</th><th>Premature beats</th><th>1.9 (rules, incl. patterns)</th><th>1.10 as early beats</th><th>1.10 as early beats or in a pattern</th></tr></thead>
 <tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>8,642</td><td>16.4%</td><td>32.6% (31.7–33.6)</td><td>6.4%</td></tr><tr><td>MIT-BIH Supraventricular</td><td>22,164</td><td>20.6%</td><td>32.4% (31.8–33.1)</td><td>15.9%</td></tr><tr><td>INCART</td><td>22,161</td><td>25.9%</td><td>41.2% (40.6–41.9)</td><td>15.3%</td></tr><tr class="sum"><td>Total</td><td>52,967</td><td>22.1%</td><td>36.2% (35.8–36.6)</td><td>14.1%</td></tr>
+<tr><td>MIT-BIH Arrhythmia</td><td>8,642</td><td>32.6%</td><td>34.9%</td><td>45.5% (44.5–46.6)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>22,164</td><td>32.4%</td><td>27.9%</td><td>36.7% (36.1–37.3)</td></tr>
+<tr><td>INCART</td><td>22,161</td><td>41.2%</td><td>48.9%</td><td>57.6% (56.9–58.2)</td></tr>
+<tr class="sum"><td>Total</td><td>52,967</td><td>36.1%</td><td>37.8%</td><td>46.9% (46.4–47.3)</td></tr>
 </tbody>
 </table></div>
+<p>All premature beats – isolated, in pairs or in patterns – outside atrial fibrillation, flutter and tachycardia, counted as found when the app reports them as an early beat or as part of a bigeminy or trigeminy episode.</p>
 </section>
 
 <section>
@@ -481,15 +497,15 @@ footer .links a{color:var(--ink2)}
 <li><strong>Threshold tuning.</strong> RR thresholds were chosen with record-wise cross-validation on the MIT-BIH AF Database, so results on that database may be slightly optimistic. The other three databases were not used for any tuning.</li>
 <li><strong>Old recordings, limited diversity.</strong> The databases were recorded mostly in the 1980s–2000s in the USA; age, sex and ethnicity are incompletely reported.</li>
 <li><strong>Segment independence.</strong> Segment-level confidence intervals ignore correlation within recordings.</li>
-<li><strong>Scope.</strong> Atrial fibrillation, premature beats, bigeminy and trigeminy were evaluated. The app does not detect heart attacks or other acute conditions, and it does not tell ventricular from supraventricular premature beats.</li>
-<li><strong>Tuning of the premature-beat and pattern detectors.</strong> Early-beat thresholds were developed on the MIT-BIH Arrhythmia Database and then checked unchanged on the other two databases. Bigeminy and trigeminy thresholds were chosen on all three databases (a small number of parameters), so those results may be optimistic. Beat labels can contain errors, which affects both sensitivity and false findings.</li>
+<li><strong>Scope.</strong> Atrial fibrillation, premature beats and their type, bigeminy and trigeminy were evaluated. The app does not detect heart attacks or other acute conditions. The type of a premature beat is an estimate from a single lead; supraventricular calls are less reliable (81%) than ventricular ones (97%).</li>
+<li><strong>Tuning of the premature-beat and pattern detectors.</strong> Rule thresholds for premature beats were developed on the MIT-BIH Arrhythmia Database and checked unchanged on the other two databases. The AI was evaluated only on the database left out of training; the version in the app is trained on all three. Bigeminy and trigeminy thresholds were chosen on all three databases (a small number of parameters), so those results may be optimistic. Beat labels can contain errors, and the AI has not yet been tested on chest-strap recordings labelled by a cardiologist.</li>
 <li><strong>Conflict of interest.</strong> The author develops and sells the app. The analysis code and the per-record results are available on request so the results can be reproduced independently.</li>
 </ul>
 </section>
 
 <section>
 <h2>7. Conclusion</h2>
-<p>On 2,656 hours of public reference recordings, Strap ECG's on-device analysis flagged 97.9% of 30-second segments with atrial fibrillation and 110 of 113 recordings with AF, with no false alarm in 437 hours of healthy rhythm. Premature beats are reported conservatively – fewer than a third of all isolated premature beats, but almost all reported beats are real – and most episodes of bigeminy and trigeminy are recognised. These results support using the app as a tool to capture episodes and bring a recording to a doctor, not as a diagnosis. The next step is a prospective comparison with a clinical Holter in people wearing a Polar H10.</p>
+<p>On 2,656 hours of public reference recordings, Strap ECG's on-device analysis flagged 97.9% of 30-second segments with atrial fibrillation and 110 of 113 recordings with AF, with no false alarm in 437 hours of healthy rhythm. With the AI in version 1.10 the app recognises about half of all premature beats, almost all reported beats are real, and ventricular premature beats are identified reliably – information doctors use when deciding whether further tests are needed. These results support using the app as a tool to capture episodes and bring a recording to a doctor, not as a diagnosis. The next step is a prospective comparison with a clinical Holter in people wearing a Polar H10.</p>
 </section>
 
 <section class="regnote">
