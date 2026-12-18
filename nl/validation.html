@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://strapecg.app/nl/validation.html">
 <meta property="og:image" content="https://strapecg.app/assets/nl/ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Validatierapport – Strap ECG", "inLanguage": "nl", "url": "https://strapecg.app/nl/validation.html", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Validatierapport – Strap ECG", "inLanguage": "nl", "url": "https://strapecg.app/nl/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
 <meta name="theme-color" content="#fbf7f4">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Validatierapport · Versie 1.0 · 12 december 2026</p>
+<p class="eyebrow">Validatierapport · Versie 1.1 · 18 december 2026</p>
 <h1>Detectie van boezemfibrilleren in een ECG met één afleiding van een borstband: retrospectieve validatie van het on-device-algoritme van Strap ECG op 2.656 uur geannoteerde Holter-registraties</h1>
 <p class="byline">Martin Horák, ontwikkelaar van Strap ECG · Contact: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">Dit is een vertaling; de Engelse versie is leidend. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,6 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Methoden.</strong> 173 registraties van 172 personen uit vier openbare, door cardiologen geannoteerde PhysioNet-databases (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2.656 uur, waarvan 1.127 uur AF) werden geresampled naar 130 Hz en verwerkt met dezelfde Swift- en Core ML-code als de app. Gerapporteerd worden de sensitiviteit en het fout-positieve percentage per segment van 30 seconden, en de detectie per registratie, met 95%-betrouwbaarheidsintervallen volgens Wilson.</p>
 <p><strong>Resultaten.</strong> Het gecombineerde resultaat van de app markeerde 97,9% (95%-BI 97,8–98,0) van 125.946 AF-segmenten, met een fout-positief percentage van 2,5% (2,5–2,6) in 164.055 segmenten zonder AF. 110 van de 113 registraties met AF (97,3%, 92,5–99,1) kregen een oranje of rood resultaat; de drie gemiste registraties bevatten slechts 1,4–1,6 minuut AF en werden geel weergegeven. In 437 uur normaal sinusritme van 18 gezonde personen trad geen enkel vals alarm op (0 van 45.899 segmenten; bovengrens 95% 0,008%).</p>
 <p><strong>Conclusies.</strong> Op retrospectieve referentiedata detecteert de analyse op het apparaat AF met een hoge sensitiviteit en zeer weinig valse alarmen bij een gezond ritme. Valse alarmen concentreren zich bij patiënten met andere aritmieën. Een prospectieve studie met de Polar H10 gedragen op de borst is nog nodig. Strap ECG is geen medisch hulpmiddel.</p>
+<p><strong>Update 1.1 – extrasystolen en herhalende patronen.</strong> Op 197 registraties waarin cardiologen elke slag hebben gelabeld (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 uur, 39.469 geïsoleerde extrasystolen) vond de herziene detector van vroegtijdige slagen in Strap ECG 1.10 29,0% van de geïsoleerde extrasystolen (vorige versie 18,6%), en 96–99,6% van zijn bevindingen waren echte extrasystolen. De nieuwe detector van bigeminie en trigeminie vond 57% van de episodes van bigeminie en 81% van de episodes van trigeminie van ten minste 10 seconden, waarbij respectievelijk 92% en 94% van de gerapporteerde tijd juist was (sectie 5).</p>
 </section>
 
 <section>
@@ -359,10 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Onderzocht algoritme</h2>
-<p>Alle verwerking vindt plaats op het apparaat; er verlaten geen gegevens de telefoon. De geëvalueerde versie is die in Strap ECG 1.7 (build 19).</p>
+<p>Alle verwerking vindt plaats op het apparaat; er verlaten geen gegevens de telefoon. De geëvalueerde analyse van boezemfibrilleren is die in Strap ECG 1.7 (build 19) en is in latere versies ongewijzigd; extrasystolen en patronen worden geëvalueerd zoals in Strap ECG 1.10.</p>
 <ol>
 <li><strong>Slagdetectie en RR-intervalanalyse.</strong> In het 130 Hz-signaal worden R-toppen gedetecteerd; vensters van 30 seconden met RR-intervallen krijgen een score voor onregelmatigheid (maten voor opeenvolgende verschillen en spreiding). De drempelwaarden zijn gekozen met kruisvalidatie per registratie op de MIT-BIH AF Database. Segmenten met een slechte signaalkwaliteit worden uitgesloten.</li>
 <li><strong>Neurale netwerken.</strong> Een ensemble van vier gepubliceerde convolutionele en attention-netwerken (ECG-DualNet, MIT-licentie), uitsluitend getraind op de gegevens met één afleiding van de PhysioNet/CinC Challenge 2017, classificeert elk venster van 30 seconden als normaal, ander ritme, AF of ruis. De modellen draaien in Core ML met 8-bitsgewichten; de overeenstemming met de modellen op volledige precisie is 99,5–100%. Geen van de testdatabases is voor training gebruikt.</li>
+<li><strong>Extrasystolen en patronen</strong> (sectie 5). Een slag geldt als vroegtijdig wanneer het interval ervan ten minste 15% korter is dan het vorige en wordt gevolgd door een langere pauze; de slag zelf mag een afwijkende vorm hebben. Is elke tweede slag vroegtijdig en herhaalt dit zich ten minste vier keer, dan wordt bigeminie gemeld; bij elke derde slag en ten minste drie herhalingen trigeminie. Frequente extrasystolen (meer dan 1% van de slagen) of een herhalend patroon geven een geel resultaat.</li>
 <li><strong>Combinatie (resultaat van de app).</strong> Een periode geldt als <em>bevestigd</em> onregelmatig ritme wanneer de RR-detector en de AI het gedurende ten minste 30 seconden eens zijn. De registratie wordt <em>oranje</em> weergegeven wanneer bevestigd onregelmatig ritme in totaal ten minste 60 seconden duurt (of de helft van een korte registratie) of wanneer er een pauze optreedt (een interval langer dan 2 s en dan 1,7× de lokale mediaan, bij een schoon signaal); <em>rood</em> wanneer bevestigd onregelmatig ritme in totaal ten minste 10 minuten of 5 minuten aaneengesloten duurt, of een pauze 3 seconden bereikt; <em>geel</em> bij korte of onbevestigde onregelmatigheden of frequente vroegtijdige slagen; anders <em>groen</em>.</li>
 </ol>
 </section>
@@ -423,21 +425,64 @@ footer .links a{color:var(--ink2)}
 </section>
 
 <section>
-<h2>5. Beperkingen</h2>
+<h2>5. Extrasystolen, bigeminie en trigeminie</h2>
+<p>Toegevoegd in versie 1.1 van dit rapport. De detectie van extrasystolen, bigeminie en trigeminie wordt geëvalueerd zoals in Strap ECG 1.10.</p>
+<h3>5.1 Gegevens en methoden</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Database (PhysioNet)</th><th>Registraties</th><th>Uren</th><th>Geïsoleerde extrasystolen (ventriculair / supraventriculair)</th><th>Normale slagen</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia (zonder 4 registraties met pacemaker)</td><td>44</td><td>22,1</td><td>3.367 (2.681 / 686)</td><td>90.125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16.735 (8.320 / 8.415)</td><td>162.339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (afleiding II)</td><td>75</td><td>37,5</td><td>19.367 (17.554 / 1.813)</td><td>153.676</td></tr>
+<tr class="sum"><td>Totaal</td><td>197</td><td>98,6</td><td>39.469 (28.555 / 10.914)</td><td>406.140</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Referentie.</strong> Label van cardiologen voor elke afzonderlijke slag. Een <em>geïsoleerde</em> extrasystole is een ventriculaire of supraventriculaire extrasystole met aan beide kanten een normale slag, buiten boezemfibrilleren, boezemflutter en tachycardie. Een detectie komt overeen met een gelabelde slag als ze er hoogstens 0,3 s van verwijderd ligt.</li>
+<li><strong>Bigeminie en trigeminie.</strong> Referentie-episodes zijn de ritmeannotaties voor bigeminie en trigeminie waar beschikbaar, plus elke reeks in de slaglabels waarin ten minste vier keer achter elkaar elke tweede slag, of ten minste drie keer achter elkaar elke derde slag vroegtijdig is. Een episode van ten minste 10 s telt als gevonden wanneer de app voor ten minste de helft ervan hetzelfde patroon meldt; de precisie is het aandeel van de gerapporteerde tijd dat binnen een bigeminie of trigeminie ligt (±2 s).</li>
+<li><strong>Signaal.</strong> Zoals in sectie 3: één kanaal, geresampled naar 130 Hz en verwerkt met de eigen Swift-code van de app.</li>
+</ul>
+<h3>5.2 Extrasystolen</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Database</th><th>Gevonden geïsoleerde extrasystolen (vorige versie)</th><th>Ventriculair / supraventriculair</th><th>Bevindingen die echte extrasystolen zijn</th><th>Onterechte bevindingen per 10.000 normale slagen (vorige versie)</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>35,9% (34,3–37,5) (12,5%)</td><td>36,9% / 32,1%</td><td>99,6%</td><td>0,3 (1,2)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0% (26,4–27,7) (21,0%)</td><td>26,6% / 27,5%</td><td>96,0%</td><td>11,6 (5,7)</td></tr>
+<tr><td>INCART</td><td>29,6% (29,0–30,3) (17,5%)</td><td>27,6% / 49,3%</td><td>98,8%</td><td>4,2 (0,5)</td></tr>
+<tr class="sum"><td>Totaal</td><td>29,0% (28,6–29,5) (18,6%)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+</tbody>
+</table></div>
+<p>De detector is bewust conservatief: hij meldt een extrasystole alleen wanneer de slag duidelijk vroegtijdig is, gevolgd wordt door een pauze, door een schoon signaal is omgeven en niet binnen een periode van onregelmatig ritme valt. In de MIT-BIH Arrhythmia Database werd 77,5% gevonden van de geïsoleerde extrasystolen die ten minste 15% vroegtijdig zijn en schone buurslagen hebben. De meeste gemiste slagen zijn slagen die minder dan 15% vroegtijdig zijn (die op basis van timing alleen niet te onderscheiden zijn van de normale variatie van de hartfrequentie), slagen naast ruis en slagen binnen bigeminie of trigeminie, die afzonderlijk worden gemeld. In de Supraventricular-database komen de onterechte bevindingen vooral uit vier registraties, meestal een als normaal gelabelde slag ongeveer 400 ms na de vorige, tussen intervallen van 680 en 820 ms en gevolgd door een pauze; qua timing gedragen deze slagen zich als extrasystolen.</p>
+<h3>5.3 Bigeminie en trigeminie</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Database</th><th>Gevonden episodes van bigeminie</th><th>Bigeminie: juist aandeel van de gerapporteerde tijd</th><th>Gevonden episodes van trigeminie</th><th>Trigeminie: juist aandeel van de gerapporteerde tijd</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51%, 40–62)</td><td>89%</td><td>23 / 51 (45%, 32–59)</td><td>74%</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64%, 54–72)</td><td>95%</td><td>86 / 118 (73%, 64–80)</td><td>90%</td></tr>
+<tr><td>INCART</td><td>84 / 154 (55%, 47–62)</td><td>93%</td><td>209 / 226 (92%, 88–95)</td><td>99%</td></tr>
+<tr class="sum"><td>Totaal</td><td>189 / 333 (57%, 51–62)</td><td>92%</td><td>318 / 395 (81%, 76–84)</td><td>94%</td></tr>
+</tbody>
+</table></div>
+<p>Twee waarnemingen hebben de methode bepaald. Bij brede ventriculaire slagen plaatst de slagdetectie de top vaak op een ander punt van het complex, waardoor de kort-langtiming vervaagt, terwijl de vorm zeer duidelijk alterneert (correlatie met de typische slag ongeveer 0,99, 0,05, 0,99, 0,05). De detector accepteert daarom ook een extrasystole die aan haar afwijkende vorm wordt herkend. Omgekeerd levert een hoge T-golf die af en toe als slag wordt geteld een volkomen regelmatig kort-langritme op; de eis van ten minste 0,40 s tussen een slag en de extrasystole verwijderde de meeste van deze onterechte patronen (precisie voor bigeminie in INCART 75% → 93%). De lagere precisie voor trigeminie in MIT-BIH komt vrijwel volledig door registratie 208, waarin een ventriculaire slag en een fusieslag afwisselen met normale slagen – een nauw verwant patroon dat de referentie niet als trigeminie telt.</p>
+</section>
+
+<section>
+<h2>6. Beperkingen</h2>
 <ul>
 <li><strong>Retrospectief, niet prospectief.</strong> De referentieregistraties zijn afkomstig van klinische Holter-elektroden, niet van een Polar H10 gedragen op de borst. Elektrodepositie, bewegingsartefacten en huidcontact zijn in de praktijk anders.</li>
 <li><strong>Resampling.</strong> De signalen werden geresampled naar 130 Hz om de Polar H10 na te bootsen; de eigen filtering van de borstband wordt daarmee niet gereproduceerd.</li>
 <li><strong>Afstemming van drempelwaarden.</strong> De RR-drempelwaarden zijn gekozen met kruisvalidatie per registratie op de MIT-BIH AF Database, dus de resultaten op die database kunnen iets te optimistisch zijn. De andere drie databases zijn voor geen enkele afstemming gebruikt.</li>
 <li><strong>Oude registraties, beperkte diversiteit.</strong> De databases zijn grotendeels opgenomen in de jaren 1980–2000 in de VS; leeftijd, geslacht en etniciteit zijn onvolledig gerapporteerd.</li>
 <li><strong>Onafhankelijkheid van segmenten.</strong> Betrouwbaarheidsintervallen op segmentniveau houden geen rekening met correlatie binnen registraties.</li>
-<li><strong>Reikwijdte.</strong> Alleen boezemfibrilleren is geëvalueerd. De app detecteert geen hartinfarct of andere acute aandoeningen.</li>
+<li><strong>Reikwijdte.</strong> Boezemfibrilleren, extrasystolen, bigeminie en trigeminie zijn geëvalueerd. De app detecteert geen hartinfarct of andere acute aandoeningen en maakt geen onderscheid tussen ventriculaire en supraventriculaire extrasystolen.</li>
+<li><strong>Afstemming van de detectoren voor extrasystolen en patronen.</strong> De drempelwaarden voor vroegtijdige slagen zijn ontwikkeld op de MIT-BIH Arrhythmia Database en daarna ongewijzigd gecontroleerd op de andere twee databases. De drempelwaarden voor bigeminie en trigeminie zijn gekozen op alle drie databases (een klein aantal parameters), dus die resultaten kunnen optimistisch zijn. Slaglabels kunnen fouten bevatten, wat zowel de sensitiviteit als de onterechte bevindingen beïnvloedt.</li>
 <li><strong>Belangenconflict.</strong> De auteur ontwikkelt en verkoopt de app. De analysecode en de resultaten per registratie zijn op verzoek beschikbaar, zodat de resultaten onafhankelijk kunnen worden gereproduceerd.</li>
 </ul>
 </section>
 
 <section>
-<h2>6. Conclusie</h2>
-<p>Op 2.656 uur openbare referentieregistraties markeerde de analyse op het apparaat van Strap ECG 97,9% van de segmenten van 30 seconden met boezemfibrilleren en 110 van de 113 registraties met AF, zonder vals alarm in 437 uur gezond ritme. Deze resultaten ondersteunen het gebruik van de app als hulpmiddel om episodes vast te leggen en een registratie mee te nemen naar de arts, niet als diagnose. De volgende stap is een prospectieve vergelijking met een klinische Holter bij personen die een Polar H10 dragen.</p>
+<h2>7. Conclusie</h2>
+<p>Op 2.656 uur openbare referentieregistraties markeerde de analyse op het apparaat van Strap ECG 97,9% van de segmenten van 30 seconden met boezemfibrilleren en 110 van de 113 registraties met AF, zonder vals alarm in 437 uur gezond ritme. Extrasystolen worden conservatief gemeld – minder dan een derde van alle geïsoleerde extrasystolen, maar bijna alle gemelde slagen zijn echt – en de meeste episodes van bigeminie en trigeminie worden herkend. Deze resultaten ondersteunen het gebruik van de app als hulpmiddel om episodes vast te leggen en een registratie mee te nemen naar de arts, niet als diagnose. De volgende stap is een prospectieve vergelijking met een klinische Holter bij personen die een Polar H10 dragen.</p>
 </section>
 
 <section class="regnote">
@@ -453,6 +498,8 @@ footer .links a{color:var(--ink2)}
 <li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
 <li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
 <li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
+<li>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</li>
+<li>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</li>
 <li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
 <li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
 </ol>

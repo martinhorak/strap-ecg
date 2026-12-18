@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://strapecg.app/ro/validation.html">
 <meta property="og:image" content="https://strapecg.app/assets/ro/ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Strap ECG: validarea detectării FA", "inLanguage": "ro", "url": "https://strapecg.app/ro/validation.html", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Strap ECG: validarea detectării FA", "inLanguage": "ro", "url": "https://strapecg.app/ro/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
 <meta name="theme-color" content="#fbf7f4">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Raport de validare · Versiunea 1.0 · 12 decembrie 2026</p>
+<p class="eyebrow">Raport de validare · Versiunea 1.1 · 18 decembrie 2026</p>
 <h1>Detectarea fibrilației atriale pe ECG cu o singură derivație înregistrat cu centura toracică: validarea retrospectivă a algoritmului Strap ECG care rulează pe dispozitiv, pe 2.656 de ore de înregistrări Holter adnotate</h1>
 <p class="byline">Martin Horák, dezvoltatorul Strap ECG · Contact: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">Aceasta este o traducere; versiunea în limba engleză este cea de referință. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,6 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Metode.</strong> 173 de înregistrări de la 172 de persoane din patru baze de date publice PhysioNet adnotate de cardiologi (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2.656 de ore, dintre care 1.127 de ore de FA) au fost reeșantionate la 130 Hz și procesate cu același cod Swift și Core ML ca în aplicație. Raportăm sensibilitatea și rata de rezultate fals-pozitive pe segmente de 30 de secunde, precum și detecția per înregistrare, cu intervale de încredere Wilson de 95%.</p>
 <p><strong>Rezultate.</strong> Rezultatul combinat al aplicației a semnalat 97,9% (IÎ 95% 97,8–98,0) din 125.946 de segmente cu FA, cu o rată de rezultate fals-pozitive de 2,5% (2,5–2,6) în 164.055 de segmente fără FA. 110 din 113 înregistrări cu FA (97,3%, 92,5–99,1) au primit un rezultat portocaliu sau roșu; cele trei înregistrări ratate conțineau doar 1,4–1,6 minute de FA și au fost afișate în galben. În 437 de ore de ritm sinusal normal de la 18 persoane sănătoase nu a existat nicio alarmă falsă (0 din 45.899 de segmente; limita superioară a IÎ 95% 0,008%).</p>
 <p><strong>Concluzii.</strong> Pe date de referință retrospective, analiza efectuată pe dispozitiv detectează FA cu sensibilitate ridicată și foarte puține alarme false în ritmul normal. Alarmele false se concentrează la pacienții cu alte aritmii. Este încă necesar un studiu prospectiv cu Polar H10 purtat pe piept. Strap ECG nu este un dispozitiv medical.</p>
+<p><strong>Actualizarea 1.1 – bătăi premature și tipare repetitive.</strong> Pe 197 de înregistrări în care cardiologii au etichetat fiecare bătaie (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 ore, 39.469 de bătăi premature izolate), detectorul revizuit de bătăi premature din Strap ECG 1.10 a găsit 29,0% din bătăile premature izolate (versiunea anterioară 18,6%), iar 96–99,6% din detecțiile sale au fost bătăi premature reale. Noul detector de bigeminism și trigeminism a găsit 57% din episoadele de bigeminism și 81% din episoadele de trigeminism cu durata de cel puțin 10 secunde, cu 92%, respectiv 94% din timpul raportat corect (secțiunea 5).</p>
 </section>
 
 <section>
@@ -359,10 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Algoritmul evaluat</h2>
-<p>Toată procesarea are loc pe dispozitiv; datele nu părăsesc telefonul. Versiunea evaluată este cea din Strap ECG 1.7 (build 19).</p>
+<p>Toată procesarea are loc pe dispozitiv; datele nu părăsesc telefonul. Analiza fibrilației atriale evaluată este cea din Strap ECG 1.7 (build 19) și nu s-a modificat în versiunile ulterioare; bătăile premature și tiparele sunt evaluate așa cum sunt în Strap ECG 1.10.</p>
 <ol>
 <li><strong>Detecția bătăilor și analiza intervalelor RR.</strong> Vârfurile R sunt detectate în semnalul de 130 Hz; ferestrele de 30 de secunde de intervale RR primesc un scor de neregularitate (măsuri bazate pe diferențe succesive și pe dispersie). Pragurile au fost alese prin validare încrucișată la nivel de înregistrare pe baza de date MIT-BIH AF. Segmentele cu calitate slabă a semnalului sunt excluse.</li>
 <li><strong>Rețele neuronale.</strong> Un ansamblu de patru rețele publicate, convoluționale și cu mecanism de atenție (ECG-DualNet, licență MIT), antrenate exclusiv pe datele cu o singură derivație din PhysioNet/CinC Challenge 2017, clasifică fiecare fereastră de 30 de secunde ca ritm normal, alt ritm, FA sau zgomot. Modelele rulează în Core ML cu ponderi pe 8 biți; concordanța cu modelele cu precizie completă este de 99,5–100%. Niciuna dintre bazele de date de test nu a fost folosită la antrenare.</li>
+<li><strong>Bătăi premature și tipare</strong> (secțiunea 5). O bătaie este considerată prematură când intervalul său este cu cel puțin 15% mai scurt decât cel anterior și este urmat de o pauză mai lungă; bătaia în sine poate avea o formă diferită. Dacă fiecare a doua bătaie este prematură de cel puțin patru ori la rând, se raportează bigeminism; dacă fiecare a treia, de cel puțin trei ori, trigeminism. Bătăile premature frecvente (peste 1% din bătăi) sau un tipar repetitiv duc la un rezultat galben.</li>
 <li><strong>Combinare (rezultatul aplicației).</strong> O perioadă este <em>confirmată</em> ca ritm neregulat atunci când detectorul RR și AI sunt de acord timp de cel puțin 30 de secunde. Înregistrarea este afișată în <em>portocaliu</em> când ritmul neregulat confirmat durează în total cel puțin 60 de secunde (sau jumătate dintr-o înregistrare scurtă) ori când apare o pauză (un interval mai lung de 2 s și de 1,7× mediana locală, pe un semnal curat); în <em>roșu</em> când ritmul neregulat confirmat durează în total cel puțin 10 minute sau 5 minute neîntrerupt, ori o pauză atinge 3 secunde; în <em>galben</em> pentru neregularități scurte sau neconfirmate ori bătăi precoce frecvente; în <em>verde</em> în rest.</li>
 </ol>
 </section>
@@ -423,21 +425,64 @@ footer .links a{color:var(--ink2)}
 </section>
 
 <section>
-<h2>5. Limitări</h2>
+<h2>5. Bătăi premature, bigeminism și trigeminism</h2>
+<p>Adăugat în versiunea 1.1 a acestui raport. Detecția bătăilor premature, a bigeminismului și a trigeminismului este evaluată așa cum este în Strap ECG 1.10.</p>
+<h3>5.1 Date și metode</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Baza de date (PhysioNet)</th><th>Înregistrări</th><th>Ore</th><th>Bătăi premature izolate (ventriculare / supraventriculare)</th><th>Bătăi normale</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia (fără 4 înregistrări cu stimulator cardiac)</td><td>44</td><td>22,1</td><td>3.367 (2.681 / 686)</td><td>90.125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16.735 (8.320 / 8.415)</td><td>162.339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (derivația II)</td><td>75</td><td>37,5</td><td>19.367 (17.554 / 1.813)</td><td>153.676</td></tr>
+<tr class="sum"><td>Total</td><td>197</td><td>98,6</td><td>39.469 (28.555 / 10.914)</td><td>406.140</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Referință.</strong> Eticheta atribuită de cardiologi fiecărei bătăi. O bătaie prematură <em>izolată</em> este o bătaie prematură ventriculară sau supraventriculară cu o bătaie normală de ambele părți, în afara fibrilației atriale, a flutterului atrial și a tahicardiei. O detecție corespunde unei bătăi etichetate aflate la cel mult 0,3 s de ea.</li>
+<li><strong>Bigeminism și trigeminism.</strong> Episoadele de referință sunt adnotările de ritm pentru bigeminism și trigeminism, acolo unde există, plus fiecare secvență din etichetele bătăilor în care fiecare a doua bătaie este prematură de cel puțin patru ori la rând sau fiecare a treia de cel puțin trei ori. Un episod de cel puțin 10 s este considerat găsit atunci când aplicația raportează același tipar pentru cel puțin jumătate din durata lui; precizia este proporția din timpul raportat care se află în orice bigeminism sau trigeminism (±2 s).</li>
+<li><strong>Semnal.</strong> Ca în secțiunea 3: un canal reeșantionat la 130 Hz și procesat cu propriul cod Swift al aplicației.</li>
+</ul>
+<h3>5.2 Bătăi premature</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Baza de date</th><th>Bătăi premature izolate găsite (versiunea anterioară)</th><th>Ventriculare / supraventriculare</th><th>Detecții care sunt bătăi premature reale</th><th>Detecții false la 10.000 de bătăi normale (versiunea anterioară)</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>35,9% (34,3–37,5) (12,5%)</td><td>36,9% / 32,1%</td><td>99,6%</td><td>0,3 (1,2)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0% (26,4–27,7) (21,0%)</td><td>26,6% / 27,5%</td><td>96,0%</td><td>11,6 (5,7)</td></tr>
+<tr><td>INCART</td><td>29,6% (29,0–30,3) (17,5%)</td><td>27,6% / 49,3%</td><td>98,8%</td><td>4,2 (0,5)</td></tr>
+<tr class="sum"><td>Total</td><td>29,0% (28,6–29,5) (18,6%)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+</tbody>
+</table></div>
+<p>Detectorul este intenționat prudent: raportează o bătaie prematură doar când aceasta apare clar mai devreme, este urmată de o pauză, este înconjurată de semnal curat și nu se află într-o perioadă de ritm neregulat. În baza de date MIT-BIH Arrhythmia au fost găsite 77,5% din bătăile premature izolate care apar cu cel puțin 15% mai devreme și au vecini curați. Majoritatea ratărilor sunt bătăi cu mai puțin de 15% mai devreme (pe care doar momentul apariției nu le poate separa de variația normală a frecvenței cardiace), bătăi de lângă zgomot și bătăi din bigeminism sau trigeminism, care sunt raportate separat. În baza de date Supraventricular, detecțiile false provin în principal din patru înregistrări: de obicei o bătaie la aproximativ 400 ms după cea anterioară, între intervale de 680 și 820 ms, urmată de o pauză și etichetată ca normală; după momentul apariției, astfel de bătăi se comportă ca bătăi premature.</p>
+<h3>5.3 Bigeminism și trigeminism</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Baza de date</th><th>Episoade de bigeminism găsite</th><th>Bigeminism: proporția corectă din timpul raportat</th><th>Episoade de trigeminism găsite</th><th>Trigeminism: proporția corectă din timpul raportat</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51%, 40–62)</td><td>89%</td><td>23 / 51 (45%, 32–59)</td><td>74%</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64%, 54–72)</td><td>95%</td><td>86 / 118 (73%, 64–80)</td><td>90%</td></tr>
+<tr><td>INCART</td><td>84 / 154 (55%, 47–62)</td><td>93%</td><td>209 / 226 (92%, 88–95)</td><td>99%</td></tr>
+<tr class="sum"><td>Total</td><td>189 / 333 (57%, 51–62)</td><td>92%</td><td>318 / 395 (81%, 76–84)</td><td>94%</td></tr>
+</tbody>
+</table></div>
+<p>Două observații au modelat metoda. La bătăile ventriculare largi, detectorul de bătăi plasează adesea vârful într-un alt punct al complexului, astfel încât alternanța scurt–lung se estompează, în timp ce forma alternează foarte clar (corelație cu bătaia tipică de aproximativ 0,99; 0,05; 0,99; 0,05). De aceea detectorul acceptă și o bătaie prematură recunoscută după forma diferită. Invers, o undă T înaltă numărată ocazional ca bătaie creează un ritm scurt–lung perfect regulat; cerința de cel puțin 0,40 s între o bătaie și bătaia prematură a eliminat majoritatea acestor tipare false (precizia bigeminismului în INCART 75% → 93%). Precizia mai mică a trigeminismului în MIT-BIH provine aproape în întregime din înregistrarea 208, în care o bătaie ventriculară și o bătaie de fuziune alternează cu bătăi normale – un tipar strâns înrudit, pe care referința nu îl consideră trigeminism.</p>
+</section>
+
+<section>
+<h2>6. Limitări</h2>
 <ul>
 <li><strong>Retrospectiv, nu prospectiv.</strong> Înregistrările de referință provin de la electrozi Holter clinici, nu de la un Polar H10 purtat pe piept. Poziția electrozilor, artefactele de mișcare și contactul cu pielea diferă în utilizarea reală.</li>
 <li><strong>Reeșantionare.</strong> Semnalele au fost reeșantionate la 130 Hz pentru a imita Polar H10; aceasta nu reproduce filtrarea proprie a centurii.</li>
 <li><strong>Ajustarea pragurilor.</strong> Pragurile RR au fost alese prin validare încrucișată la nivel de înregistrare pe baza de date MIT-BIH AF, astfel încât rezultatele pe această bază de date pot fi ușor optimiste. Celelalte trei baze de date nu au fost folosite pentru nicio ajustare.</li>
 <li><strong>Înregistrări vechi, diversitate limitată.</strong> Bazele de date au fost înregistrate în principal între anii 1980 și 2000 în SUA; vârsta, sexul și etnia sunt raportate incomplet.</li>
 <li><strong>Independența segmentelor.</strong> Intervalele de încredere la nivel de segment ignoră corelația din cadrul înregistrărilor.</li>
-<li><strong>Domeniu.</strong> A fost evaluată doar fibrilația atrială. Aplicația nu detectează infarctul miocardic sau alte afecțiuni acute.</li>
+<li><strong>Domeniu.</strong> Au fost evaluate fibrilația atrială, bătăile premature, bigeminismul și trigeminismul. Aplicația nu detectează infarctul miocardic sau alte afecțiuni acute și nu deosebește bătăile premature ventriculare de cele supraventriculare.</li>
+<li><strong>Ajustarea detectoarelor de bătăi premature și de tipare.</strong> Pragurile pentru bătăile premature au fost dezvoltate pe baza de date MIT-BIH Arrhythmia și apoi verificate nemodificate pe celelalte două baze de date. Pragurile pentru bigeminism și trigeminism au fost alese pe toate cele trei baze de date (un număr mic de parametri), astfel încât aceste rezultate pot fi optimiste. Etichetele bătăilor pot conține erori, ceea ce afectează atât sensibilitatea, cât și detecțiile false.</li>
 <li><strong>Conflict de interese.</strong> Autorul dezvoltă și vinde aplicația. Codul de analiză și rezultatele pentru fiecare înregistrare sunt disponibile la cerere, astfel încât rezultatele să poată fi reproduse independent.</li>
 </ul>
 </section>
 
 <section>
-<h2>6. Concluzie</h2>
-<p>Pe 2.656 de ore de înregistrări publice de referință, analiza efectuată de Strap ECG pe dispozitiv a semnalat 97,9% din segmentele de 30 de secunde cu fibrilație atrială și 110 din 113 înregistrări cu FA, fără nicio alarmă falsă în 437 de ore de ritm normal. Aceste rezultate susțin utilizarea aplicației ca instrument pentru surprinderea episoadelor și pentru a aduce o înregistrare la medic, nu ca mijloc de diagnostic. Următorul pas este o comparație prospectivă cu un Holter clinic la persoane care poartă un Polar H10.</p>
+<h2>7. Concluzie</h2>
+<p>Pe 2.656 de ore de înregistrări publice de referință, analiza efectuată de Strap ECG pe dispozitiv a semnalat 97,9% din segmentele de 30 de secunde cu fibrilație atrială și 110 din 113 înregistrări cu FA, fără nicio alarmă falsă în 437 de ore de ritm normal. Bătăile premature sunt raportate prudent – mai puțin de o treime din toate bătăile premature izolate, dar aproape toate bătăile raportate sunt reale – iar majoritatea episoadelor de bigeminism și trigeminism sunt recunoscute. Aceste rezultate susțin utilizarea aplicației ca instrument pentru surprinderea episoadelor și pentru a aduce o înregistrare la medic, nu ca mijloc de diagnostic. Următorul pas este o comparație prospectivă cu un Holter clinic la persoane care poartă un Polar H10.</p>
 </section>
 
 <section class="regnote">
@@ -453,6 +498,8 @@ footer .links a{color:var(--ink2)}
 <li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
 <li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
 <li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
+<li>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</li>
+<li>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</li>
 <li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
 <li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
 </ol>

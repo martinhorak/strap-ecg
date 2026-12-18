@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://strapecg.app/pl/validation.html">
 <meta property="og:image" content="https://strapecg.app/assets/pl/ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Raport z walidacji: wykrywanie MP w 2656 h EKG", "inLanguage": "pl", "url": "https://strapecg.app/pl/validation.html", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Raport z walidacji: wykrywanie MP w 2656 h EKG", "inLanguage": "pl", "url": "https://strapecg.app/pl/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
 <meta name="theme-color" content="#fbf7f4">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Raport z walidacji · Wersja 1.0 · 12 grudnia 2026 r.</p>
+<p class="eyebrow">Raport z walidacji · Wersja 1.1 · 18 grudnia 2026 r.</p>
 <h1>Wykrywanie migotania przedsionków w jednoodprowadzeniowym EKG z pasa piersiowego: retrospektywna walidacja algorytmu Strap ECG działającego na urządzeniu na 2656 godzinach opisanych zapisów holterowskich</h1>
 <p class="byline">Martin Horák, twórca Strap ECG · Kontakt: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">To jest tłumaczenie; wiążąca jest wersja angielska. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,6 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Metody.</strong> 173 zapisy od 172 osób z czterech publicznych baz PhysioNet opisanych przez kardiologów (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2656 godzin, w tym 1127 godzin MP) przepróbkowano do 130 Hz i przetworzono tym samym kodem Swift i Core ML co w aplikacji. Podajemy czułość i odsetek wyników fałszywie dodatnich dla odcinków 30-sekundowych oraz wykrywalność na poziomie zapisów, z 95% przedziałami ufności Wilsona.</p>
 <p><strong>Wyniki.</strong> Łączny wynik aplikacji oznaczył 97,9 % (95% PU 97,8–98,0) spośród 125 946 odcinków z MP, przy odsetku wyników fałszywie dodatnich 2,5 % (2,5–2,6) w 164 055 odcinkach bez MP. 110 ze 113 zapisów z MP (97,3 %, 92,5–99,1) otrzymało wynik pomarańczowy lub czerwony; trzy niewykryte zapisy zawierały jedynie 1,4–1,6 minuty MP i zostały oznaczone na żółto. W 437 godzinach prawidłowego rytmu zatokowego od 18 zdrowych osób nie wystąpił żaden fałszywy alarm (0 z 45 899 odcinków; górna granica 95% PU 0,008 %).</p>
 <p><strong>Wnioski.</strong> Na retrospektywnych danych referencyjnych analiza na urządzeniu wykrywa MP z wysoką czułością i generuje bardzo niewiele fałszywych alarmów przy zdrowym rytmie. Fałszywe alarmy koncentrują się u pacjentów z innymi zaburzeniami rytmu. Nadal potrzebne jest badanie prospektywne z pasem Polar H10 noszonym na klatce piersiowej. Strap ECG nie jest wyrobem medycznym.</p>
+<p><strong>Aktualizacja 1.1 – pobudzenia przedwczesne i powtarzające się wzorce.</strong> Na 197 zapisach, w których kardiolodzy opisali każde pobudzenie (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 godziny, 39 469 pojedynczych pobudzeń przedwczesnych), zmieniony detektor pobudzeń przedwczesnych w Strap ECG 1.10 wykrył 29,0 % pojedynczych pobudzeń przedwczesnych (poprzednia wersja 18,6 %), a 96–99,6 % jego wykryć stanowiły rzeczywiste pobudzenia przedwczesne. Nowy detektor bigeminii i trigeminii wykrył 57 % epizodów bigeminii i 81 % epizodów trigeminii trwających co najmniej 10 sekund; poprawne było odpowiednio 92 % i 94 % zgłoszonego czasu (rozdział 5).</p>
 </section>
 
 <section>
@@ -359,10 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Badany algorytm</h2>
-<p>Całe przetwarzanie odbywa się na urządzeniu; żadne dane nie opuszczają telefonu. Oceniono wersję zawartą w Strap ECG 1.7 (build 19).</p>
+<p>Całe przetwarzanie odbywa się na urządzeniu; żadne dane nie opuszczają telefonu. Analizę migotania przedsionków oceniono w wersji zawartej w Strap ECG 1.7 (build 19), która w późniejszych wersjach się nie zmieniła; pobudzenia przedwczesne i wzorce oceniono w postaci ze Strap ECG 1.10.</p>
 <ol>
 <li><strong>Wykrywanie pobudzeń i analiza odstępów RR.</strong> W sygnale 130 Hz wykrywane są załamki R; 30-sekundowe okna odstępów RR są oceniane pod kątem niemiarowości (miary oparte na różnicach kolejnych odstępów i na rozrzucie). Progi dobrano metodą walidacji krzyżowej z podziałem według zapisów na bazie MIT-BIH AF. Odcinki o niskiej jakości sygnału są wykluczane.</li>
 <li><strong>Sieci neuronowe.</strong> Zespół czterech opublikowanych sieci konwolucyjnych i opartych na mechanizmie uwagi (ECG-DualNet, licencja MIT), trenowanych wyłącznie na jednoodprowadzeniowych danych PhysioNet/CinC Challenge 2017, klasyfikuje każde 30-sekundowe okno jako rytm prawidłowy, inny rytm, MP lub szum. Modele działają w Core ML z wagami 8-bitowymi; zgodność z modelami o pełnej precyzji wynosi 99,5–100 %. Żadna z testowych baz nie została użyta do trenowania.</li>
+<li><strong>Pobudzenia przedwczesne i wzorce</strong> (rozdział 5). Pobudzenie uznaje się za przedwczesne, gdy jego odstęp jest co najmniej o 15 % krótszy od poprzedniego i następuje po nim dłuższa pauza; samo pobudzenie może mieć inny kształt. Gdy przedwczesne jest co drugie pobudzenie co najmniej cztery razy z rzędu, zgłaszana jest bigeminia; gdy co trzecie co najmniej trzy razy – trigeminia. Częste pobudzenia przedwczesne (ponad 1 % pobudzeń) lub powtarzający się wzorzec dają wynik żółty.</li>
 <li><strong>Połączenie (wynik aplikacji).</strong> Okres zostaje <em>potwierdzony</em> jako nieregularny rytm, gdy detektor RR i AI są zgodne przez co najmniej 30 sekund. Zapis jest oznaczany na <em>pomarańczowo</em>, gdy potwierdzony nieregularny rytm trwa łącznie co najmniej 60 sekund (lub połowę krótkiego zapisu) albo gdy wystąpi pauza (odstęp dłuższy niż 2 s i 1,7× lokalna mediana, przy czystym sygnale); na <em>czerwono</em>, gdy potwierdzony nieregularny rytm trwa łącznie co najmniej 10 minut lub 5 minut bez przerwy albo pauza osiąga 3 sekundy; na <em>żółto</em> przy krótkich lub niepotwierdzonych niemiarowościach albo częstych pobudzeniach przedwczesnych; w pozostałych przypadkach na <em>zielono</em>.</li>
 </ol>
 </section>
@@ -423,21 +425,64 @@ footer .links a{color:var(--ink2)}
 </section>
 
 <section>
-<h2>5. Ograniczenia</h2>
+<h2>5. Pobudzenia przedwczesne, bigeminia i trigeminia</h2>
+<p>Dodano w wersji 1.1 niniejszego raportu. Wykrywanie pobudzeń przedwczesnych, bigeminii i trigeminii oceniono w postaci ze Strap ECG 1.10.</p>
+<h3>5.1 Dane i metody</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Baza danych (PhysioNet)</th><th>Zapisy</th><th>Godziny</th><th>Pojedyncze pobudzenia przedwczesne (komorowe / nadkomorowe)</th><th>Pobudzenia prawidłowe</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia (bez 4 zapisów ze stymulatorem)</td><td>44</td><td>22,1</td><td>3367 (2681 / 686)</td><td>90 125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16 735 (8320 / 8415)</td><td>162 339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (odprowadzenie II)</td><td>75</td><td>37,5</td><td>19 367 (17 554 / 1813)</td><td>153 676</td></tr>
+<tr class="sum"><td>Razem</td><td>197</td><td>98,6</td><td>39 469 (28 555 / 10 914)</td><td>406 140</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Odniesienie.</strong> Opis każdego pobudzenia sporządzony przez kardiologów. <em>Pojedyncze</em> pobudzenie przedwczesne to komorowe lub nadkomorowe pobudzenie przedwczesne, które po obu stronach ma pobudzenie prawidłowe i nie występuje w czasie migotania lub trzepotania przedsionków ani częstoskurczu. Wykrycie odpowiada opisanemu pobudzeniu, jeśli dzieli je od niego nie więcej niż 0,3 s.</li>
+<li><strong>Bigeminia i trigeminia.</strong> Epizody referencyjne to opisy rytmu oznaczające bigeminię i trigeminię, jeśli są dostępne, a ponadto każdy ciąg w opisach pobudzeń, w którym przedwczesne jest co drugie pobudzenie co najmniej cztery razy z rzędu lub co trzecie co najmniej trzy razy. Epizod trwający co najmniej 10 s uznaje się za wykryty, gdy aplikacja zgłasza ten sam wzorzec przez co najmniej połowę jego czasu; precyzja to odsetek zgłoszonego czasu, który przypada na dowolną bigeminię lub trigeminię (±2 s).</li>
+<li><strong>Sygnał.</strong> Jak w rozdziale 3: jeden kanał przepróbkowany do 130 Hz i przetworzony własnym kodem Swift aplikacji.</li>
+</ul>
+<h3>5.2 Pobudzenia przedwczesne</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Baza danych</th><th>Wykryte pojedyncze pobudzenia przedwczesne (poprzednia wersja)</th><th>Komorowe / nadkomorowe</th><th>Wykrycia będące rzeczywistymi pobudzeniami przedwczesnymi</th><th>Fałszywe wykrycia na 10 000 pobudzeń prawidłowych (poprzednia wersja)</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>35,9 % (34,3–37,5) (12,5 %)</td><td>36,9 % / 32,1 %</td><td>99,6 %</td><td>0,3 (1,2)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0 % (26,4–27,7) (21,0 %)</td><td>26,6 % / 27,5 %</td><td>96,0 %</td><td>11,6 (5,7)</td></tr>
+<tr><td>INCART</td><td>29,6 % (29,0–30,3) (17,5 %)</td><td>27,6 % / 49,3 %</td><td>98,8 %</td><td>4,2 (0,5)</td></tr>
+<tr class="sum"><td>Razem</td><td>29,0 % (28,6–29,5) (18,6 %)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+</tbody>
+</table></div>
+<p>Detektor jest celowo zachowawczy: zgłasza pobudzenie przedwczesne tylko wtedy, gdy jest ono wyraźnie przedwczesne, następuje po nim pauza, otaczający sygnał jest czysty i nie przypada ono na okres nieregularnego rytmu. W bazie MIT-BIH Arrhythmia wykrył 77,5 % pojedynczych pobudzeń przedwczesnych, które wystąpiły co najmniej o 15 % wcześniej i mają czyste sąsiedztwo. Większość niewykrytych pobudzeń wystąpiła mniej niż o 15 % wcześniej (czego sam pomiar czasu nie odróżni od naturalnej zmienności częstości rytmu), sąsiaduje z zakłóceniami lub należy do bigeminii albo trigeminii, które są zgłaszane osobno. W bazie Supraventricular fałszywe wykrycia pochodzą głównie z czterech zapisów; typowo jest to pobudzenie około 400 ms po poprzednim, między odstępami 680 i 820 ms, po którym następuje pauza, opisane jako prawidłowe – pod względem czasu takie pobudzenia zachowują się jak przedwczesne.</p>
+<h3>5.3 Bigeminia i trigeminia</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Baza danych</th><th>Wykryte epizody bigeminii</th><th>Bigeminia: poprawna część zgłoszonego czasu</th><th>Wykryte epizody trigeminii</th><th>Trigeminia: poprawna część zgłoszonego czasu</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51 %, 40–62)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64 %, 54–72)</td><td>95 %</td><td>86 / 118 (73 %, 64–80)</td><td>90 %</td></tr>
+<tr><td>INCART</td><td>84 / 154 (55 %, 47–62)</td><td>93 %</td><td>209 / 226 (92 %, 88–95)</td><td>99 %</td></tr>
+<tr class="sum"><td>Razem</td><td>189 / 333 (57 %, 51–62)</td><td>92 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr>
+</tbody>
+</table></div>
+<p>Na metodę wpłynęły dwie obserwacje. Przy szerokich pobudzeniach komorowych detektor często umieszcza szczyt w innym miejscu zespołu, przez co naprzemienność krótkiego i długiego odstępu się zaciera, podczas gdy kształt zmienia się bardzo wyraźnie (korelacja z typowym pobudzeniem ok. 0,99; 0,05; 0,99; 0,05). Dlatego detektor akceptuje również pobudzenie przedwczesne rozpoznane po odmiennym kształcie. Z kolei wysoki załamek T, czasem liczony jako pobudzenie, tworzy idealnie regularny rytm krótki–długi; wymóg co najmniej 0,40 s między pobudzeniem a pobudzeniem przedwczesnym usunął większość takich fałszywych wzorców (precyzja bigeminii w INCART 75 % → 93 %). Niższa precyzja trigeminii w MIT-BIH wynika niemal wyłącznie z zapisu 208, w którym z pobudzeniami prawidłowymi naprzemiennie występują pobudzenie komorowe i pobudzenie zsumowane – blisko spokrewniony wzorzec, którego odniesienie nie zalicza do trigeminii.</p>
+</section>
+
+<section>
+<h2>6. Ograniczenia</h2>
 <ul>
 <li><strong>Badanie retrospektywne, nie prospektywne.</strong> Zapisy referencyjne pochodzą z klinicznych elektrod holterowskich, a nie z pasa Polar H10 noszonego na klatce piersiowej. Położenie elektrod, artefakty ruchowe i kontakt ze skórą różnią się w rzeczywistym użytkowaniu.</li>
 <li><strong>Przepróbkowanie.</strong> Sygnały przepróbkowano do 130 Hz, aby naśladować Polar H10; nie odtwarza to własnej filtracji pasa.</li>
 <li><strong>Dobór progów.</strong> Progi RR dobrano metodą walidacji krzyżowej z podziałem według zapisów na bazie MIT-BIH AF, więc wyniki na tej bazie mogą być nieco optymistyczne. Pozostałych trzech baz nie użyto do żadnego strojenia.</li>
 <li><strong>Stare zapisy, ograniczona różnorodność.</strong> Bazy zarejestrowano głównie od lat 80. XX wieku do pierwszej dekady XXI wieku w USA; wiek, płeć i pochodzenie etniczne są podane niekompletnie.</li>
 <li><strong>Niezależność odcinków.</strong> Przedziały ufności na poziomie odcinków pomijają korelację w obrębie zapisów.</li>
-<li><strong>Zakres.</strong> Oceniano wyłącznie migotanie przedsionków. Aplikacja nie wykrywa zawału serca ani innych stanów ostrych.</li>
+<li><strong>Zakres.</strong> Oceniano migotanie przedsionków, pobudzenia przedwczesne, bigeminię i trigeminię. Aplikacja nie wykrywa zawału serca ani innych stanów ostrych i nie odróżnia komorowych pobudzeń przedwczesnych od nadkomorowych.</li>
+<li><strong>Dobór progów detektorów pobudzeń przedwczesnych i wzorców.</strong> Progi dla pobudzeń przedwczesnych opracowano na bazie MIT-BIH Arrhythmia, a następnie sprawdzono bez zmian na dwóch pozostałych bazach. Progi dla bigeminii i trigeminii dobrano na wszystkich trzech bazach (niewielka liczba parametrów), więc te wyniki mogą być optymistyczne. Opisy pobudzeń mogą zawierać błędy, co wpływa zarówno na czułość, jak i na fałszywe wykrycia.</li>
 <li><strong>Konflikt interesów.</strong> Autor rozwija i sprzedaje aplikację. Kod analizy i wyniki dla poszczególnych zapisów są dostępne na życzenie, aby wyniki można było niezależnie odtworzyć.</li>
 </ul>
 </section>
 
 <section>
-<h2>6. Wnioski</h2>
-<p>Na 2656 godzinach publicznych zapisów referencyjnych analiza Strap ECG na urządzeniu oznaczyła 97,9 % 30-sekundowych odcinków z migotaniem przedsionków oraz 110 ze 113 zapisów z MP, bez żadnego fałszywego alarmu w 437 godzinach zdrowego rytmu. Wyniki te przemawiają za stosowaniem aplikacji jako narzędzia do uchwycenia epizodów i dostarczenia zapisu lekarzowi, a nie jako metody diagnostycznej. Następnym krokiem jest prospektywne porównanie z klinicznym Holterem u osób noszących Polar H10.</p>
+<h2>7. Wnioski</h2>
+<p>Na 2656 godzinach publicznych zapisów referencyjnych analiza Strap ECG na urządzeniu oznaczyła 97,9 % 30-sekundowych odcinków z migotaniem przedsionków oraz 110 ze 113 zapisów z MP, bez żadnego fałszywego alarmu w 437 godzinach zdrowego rytmu. Pobudzenia przedwczesne są zgłaszane zachowawczo – mniej niż jedna trzecia wszystkich pojedynczych pobudzeń przedwczesnych, ale niemal wszystkie zgłoszone są rzeczywiste – a większość epizodów bigeminii i trigeminii zostaje rozpoznana. Wyniki te przemawiają za stosowaniem aplikacji jako narzędzia do uchwycenia epizodów i dostarczenia zapisu lekarzowi, a nie jako metody diagnostycznej. Następnym krokiem jest prospektywne porównanie z klinicznym Holterem u osób noszących Polar H10.</p>
 </section>
 
 <section class="regnote">
@@ -453,6 +498,8 @@ footer .links a{color:var(--ink2)}
 <li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
 <li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
 <li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
+<li>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</li>
+<li>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</li>
 <li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
 <li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
 </ol>

@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://strapecg.app/sk/validation.html">
 <meta property="og:image" content="https://strapecg.app/assets/sk/ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Validačná správa: detekcia FP na 2 656 h EKG", "inLanguage": "sk", "url": "https://strapecg.app/sk/validation.html", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Validačná správa: detekcia FP na 2 656 h EKG", "inLanguage": "sk", "url": "https://strapecg.app/sk/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
 <meta name="theme-color" content="#fbf7f4">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Validačná správa · Verzia 1.0 · 12. decembra 2026</p>
+<p class="eyebrow">Validačná správa · Verzia 1.1 · 18. decembra 2026</p>
 <h1>Detekcia fibrilácie predsiení v jednozvodovom EKG z hrudného pásu: retrospektívna validácia algoritmu Strap ECG bežiaceho v zariadení na 2 656 hodinách anotovaných holterovských záznamov</h1>
 <p class="byline">Martin Horák, vývojár Strap ECG · Kontakt: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">Toto je preklad; záväzná je anglická verzia. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,6 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Metódy.</strong> 173 záznamov od 172 osôb zo štyroch verejných databáz PhysioNet anotovaných kardiológmi (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2 656 hodín, z toho 1 127 hodín FP) bolo prevzorkovaných na 130 Hz a spracovaných rovnakým kódom vo Swifte a Core ML ako v aplikácii. Uvádzame senzitivitu a mieru falošne pozitívnych výsledkov pre 30-sekundové úseky a detekciu na úrovni záznamov s 95 % Wilsonovými intervalmi spoľahlivosti.</p>
 <p><strong>Výsledky.</strong> Kombinovaný výsledok aplikácie označil 97,9 % (95 % IS 97,8–98,0) zo 125 946 úsekov s FP pri miere falošne pozitívnych výsledkov 2,5 % (2,5–2,6) v 164 055 úsekoch bez FP. 110 zo 113 záznamov s FP (97,3 %, 92,5–99,1) dostalo oranžový alebo červený výsledok; tri nezachytené záznamy obsahovali len 1,4–1,6 minúty FP a boli zobrazené nažlto. V 437 hodinách normálneho sínusového rytmu od 18 zdravých osôb nedošlo k žiadnemu planému poplachu (0 zo 45 899 úsekov; horná 95 % hranica 0,008 %).</p>
 <p><strong>Závery.</strong> Na retrospektívnych referenčných dátach analýza v zariadení rozpoznáva FP s vysokou senzitivitou a pri zdravom rytme vyvoláva len veľmi málo planých poplachov. Plané poplachy sa sústreďujú u pacientov s inými arytmiami. Stále je potrebná prospektívna štúdia s pásom Polar H10 noseným na hrudi. Strap ECG nie je zdravotnícka pomôcka.</p>
+<p><strong>Aktualizácia 1.1 – predčasné sťahy a opakujúce sa vzory.</strong> Na 197 záznamoch, v ktorých kardiológovia označili každý sťah (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 hodiny, 39 469 izolovaných predčasných sťahov), zachytil upravený detektor predčasných sťahov v Strap ECG 1.10 29,0 % izolovaných predčasných sťahov (predchádzajúca verzia 18,6 %) a 96–99,6 % jeho nálezov boli skutočné predčasné sťahy. Nový detektor bigeminie a trigeminie našiel 57 % epizód bigeminie a 81 % epizód trigeminie trvajúcich aspoň 10 sekúnd; správnych bolo 92 %, resp. 94 % hláseného času (kapitola 5).</p>
 </section>
 
 <section>
@@ -359,10 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Testovaný algoritmus</h2>
-<p>Celé spracovanie prebieha v zariadení; žiadne dáta neopúšťajú telefón. Hodnotená bola verzia obsiahnutá v Strap ECG 1.7 (build 19).</p>
+<p>Celé spracovanie prebieha v zariadení; žiadne dáta neopúšťajú telefón. Analýza fibrilácie predsiení bola hodnotená vo verzii obsiahnutej v Strap ECG 1.7 (build 19) a v ďalších verziách sa nezmenila; predčasné sťahy a vzory sú hodnotené tak, ako sú v Strap ECG 1.10.</p>
 <ol>
 <li><strong>Detekcia úderov a analýza RR intervalov.</strong> V signáli 130 Hz sa detegujú R kmity; 30-sekundové okná RR intervalov sa hodnotia z hľadiska nepravidelnosti (miery založené na rozdieloch po sebe idúcich intervalov a na rozptyle). Prahy boli zvolené krížovou validáciou po jednotlivých záznamoch na databáze MIT-BIH AF. Úseky so zlou kvalitou signálu sa vylučujú.</li>
 <li><strong>Neurónové siete.</strong> Súbor štyroch publikovaných konvolučných a attention sietí (ECG-DualNet, licencia MIT), trénovaných výhradne na jednozvodových dátach PhysioNet/CinC Challenge 2017, klasifikuje každé 30-sekundové okno ako normálny rytmus, iný rytmus, FP alebo šum. Modely bežia v Core ML s 8-bitovými váhami; zhoda s modelmi v plnej presnosti je 99,5–100 %. Žiadna z testovacích databáz nebola použitá na trénovanie.</li>
+<li><strong>Predčasné sťahy a vzory</strong> (kapitola 5). Sťah sa počíta ako predčasný, keď je jeho interval aspoň o 15 % kratší ako predchádzajúci a nasleduje dlhšia pauza; samotný sťah môže mať iný tvar. Ak je predčasný každý druhý sťah aspoň štyrikrát za sebou, hlási sa bigeminia; ak každý tretí aspoň trikrát, trigeminia. Časté predčasné sťahy (viac ako 1 % sťahov) alebo opakujúci sa vzor dávajú žltý výsledok.</li>
 <li><strong>Kombinácia (výsledok aplikácie).</strong> Úsek je <em>potvrdený</em> ako nepravidelný rytmus, keď sa detektor RR a AI zhodujú aspoň počas 30 sekúnd. Záznam sa zobrazí <em>naoranžovo</em>, keď potvrdený nepravidelný rytmus trvá celkovo aspoň 60 sekúnd (alebo polovicu krátkeho záznamu) alebo keď sa vyskytne pauza (interval dlhší ako 2 s a 1,7× lokálny medián, pri čistom signáli); <em>načerveno</em>, keď potvrdený nepravidelný rytmus trvá celkovo aspoň 10 minút alebo 5 minút v kuse, alebo pauza dosiahne 3 sekundy; <em>nažlto</em> pri krátkych alebo nepotvrdených nepravidelnostiach či častých predčasných sťahoch; inak <em>nazeleno</em>.</li>
 </ol>
 </section>
@@ -423,21 +425,64 @@ footer .links a{color:var(--ink2)}
 </section>
 
 <section>
-<h2>5. Obmedzenia</h2>
+<h2>5. Predčasné sťahy, bigeminia a trigeminia</h2>
+<p>Doplnené vo verzii 1.1 tejto správy. Detekcia predčasných sťahov, bigeminie a trigeminie je hodnotená tak, ako je v Strap ECG 1.10.</p>
+<h3>5.1 Dáta a metódy</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Databáza (PhysioNet)</th><th>Záznamy</th><th>Hodiny</th><th>Izolované predčasné sťahy (komorové / supraventrikulárne)</th><th>Normálne sťahy</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia (bez 4 záznamov s kardiostimulátorom)</td><td>44</td><td>22,1</td><td>3 367 (2 681 / 686)</td><td>90 125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16 735 (8 320 / 8 415)</td><td>162 339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (zvod II)</td><td>75</td><td>37,5</td><td>19 367 (17 554 / 1 813)</td><td>153 676</td></tr>
+<tr class="sum"><td>Spolu</td><td>197</td><td>98,6</td><td>39 469 (28 555 / 10 914)</td><td>406 140</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Referencia.</strong> Označenie každého sťahu kardiológmi. <em>Izolovaný</em> predčasný sťah je komorový alebo supraventrikulárny predčasný sťah, ktorý má na oboch stranách normálny sťah a neleží vo fibrilácii či flutteri predsiení ani v tachykardii. Nález zodpovedá označenému sťahu, ak je od neho vzdialený najviac 0,3 s.</li>
+<li><strong>Bigeminia a trigeminia.</strong> Referenčné epizódy sú rytmické anotácie bigeminie a trigeminie, kde existujú, a navyše každý úsek v označení sťahov, kde je predčasný každý druhý sťah aspoň štyrikrát za sebou alebo každý tretí aspoň trikrát. Epizóda dlhá aspoň 10 s sa počíta ako nájdená, keď aplikácia hlási rovnaký vzor aspoň na jej polovici; presnosť je podiel hláseného času, ktorý leží v akejkoľvek bigeminii alebo trigeminii (±2 s).</li>
+<li><strong>Signál.</strong> Ako v kapitole 3: jeden kanál prevzorkovaný na 130 Hz a spracovaný vlastným kódom aplikácie vo Swifte.</li>
+</ul>
+<h3>5.2 Predčasné sťahy</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Databáza</th><th>Nájdené izolované predčasné sťahy (predchádzajúca verzia)</th><th>Komorové / supraventrikulárne</th><th>Nálezy, ktoré sú skutočné predčasné sťahy</th><th>Falošné nálezy na 10 000 normálnych sťahov (predchádzajúca verzia)</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>35,9 % (34,3–37,5) (12,5 %)</td><td>36,9 % / 32,1 %</td><td>99,6 %</td><td>0,3 (1,2)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0 % (26,4–27,7) (21,0 %)</td><td>26,6 % / 27,5 %</td><td>96,0 %</td><td>11,6 (5,7)</td></tr>
+<tr><td>INCART</td><td>29,6 % (29,0–30,3) (17,5 %)</td><td>27,6 % / 49,3 %</td><td>98,8 %</td><td>4,2 (0,5)</td></tr>
+<tr class="sum"><td>Spolu</td><td>29,0 % (28,6–29,5) (18,6 %)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+</tbody>
+</table></div>
+<p>Detektor je zámerne opatrný: predčasný sťah hlási, len keď príde zreteľne skôr, nasleduje pauza, okolitý signál je čistý a sťah neleží v úseku nepravidelného rytmu. V databáze MIT-BIH Arrhythmia našiel 77,5 % izolovaných predčasných sťahov, ktoré prišli aspoň o 15 % skôr a majú čistých susedov. Väčšina nezachytených sťahov prišla o menej ako 15 % skôr (to samotné časovanie neodlíši od prirodzeného kolísania tepovej frekvencie), leží vedľa rušenia alebo je súčasťou bigeminie či trigeminie, ktoré sa hlásia osobitne. V databáze Supraventricular pochádzajú falošné nálezy hlavne zo štyroch záznamov, typicky sťah asi 400 ms po predchádzajúcom medzi intervalmi 680 a 820 ms, po ktorom nasleduje pauza, označený ako normálny; časovaním sa takéto sťahy správajú ako predčasné.</p>
+<h3>5.3 Bigeminia a trigeminia</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Databáza</th><th>Nájdené epizódy bigeminie</th><th>Bigeminia: správny podiel hláseného času</th><th>Nájdené epizódy trigeminie</th><th>Trigeminia: správny podiel hláseného času</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51 %, 40–62)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64 %, 54–72)</td><td>95 %</td><td>86 / 118 (73 %, 64–80)</td><td>90 %</td></tr>
+<tr><td>INCART</td><td>84 / 154 (55 %, 47–62)</td><td>93 %</td><td>209 / 226 (92 %, 88–95)</td><td>99 %</td></tr>
+<tr class="sum"><td>Spolu</td><td>189 / 333 (57 %, 51–62)</td><td>92 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr>
+</tbody>
+</table></div>
+<p>Metódu ovplyvnili dve zistenia. Pri širokých komorových sťahoch detektor často umiestni vrchol na iné miesto komplexu, takže sa striedanie krátky–dlhý interval rozmaže, zatiaľ čo tvar sa strieda veľmi zreteľne (korelácia s typickým sťahom asi 0,99; 0,05; 0,99; 0,05). Detektor preto prijíma aj predčasný sťah rozpoznaný podľa odlišného tvaru. Naopak vysoká vlna T, ktorú detektor občas započíta ako sťah, vytvorí dokonale pravidelný rytmus krátky–dlhý; požiadavka aspoň 0,40 s medzi sťahom a predčasným sťahom odstránila väčšinu týchto falošných vzorov (presnosť bigeminie v INCART 75 % → 93 %). Nižšia presnosť trigeminie v MIT-BIH pochádza takmer celá zo záznamu 208, kde sa s normálnymi sťahmi strieda komorový a fúzny sťah – blízko príbuzný vzor, ktorý referencia za trigeminiu nepočíta.</p>
+</section>
+
+<section>
+<h2>6. Obmedzenia</h2>
 <ul>
 <li><strong>Retrospektívna, nie prospektívna.</strong> Referenčné záznamy pochádzajú z klinických holterovských elektród, nie z pásu Polar H10 noseného na hrudi. Poloha elektród, pohybové artefakty a kontakt s pokožkou sa pri skutočnom používaní líšia.</li>
 <li><strong>Prevzorkovanie.</strong> Signály boli prevzorkované na 130 Hz, aby napodobnili Polar H10; tým sa nereprodukuje vlastná filtrácia pásu.</li>
 <li><strong>Ladenie prahov.</strong> Prahy RR boli zvolené krížovou validáciou po jednotlivých záznamoch na databáze MIT-BIH AF, takže výsledky na tejto databáze môžu byť mierne optimistické. Ostatné tri databázy neboli použité na žiadne ladenie.</li>
 <li><strong>Staršie záznamy, obmedzená rozmanitosť.</strong> Databázy boli zaznamenané prevažne v 80. rokoch 20. storočia až v prvom desaťročí 21. storočia v USA; vek, pohlavie a etnicita sú uvedené neúplne.</li>
 <li><strong>Nezávislosť úsekov.</strong> Intervaly spoľahlivosti na úrovni úsekov nezohľadňujú koreláciu v rámci záznamov.</li>
-<li><strong>Rozsah.</strong> Hodnotená bola iba fibrilácia predsiení. Aplikácia nerozpoznáva infarkt ani iné akútne stavy.</li>
+<li><strong>Rozsah.</strong> Hodnotené boli fibrilácia predsiení, predčasné sťahy, bigeminia a trigeminia. Aplikácia nerozpoznáva infarkt ani iné akútne stavy a nerozlišuje komorové a supraventrikulárne predčasné sťahy.</li>
+<li><strong>Ladenie detektorov predčasných sťahov a vzorov.</strong> Prahy pre predčasné sťahy vznikli na databáze MIT-BIH Arrhythmia a na ďalších dvoch databázach boli overené bez zmeny. Prahy pre bigeminiu a trigeminiu boli zvolené na všetkých troch databázach (malý počet parametrov), takže tieto výsledky môžu byť optimistické. Označenie sťahov môže obsahovať chyby, čo ovplyvňuje senzitivitu aj falošné nálezy.</li>
 <li><strong>Konflikt záujmov.</strong> Autor aplikáciu vyvíja a predáva. Analytický kód a výsledky pre jednotlivé záznamy sú k dispozícii na požiadanie, aby bolo možné výsledky nezávisle reprodukovať.</li>
 </ul>
 </section>
 
 <section>
-<h2>6. Záver</h2>
-<p>Na 2 656 hodinách verejných referenčných záznamov označila analýza Strap ECG v zariadení 97,9 % 30-sekundových úsekov s fibriláciou predsiení a 110 zo 113 záznamov s FP, bez jediného planého poplachu za 437 hodín zdravého rytmu. Tieto výsledky podporujú používanie aplikácie ako nástroja na zachytenie epizód a na odovzdanie záznamu lekárovi, nie ako diagnózy. Ďalším krokom je prospektívne porovnanie s klinickým Holterom u osôb nosiacich Polar H10.</p>
+<h2>7. Záver</h2>
+<p>Na 2 656 hodinách verejných referenčných záznamov označila analýza Strap ECG v zariadení 97,9 % 30-sekundových úsekov s fibriláciou predsiení a 110 zo 113 záznamov s FP, bez jediného planého poplachu za 437 hodín zdravého rytmu. Predčasné sťahy hlási opatrne – menej ako tretinu všetkých izolovaných predčasných sťahov, ale takmer všetky hlásené sú skutočné – a väčšinu epizód bigeminie a trigeminie rozpozná. Tieto výsledky podporujú používanie aplikácie ako nástroja na zachytenie epizód a na odovzdanie záznamu lekárovi, nie ako diagnózy. Ďalším krokom je prospektívne porovnanie s klinickým Holterom u osôb nosiacich Polar H10.</p>
 </section>
 
 <section class="regnote">
@@ -453,6 +498,8 @@ footer .links a{color:var(--ink2)}
 <li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
 <li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
 <li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
+<li>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</li>
+<li>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</li>
 <li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
 <li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
 </ol>

@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://strapecg.app/fr/validation.html">
 <meta property="og:image" content="https://strapecg.app/assets/fr/ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Rapport de validation – Strap ECG", "inLanguage": "fr", "url": "https://strapecg.app/fr/validation.html", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Rapport de validation – Strap ECG", "inLanguage": "fr", "url": "https://strapecg.app/fr/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
 <meta name="theme-color" content="#fbf7f4">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Rapport de validation · Version 1.0 · 12 décembre 2026</p>
+<p class="eyebrow">Rapport de validation · Version 1.1 · 18 décembre 2026</p>
 <h1>Détection de la fibrillation auriculaire sur l’ECG à une dérivation d’une ceinture thoracique : validation rétrospective de l’algorithme embarqué de Strap ECG sur 2 656 heures d’enregistrements Holter annotés</h1>
 <p class="byline">Martin Horák, développeur de Strap ECG · Contact : <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">Ceci est une traduction ; seule la version anglaise fait foi. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,6 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Méthodes.</strong> 173 enregistrements de 172 personnes issus de quatre bases de données publiques PhysioNet annotées par des cardiologues (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm ; 2 656 heures, dont 1 127 heures de FA) ont été rééchantillonnés à 130 Hz et traités avec le même code Swift et Core ML que l’application. Nous rapportons la sensibilité et le taux de faux positifs par segment de 30 secondes, ainsi que la détection par enregistrement, avec des intervalles de confiance de Wilson à 95 %.</p>
 <p><strong>Résultats.</strong> Le résultat combiné de l’application a signalé 97,9 % (IC à 95 % 97,8–98,0) des 125 946 segments de FA, avec un taux de faux positifs de 2,5 % (2,5–2,6) sur 164 055 segments sans FA. 110 des 113 enregistrements avec FA (97,3 %, 92,5–99,1) ont obtenu un résultat orange ou rouge ; les trois enregistrements manqués ne contenaient que 1,4 à 1,6 minute de FA et ont été affichés en jaune. Sur 437 heures de rythme sinusal normal chez 18 personnes en bonne santé, aucune fausse alerte n’est survenue (0 sur 45 899 segments ; borne supérieure à 95 % : 0,008 %).</p>
 <p><strong>Conclusions.</strong> Sur des données de référence rétrospectives, l’analyse embarquée détecte la FA avec une sensibilité élevée et très peu de fausses alertes en rythme sain. Les fausses alertes se concentrent chez les patients présentant d’autres arythmies. Une étude prospective avec le Polar H10 porté sur la poitrine reste nécessaire. Strap ECG n’est pas un dispositif médical.</p>
+<p><strong>Mise à jour 1.1 – extrasystoles et motifs répétitifs.</strong> Sur 197 enregistrements annotés battement par battement par des cardiologues (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART ; 98,6 heures, 39 469 extrasystoles isolées), le détecteur révisé d’extrasystoles de Strap ECG 1.10 a trouvé 29,0 % des extrasystoles isolées (version précédente : 18,6 %), et 96 à 99,6 % de ses détections étaient de véritables extrasystoles. Le nouveau détecteur de bigéminisme et de trigéminisme a trouvé 57 % des épisodes de bigéminisme et 81 % des épisodes de trigéminisme d’au moins 10 secondes, avec respectivement 92 % et 94 % du temps signalé correct (section 5).</p>
 </section>
 
 <section>
@@ -359,10 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Algorithme évalué</h2>
-<p>L’ensemble du traitement s’effectue sur l’appareil ; aucune donnée ne quitte le téléphone. La version évaluée est celle de Strap ECG 1.7 (build 19).</p>
+<p>L’ensemble du traitement s’effectue sur l’appareil ; aucune donnée ne quitte le téléphone. L’analyse de la fibrillation auriculaire évaluée est celle de Strap ECG 1.7 (build 19) et n’a pas été modifiée dans les versions ultérieures ; les extrasystoles et les motifs sont évalués tels qu’ils sont dans Strap ECG 1.10.</p>
 <ol>
 <li><strong>Détection des battements et analyse des intervalles RR.</strong> Les pics R sont détectés dans le signal à 130 Hz ; des fenêtres de 30 secondes d’intervalles RR reçoivent un score d’irrégularité (mesures des différences successives et de dispersion). Les seuils ont été choisis par validation croisée par enregistrement sur la MIT-BIH AF Database. Les segments de mauvaise qualité de signal sont exclus.</li>
 <li><strong>Réseaux de neurones.</strong> Un ensemble de quatre réseaux convolutifs et à attention publiés (ECG-DualNet, licence MIT), entraînés uniquement sur les données à une dérivation du PhysioNet/CinC Challenge 2017, classe chaque fenêtre de 30 secondes en rythme normal, autre rythme, FA ou bruit. Les modèles s’exécutent dans Core ML avec des poids sur 8 bits ; la concordance avec les modèles en pleine précision est de 99,5 à 100 %. Aucune des bases de test n’a été utilisée pour l’entraînement.</li>
+<li><strong>Extrasystoles et motifs</strong> (section 5). Un battement est considéré comme prématuré lorsque son intervalle est au moins 15 % plus court que le précédent et qu’il est suivi d’une pause plus longue ; le battement lui-même peut avoir une forme différente. Une extrasystole survenant un battement sur deux, répétée au moins quatre fois, est signalée comme bigéminisme ; un battement sur trois, répété au moins trois fois, comme trigéminisme. Des extrasystoles fréquentes (plus de 1 % des battements) ou un motif répétitif donnent un résultat jaune.</li>
 <li><strong>Combinaison (résultat de l’application).</strong> Une période est <em>confirmée</em> comme rythme irrégulier lorsque le détecteur RR et l’IA concordent pendant au moins 30 secondes. L’enregistrement est affiché en <em>orange</em> lorsque le rythme irrégulier confirmé dure au total au moins 60 secondes (ou la moitié d’un enregistrement court) ou lorsqu’une pause survient (un intervalle de plus de 2 s et de plus de 1,7 × la médiane locale, sur un signal propre) ; en <em>rouge</em> lorsque le rythme irrégulier confirmé dure au total au moins 10 minutes ou 5 minutes d’affilée, ou qu’une pause atteint 3 secondes ; en <em>jaune</em> en cas d’irrégularités brèves ou non confirmées ou d’extrasystoles fréquentes ; en <em>vert</em> dans les autres cas.</li>
 </ol>
 </section>
@@ -423,21 +425,64 @@ footer .links a{color:var(--ink2)}
 </section>
 
 <section>
-<h2>5. Limites</h2>
+<h2>5. Extrasystoles, bigéminisme et trigéminisme</h2>
+<p>Section ajoutée dans la version 1.1 de ce rapport. La détection des extrasystoles, du bigéminisme et du trigéminisme est évaluée telle qu’elle est dans Strap ECG 1.10.</p>
+<h3>5.1 Données et méthodes</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Base de données (PhysioNet)</th><th>Enregistrements</th><th>Heures</th><th>Extrasystoles isolées (ventriculaires / supraventriculaires)</th><th>Battements normaux</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia (sans 4 enregistrements avec stimulateur cardiaque)</td><td>44</td><td>22,1</td><td>3 367 (2 681 / 686)</td><td>90 125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16 735 (8 320 / 8 415)</td><td>162 339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (dérivation II)</td><td>75</td><td>37,5</td><td>19 367 (17 554 / 1 813)</td><td>153 676</td></tr>
+<tr class="sum"><td>Total</td><td>197</td><td>98,6</td><td>39 469 (28 555 / 10 914)</td><td>406 140</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Référence.</strong> Annotation de chaque battement par des cardiologues. Une extrasystole <em>isolée</em> est une extrasystole ventriculaire ou supraventriculaire encadrée de chaque côté par un battement normal, en dehors de toute fibrillation auriculaire, de tout flutter et de toute tachycardie. Une détection correspond à un battement annoté si elle se situe à 0,3 s au plus de celui-ci.</li>
+<li><strong>Bigéminisme et trigéminisme.</strong> Les épisodes de référence sont les annotations de rythme de bigéminisme et de trigéminisme lorsqu’elles existent, ainsi que toute séquence des annotations de battements dans laquelle un battement sur deux est prématuré au moins quatre fois de suite, ou un sur trois au moins trois fois. Un épisode d’au moins 10 s est considéré comme trouvé lorsque l’application signale le même motif sur au moins la moitié de sa durée ; la précision est la part du temps signalé qui se situe dans un bigéminisme ou un trigéminisme quelconque (±2 s).</li>
+<li><strong>Signal.</strong> Comme dans la section 3 : un canal rééchantillonné à 130 Hz et traité par le code Swift de l’application elle-même.</li>
+</ul>
+<h3>5.2 Extrasystoles</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Base de données</th><th>Extrasystoles isolées trouvées (version précédente)</th><th>Ventriculaires / supraventriculaires</th><th>Détections qui sont de véritables extrasystoles</th><th>Fausses détections pour 10 000 battements normaux (version précédente)</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>35,9 % (34,3–37,5) (12,5 %)</td><td>36,9 % / 32,1 %</td><td>99,6 %</td><td>0,3 (1,2)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0 % (26,4–27,7) (21,0 %)</td><td>26,6 % / 27,5 %</td><td>96,0 %</td><td>11,6 (5,7)</td></tr>
+<tr><td>INCART</td><td>29,6 % (29,0–30,3) (17,5 %)</td><td>27,6 % / 49,3 %</td><td>98,8 %</td><td>4,2 (0,5)</td></tr>
+<tr class="sum"><td>Total</td><td>29,0 % (28,6–29,5) (18,6 %)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+</tbody>
+</table></div>
+<p>Le détecteur est volontairement prudent : il ne signale une extrasystole que lorsqu’elle est nettement prématurée, suivie d’une pause, entourée d’un signal propre et située hors d’une période de rythme irrégulier. Sur la MIT-BIH Arrhythmia Database, 77,5 % des extrasystoles isolées prématurées d’au moins 15 % et dont les battements voisins sont propres ont été trouvées. La plupart des extrasystoles manquées sont prématurées de moins de 15 % (ce que la chronologie seule ne permet pas de distinguer de la variation normale de la fréquence cardiaque), voisines de bruit, ou font partie d’un bigéminisme ou d’un trigéminisme, signalés séparément. Dans la base Supraventricular, les fausses détections proviennent principalement de quatre enregistrements : typiquement un battement survenant environ 400 ms après le précédent, entre des intervalles de 680 et 820 ms, suivi d’une pause et annoté comme normal ; du point de vue de la chronologie, ces battements se comportent comme des extrasystoles.</p>
+<h3>5.3 Bigéminisme et trigéminisme</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Base de données</th><th>Épisodes de bigéminisme trouvés</th><th>Bigéminisme : part correcte du temps signalé</th><th>Épisodes de trigéminisme trouvés</th><th>Trigéminisme : part correcte du temps signalé</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51 %, 40–62)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64 %, 54–72)</td><td>95 %</td><td>86 / 118 (73 %, 64–80)</td><td>90 %</td></tr>
+<tr><td>INCART</td><td>84 / 154 (55 %, 47–62)</td><td>93 %</td><td>209 / 226 (92 %, 88–95)</td><td>99 %</td></tr>
+<tr class="sum"><td>Total</td><td>189 / 333 (57 %, 51–62)</td><td>92 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr>
+</tbody>
+</table></div>
+<p>Deux observations ont orienté la méthode. Avec des battements ventriculaires larges, le détecteur de battements place souvent le pic à un autre endroit du complexe, de sorte que l’alternance court–long est brouillée, alors que la forme alterne très nettement (corrélation avec le battement typique d’environ 0,99 ; 0,05 ; 0,99 ; 0,05). Le détecteur accepte donc aussi une extrasystole reconnue à sa forme différente. À l’inverse, une onde T haute parfois comptée comme un battement crée un rythme court–long parfaitement régulier ; exiger au moins 0,40 s entre un battement et l’extrasystole a supprimé la plupart de ces faux motifs (précision du bigéminisme dans INCART : 75 % → 93 %). La précision plus faible du trigéminisme dans MIT-BIH provient presque entièrement de l’enregistrement 208, où un battement ventriculaire et un battement de fusion alternent avec des battements normaux – un motif étroitement apparenté que la référence ne compte pas comme trigéminisme.</p>
+</section>
+
+<section>
+<h2>6. Limites</h2>
 <ul>
 <li><strong>Rétrospective, non prospective.</strong> Les enregistrements de référence proviennent d’électrodes Holter cliniques, et non d’un Polar H10 porté sur la poitrine. La position des électrodes, les artefacts de mouvement et le contact cutané diffèrent en utilisation réelle.</li>
 <li><strong>Rééchantillonnage.</strong> Les signaux ont été rééchantillonnés à 130 Hz pour imiter le Polar H10 ; cela ne reproduit pas le filtrage propre à la ceinture.</li>
 <li><strong>Ajustement des seuils.</strong> Les seuils RR ont été choisis par validation croisée par enregistrement sur la MIT-BIH AF Database ; les résultats sur cette base peuvent donc être légèrement optimistes. Les trois autres bases n’ont servi à aucun ajustement.</li>
 <li><strong>Enregistrements anciens, diversité limitée.</strong> Les bases ont été constituées principalement entre les années 1980 et 2000 aux États-Unis ; l’âge, le sexe et l’origine ethnique sont incomplètement renseignés.</li>
 <li><strong>Indépendance des segments.</strong> Les intervalles de confiance au niveau des segments ne tiennent pas compte de la corrélation au sein des enregistrements.</li>
-<li><strong>Périmètre.</strong> Seule la fibrillation auriculaire a été évaluée. L’application ne détecte pas les infarctus ni d’autres affections aiguës.</li>
+<li><strong>Périmètre.</strong> La fibrillation auriculaire, les extrasystoles, le bigéminisme et le trigéminisme ont été évalués. L’application ne détecte pas les infarctus ni d’autres affections aiguës, et elle ne distingue pas les extrasystoles ventriculaires des supraventriculaires.</li>
+<li><strong>Ajustement des détecteurs d’extrasystoles et de motifs.</strong> Les seuils de détection des extrasystoles ont été mis au point sur la MIT-BIH Arrhythmia Database, puis vérifiés sans modification sur les deux autres bases. Les seuils du bigéminisme et du trigéminisme ont été choisis sur les trois bases (un petit nombre de paramètres) ; ces résultats peuvent donc être optimistes. Les annotations des battements peuvent contenir des erreurs, ce qui affecte à la fois la sensibilité et les fausses détections.</li>
 <li><strong>Conflit d’intérêts.</strong> L’auteur développe et commercialise l’application. Le code d’analyse et les résultats par enregistrement sont disponibles sur demande afin que les résultats puissent être reproduits de manière indépendante.</li>
 </ul>
 </section>
 
 <section>
-<h2>6. Conclusion</h2>
-<p>Sur 2 656 heures d’enregistrements de référence publics, l’analyse embarquée de Strap ECG a signalé 97,9 % des segments de 30 secondes avec fibrillation auriculaire et 110 des 113 enregistrements avec FA, sans aucune fausse alerte sur 437 heures de rythme sain. Ces résultats justifient l’utilisation de l’application comme outil pour capturer des épisodes et apporter un enregistrement au médecin, et non comme diagnostic. La prochaine étape est une comparaison prospective avec un Holter clinique chez des personnes portant un Polar H10.</p>
+<h2>7. Conclusion</h2>
+<p>Sur 2 656 heures d’enregistrements de référence publics, l’analyse embarquée de Strap ECG a signalé 97,9 % des segments de 30 secondes avec fibrillation auriculaire et 110 des 113 enregistrements avec FA, sans aucune fausse alerte sur 437 heures de rythme sain. Les extrasystoles sont signalées de manière prudente – moins d’un tiers de l’ensemble des extrasystoles isolées, mais presque toutes celles qui sont signalées sont réelles – et la plupart des épisodes de bigéminisme et de trigéminisme sont reconnus. Ces résultats justifient l’utilisation de l’application comme outil pour capturer des épisodes et apporter un enregistrement au médecin, et non comme diagnostic. La prochaine étape est une comparaison prospective avec un Holter clinique chez des personnes portant un Polar H10.</p>
 </section>
 
 <section class="regnote">
@@ -453,6 +498,8 @@ footer .links a{color:var(--ink2)}
 <li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
 <li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
 <li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
+<li>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</li>
+<li>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</li>
 <li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
 <li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
 </ol>

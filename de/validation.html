@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://strapecg.app/de/validation.html">
 <meta property="og:image" content="https://strapecg.app/assets/de/ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Validierungsbericht – Strap ECG", "inLanguage": "de", "url": "https://strapecg.app/de/validation.html", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Validierungsbericht – Strap ECG", "inLanguage": "de", "url": "https://strapecg.app/de/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
 <meta name="theme-color" content="#fbf7f4">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -337,7 +337,7 @@ footer .links a{color:var(--ink2)}
 </header>
 <main>
 <article class="report">
-<p class="eyebrow">Validierungsbericht · Version 1.0 · 12. Dezember 2026</p>
+<p class="eyebrow">Validierungsbericht · Version 1.1 · 18. Dezember 2026</p>
 <h1>Erkennung von Vorhofflimmern im Einkanal-EKG eines Brustgurts: retrospektive Validierung des On-Device-Algorithmus von Strap ECG an 2.656 Stunden annotierter Holter-Aufzeichnungen</h1>
 <p class="byline">Martin Horák, Entwickler von Strap ECG · Kontakt: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
 <p class="tnote">Dies ist eine Übersetzung; maßgeblich ist die englische Fassung. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
@@ -349,6 +349,7 @@ footer .links a{color:var(--ink2)}
 <p><strong>Methoden.</strong> 173 Aufzeichnungen von 172 Personen aus vier öffentlichen, von Kardiologen annotierten PhysioNet-Datenbanken (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2.656 Stunden, davon 1.127 Stunden VHF) wurden auf 130 Hz neu abgetastet und mit demselben Swift- und Core-ML-Code wie in der App verarbeitet. Angegeben werden Sensitivität und Falsch-positiv-Rate je 30-Sekunden-Segment sowie die Erkennung je Aufzeichnung, jeweils mit 95-%-Konfidenzintervallen nach Wilson.</p>
 <p><strong>Ergebnisse.</strong> Das kombinierte Ergebnis der App markierte 97,9 % (95-%-Konfidenzintervall 97,8–98,0) von 125.946 VHF-Segmenten bei einer Falsch-positiv-Rate von 2,5 % (2,5–2,6) in 164.055 Segmenten ohne VHF. 110 von 113 Aufzeichnungen mit VHF (97,3 %, 92,5–99,1) erhielten ein orangefarbenes oder rotes Ergebnis; die drei nicht erkannten Aufzeichnungen enthielten nur 1,4–1,6 Minuten VHF und wurden gelb angezeigt. In 437 Stunden normalen Sinusrhythmus von 18 gesunden Personen trat kein einziger Fehlalarm auf (0 von 45.899 Segmenten; obere 95-%-Grenze 0,008 %).</p>
 <p><strong>Schlussfolgerungen.</strong> Auf retrospektiven Referenzdaten erkennt die On-Device-Analyse VHF mit hoher Sensitivität und sehr wenigen Fehlalarmen bei gesundem Rhythmus. Fehlalarme treten gehäuft bei Patienten mit anderen Arrhythmien auf. Eine prospektive Studie mit dem auf der Brust getragenen Polar H10 steht noch aus. Strap ECG ist kein Medizinprodukt.</p>
+<p><strong>Aktualisierung 1.1 – Extrasystolen und sich wiederholende Muster.</strong> An 197 Aufzeichnungen, in denen Kardiologen jeden einzelnen Schlag annotiert haben (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 Stunden, 39.469 isolierte Extrasystolen), fand der überarbeitete Detektor für vorzeitige Schläge in Strap ECG 1.10 29,0 % der isolierten Extrasystolen (Vorversion 18,6 %), und 96–99,6 % seiner Befunde waren echte Extrasystolen. Der neue Detektor für Bigeminus und Trigeminus fand 57 % der Bigeminus- und 81 % der Trigeminus-Episoden mit einer Dauer von mindestens 10 Sekunden, wobei 92 % bzw. 94 % der gemeldeten Zeit korrekt waren (Abschnitt 5).</p>
 </section>
 
 <section>
@@ -359,10 +360,11 @@ footer .links a{color:var(--ink2)}
 
 <section>
 <h2>2. Untersuchter Algorithmus</h2>
-<p>Die gesamte Verarbeitung erfolgt auf dem Gerät; keine Daten verlassen das Telefon. Bewertet wurde die Version aus Strap ECG 1.7 (Build 19).</p>
+<p>Die gesamte Verarbeitung erfolgt auf dem Gerät; keine Daten verlassen das Telefon. Bewertet wurde die Analyse von Vorhofflimmern aus Strap ECG 1.7 (Build 19), die in späteren Versionen unverändert ist; Extrasystolen und Muster werden in der Form von Strap ECG 1.10 bewertet.</p>
 <ol>
 <li><strong>Schlagerkennung und RR-Intervall-Analyse.</strong> Im 130-Hz-Signal werden R-Zacken erkannt; 30-Sekunden-Fenster von RR-Intervallen werden hinsichtlich ihrer Unregelmäßigkeit bewertet (Maße der sukzessiven Differenzen und der Streuung). Die Schwellenwerte wurden mittels aufzeichnungsweiser Kreuzvalidierung an der MIT-BIH AF Database festgelegt. Segmente mit schlechter Signalqualität werden ausgeschlossen.</li>
 <li><strong>Neuronale Netze.</strong> Ein Ensemble aus vier publizierten Faltungs- und Attention-Netzen (ECG-DualNet, MIT-Lizenz), das ausschließlich mit den Einkanaldaten der PhysioNet/CinC Challenge 2017 trainiert wurde, klassifiziert jedes 30-Sekunden-Fenster als normal, anderer Rhythmus, VHF oder Rauschen. Die Modelle laufen in Core ML mit 8-Bit-Gewichten; die Übereinstimmung mit den Modellen in voller Genauigkeit beträgt 99,5–100 %. Keine der Testdatenbanken wurde für das Training verwendet.</li>
+<li><strong>Extrasystolen und Muster</strong> (Abschnitt 5). Ein Schlag gilt als vorzeitig, wenn sein Intervall mindestens 15 % kürzer ist als das vorherige und eine längere Pause folgt; der Schlag selbst darf eine abweichende Form haben. Ist jeder zweite Schlag vorzeitig und wiederholt sich dies mindestens viermal, wird ein Bigeminus gemeldet, bei jedem dritten Schlag und mindestens drei Wiederholungen ein Trigeminus. Häufige Extrasystolen (mehr als 1 % der Schläge) oder ein sich wiederholendes Muster führen zu einem gelben Ergebnis.</li>
 <li><strong>Kombination (Ergebnis der App).</strong> Ein Zeitraum gilt als <em>bestätigter</em> unregelmäßiger Rhythmus, wenn RR-Detektor und KI über mindestens 30 Sekunden übereinstimmen. Die Aufzeichnung wird <em>orange</em> angezeigt, wenn bestätigter unregelmäßiger Rhythmus insgesamt mindestens 60 Sekunden (bzw. die Hälfte einer kurzen Aufzeichnung) andauert oder eine Pause auftritt (ein Intervall länger als 2 s und als das 1,7-Fache des lokalen Medians, bei sauberem Signal); <em>rot</em>, wenn bestätigter unregelmäßiger Rhythmus insgesamt mindestens 10 Minuten oder 5 Minuten am Stück andauert oder eine Pause 3 Sekunden erreicht; <em>gelb</em> bei kurzen oder unbestätigten Unregelmäßigkeiten oder häufigen Extraschlägen; andernfalls <em>grün</em>.</li>
 </ol>
 </section>
@@ -423,21 +425,64 @@ footer .links a{color:var(--ink2)}
 </section>
 
 <section>
-<h2>5. Limitationen</h2>
+<h2>5. Extrasystolen, Bigeminus und Trigeminus</h2>
+<p>Ergänzt in Version 1.1 dieses Berichts. Die Erkennung von Extrasystolen, Bigeminus und Trigeminus wird in der Form von Strap ECG 1.10 bewertet.</p>
+<h3>5.1 Daten und Methoden</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Datenbank (PhysioNet)</th><th>Aufzeichnungen</th><th>Stunden</th><th>Isolierte Extrasystolen (ventrikulär / supraventrikulär)</th><th>Normale Schläge</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia (ohne 4 Aufzeichnungen mit Herzschrittmacher)</td><td>44</td><td>22,1</td><td>3.367 (2.681 / 686)</td><td>90.125</td></tr>
+<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>16.735 (8.320 / 8.415)</td><td>162.339</td></tr>
+<tr><td>St Petersburg INCART 12-lead Arrhythmia (Ableitung II)</td><td>75</td><td>37,5</td><td>19.367 (17.554 / 1.813)</td><td>153.676</td></tr>
+<tr class="sum"><td>Gesamt</td><td>197</td><td>98,6</td><td>39.469 (28.555 / 10.914)</td><td>406.140</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Referenz.</strong> Annotation jedes einzelnen Schlags durch Kardiologen. Eine <em>isolierte</em> Extrasystole ist eine ventrikuläre oder supraventrikuläre Extrasystole mit einem normalen Schlag auf beiden Seiten, außerhalb von Vorhofflimmern, Vorhofflattern und Tachykardie. Eine Detektion gilt als Treffer, wenn sie höchstens 0,3 s von einem annotierten Schlag entfernt liegt.</li>
+<li><strong>Bigeminus und Trigeminus.</strong> Referenzepisoden sind die Rhythmusannotationen für Bigeminus und Trigeminus, sofern vorhanden, sowie jede Folge in den Schlagannotationen, in der mindestens viermal hintereinander jeder zweite Schlag oder mindestens dreimal hintereinander jeder dritte Schlag vorzeitig ist. Eine Episode von mindestens 10 s gilt als erkannt, wenn die App für mindestens die Hälfte davon dasselbe Muster meldet; die Präzision ist der Anteil der gemeldeten Zeit, der innerhalb eines Bigeminus oder Trigeminus liegt (±2 s).</li>
+<li><strong>Signal.</strong> Wie in Abschnitt 3: ein Kanal, auf 130 Hz neu abgetastet und mit dem Swift-Code der App verarbeitet.</li>
+</ul>
+<h3>5.2 Extrasystolen</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Datenbank</th><th>Gefundene isolierte Extrasystolen (Vorversion)</th><th>Ventrikulär / supraventrikulär</th><th>Befunde, die echte Extrasystolen sind</th><th>Falsche Befunde je 10.000 normale Schläge (Vorversion)</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>35,9 % (34,3–37,5) (12,5 %)</td><td>36,9 % / 32,1 %</td><td>99,6 %</td><td>0,3 (1,2)</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>27,0 % (26,4–27,7) (21,0 %)</td><td>26,6 % / 27,5 %</td><td>96,0 %</td><td>11,6 (5,7)</td></tr>
+<tr><td>INCART</td><td>29,6 % (29,0–30,3) (17,5 %)</td><td>27,6 % / 49,3 %</td><td>98,8 %</td><td>4,2 (0,5)</td></tr>
+<tr class="sum"><td>Gesamt</td><td>29,0 % (28,6–29,5) (18,6 %)</td><td></td><td></td><td>6,3 (2,7)</td></tr>
+</tbody>
+</table></div>
+<p>Der Detektor ist bewusst konservativ: Er meldet eine Extrasystole nur, wenn der Schlag eindeutig vorzeitig ist, eine Pause folgt, das Signal ringsum sauber ist und der Schlag nicht in einem Zeitraum mit unregelmäßigem Rhythmus liegt. In der MIT-BIH Arrhythmia Database wurden 77,5 % der isolierten Extrasystolen gefunden, die mindestens 15 % vorzeitig sind und saubere Nachbarschläge haben. Nicht erkannt wurden vor allem Schläge, die weniger als 15 % vorzeitig sind (allein anhand des Timings nicht von der normalen Schwankung der Herzfrequenz zu unterscheiden), Schläge neben Rauschen sowie Schläge innerhalb eines Bigeminus oder Trigeminus, die gesondert gemeldet werden. In der Supraventricular-Datenbank stammen die falschen Befunde überwiegend aus vier Aufzeichnungen; typisch ist ein als normal annotierter Schlag etwa 400 ms nach dem vorherigen zwischen Intervallen von 680 und 820 ms, gefolgt von einer Pause. Vom Timing her verhalten sich diese Schläge wie Extrasystolen.</p>
+<h3>5.3 Bigeminus und Trigeminus</h3>
+<div class="tablewrap"><table class="vtable">
+<thead><tr><th>Datenbank</th><th>Gefundene Bigeminus-Episoden</th><th>Bigeminus: korrekter Anteil der gemeldeten Zeit</th><th>Gefundene Trigeminus-Episoden</th><th>Trigeminus: korrekter Anteil der gemeldeten Zeit</th></tr></thead>
+<tbody>
+<tr><td>MIT-BIH Arrhythmia</td><td>38 / 74 (51 %, 40–62)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr>
+<tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64 %, 54–72)</td><td>95 %</td><td>86 / 118 (73 %, 64–80)</td><td>90 %</td></tr>
+<tr><td>INCART</td><td>84 / 154 (55 %, 47–62)</td><td>93 %</td><td>209 / 226 (92 %, 88–95)</td><td>99 %</td></tr>
+<tr class="sum"><td>Gesamt</td><td>189 / 333 (57 %, 51–62)</td><td>92 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr>
+</tbody>
+</table></div>
+<p>Zwei Beobachtungen haben die Methode geprägt. Bei breiten ventrikulären Schlägen setzt die Schlagerkennung die Spitze oft an einen anderen Punkt des Komplexes, sodass das Kurz-lang-Timing verwischt wird, während die Form sehr deutlich alterniert (Korrelation mit dem typischen Schlag etwa 0,99, 0,05, 0,99, 0,05). Der Detektor akzeptiert daher auch eine Extrasystole, die an ihrer abweichenden Form erkannt wird. Umgekehrt erzeugt eine hohe T-Welle, die gelegentlich als Schlag gezählt wird, einen vollkommen regelmäßigen Kurz-lang-Rhythmus; die Forderung von mindestens 0,40 s zwischen einem Schlag und der Extrasystole beseitigte die meisten dieser falschen Muster (Präzision für Bigeminus in INCART 75 % → 93 %). Die niedrigere Trigeminus-Präzision in MIT-BIH geht fast vollständig auf Aufzeichnung 208 zurück, in der sich ein ventrikulärer Schlag und ein Fusionsschlag mit normalen Schlägen abwechseln – ein eng verwandtes Muster, das die Referenz nicht als Trigeminus zählt.</p>
+</section>
+
+<section>
+<h2>6. Limitationen</h2>
 <ul>
 <li><strong>Retrospektiv, nicht prospektiv.</strong> Die Referenzaufzeichnungen stammen von klinischen Holter-Elektroden, nicht von einem auf der Brust getragenen Polar H10. Elektrodenposition, Bewegungsartefakte und Hautkontakt unterscheiden sich im realen Einsatz.</li>
 <li><strong>Resampling.</strong> Die Signale wurden auf 130 Hz neu abgetastet, um den Polar H10 nachzubilden; die gurteigene Filterung wird dadurch nicht reproduziert.</li>
 <li><strong>Abstimmung der Schwellenwerte.</strong> Die RR-Schwellenwerte wurden mittels aufzeichnungsweiser Kreuzvalidierung an der MIT-BIH AF Database festgelegt, daher können die Ergebnisse auf dieser Datenbank leicht optimistisch sein. Die übrigen drei Datenbanken wurden für keinerlei Abstimmung verwendet.</li>
 <li><strong>Alte Aufzeichnungen, begrenzte Diversität.</strong> Die Datenbanken wurden überwiegend in den 1980er- bis 2000er-Jahren in den USA aufgezeichnet; Alter, Geschlecht und Ethnie sind unvollständig dokumentiert.</li>
 <li><strong>Unabhängigkeit der Segmente.</strong> Konfidenzintervalle auf Segmentebene berücksichtigen die Korrelation innerhalb der Aufzeichnungen nicht.</li>
-<li><strong>Geltungsbereich.</strong> Untersucht wurde ausschließlich Vorhofflimmern. Die App erkennt keine Herzinfarkte und keine anderen akuten Erkrankungen.</li>
+<li><strong>Geltungsbereich.</strong> Untersucht wurden Vorhofflimmern, Extrasystolen, Bigeminus und Trigeminus. Die App erkennt keine Herzinfarkte und keine anderen akuten Erkrankungen und unterscheidet nicht zwischen ventrikulären und supraventrikulären Extrasystolen.</li>
+<li><strong>Abstimmung der Detektoren für Extrasystolen und Muster.</strong> Die Schwellenwerte für vorzeitige Schläge wurden an der MIT-BIH Arrhythmia Database entwickelt und anschließend unverändert an den beiden anderen Datenbanken überprüft. Die Schwellenwerte für Bigeminus und Trigeminus wurden an allen drei Datenbanken festgelegt (wenige Parameter), daher können diese Ergebnisse optimistisch sein. Schlagannotationen können Fehler enthalten, was sowohl die Sensitivität als auch die falschen Befunde beeinflusst.</li>
 <li><strong>Interessenkonflikt.</strong> Der Autor entwickelt und vertreibt die App. Der Analysecode und die Ergebnisse je Aufzeichnung sind auf Anfrage erhältlich, sodass die Ergebnisse unabhängig reproduziert werden können.</li>
 </ul>
 </section>
 
 <section>
-<h2>6. Schlussfolgerung</h2>
-<p>An 2.656 Stunden öffentlicher Referenzaufzeichnungen markierte die On-Device-Analyse von Strap ECG 97,9 % der 30-Sekunden-Segmente mit Vorhofflimmern und 110 von 113 Aufzeichnungen mit VHF, ohne einen einzigen Fehlalarm in 437 Stunden gesunden Rhythmus. Diese Ergebnisse stützen den Einsatz der App als Werkzeug, um Episoden zu erfassen und eine Aufzeichnung zur Ärztin oder zum Arzt mitzunehmen, nicht als Diagnose. Der nächste Schritt ist ein prospektiver Vergleich mit einem klinischen Holter-EKG bei Personen, die einen Polar H10 tragen.</p>
+<h2>7. Schlussfolgerung</h2>
+<p>An 2.656 Stunden öffentlicher Referenzaufzeichnungen markierte die On-Device-Analyse von Strap ECG 97,9 % der 30-Sekunden-Segmente mit Vorhofflimmern und 110 von 113 Aufzeichnungen mit VHF, ohne einen einzigen Fehlalarm in 437 Stunden gesunden Rhythmus. Extrasystolen werden konservativ gemeldet – weniger als ein Drittel aller isolierten Extrasystolen, doch fast alle gemeldeten Schläge sind echt –, und die meisten Episoden von Bigeminus und Trigeminus werden erkannt. Diese Ergebnisse stützen den Einsatz der App als Werkzeug, um Episoden zu erfassen und eine Aufzeichnung zur Ärztin oder zum Arzt mitzunehmen, nicht als Diagnose. Der nächste Schritt ist ein prospektiver Vergleich mit einem klinischen Holter-EKG bei Personen, die einen Polar H10 tragen.</p>
 </section>
 
 <section class="regnote">
@@ -453,6 +498,8 @@ footer .links a{color:var(--ink2)}
 <li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
 <li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
 <li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
+<li>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</li>
+<li>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</li>
 <li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
 <li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
 </ol>
