@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Validierungsbericht – Strap ECG – Strap ECG</title>
-<meta name="description" content="Wie gut erkennt Strap ECG Vorhofflimmern? Retrospektive Validierung an 2.656 Stunden annotierter Holter-EKGs: Sensitivität 97,9 %, Fehlalarmrate 2,5 %.">
+<title>So wurde die Rhythmusprüfung von Strap ECG getestet – Validierungsbericht</title>
+<meta name="description" content="Wie genau Strap ECG Vorhofflimmern und Extrasystolen erkennt: Methoden und Ergebnisse an öffentlichen, von Kardiologen annotierten EKG-Aufzeichnungen von PhysioNet.">
 <link rel="canonical" href="https://strapecg.app/de/validation.html">
 <link rel="alternate" hreflang="en" href="https://strapecg.app/validation.html">
 <link rel="alternate" hreflang="cs" href="https://strapecg.app/cs/validation.html">
@@ -16,537 +16,65 @@
 <link rel="alternate" hreflang="pl" href="https://strapecg.app/pl/validation.html">
 <link rel="alternate" hreflang="nl" href="https://strapecg.app/nl/validation.html">
 <link rel="alternate" hreflang="pt-BR" href="https://strapecg.app/pt-BR/validation.html">
+<link rel="alternate" hreflang="pt-PT" href="https://strapecg.app/pt-PT/validation.html">
 <link rel="alternate" hreflang="ro" href="https://strapecg.app/ro/validation.html">
 <link rel="alternate" hreflang="bg" href="https://strapecg.app/bg/validation.html">
 <link rel="alternate" hreflang="el" href="https://strapecg.app/el/validation.html">
 <link rel="alternate" hreflang="x-default" href="https://strapecg.app/validation.html">
+<meta name="apple-itunes-app" content="app-id=6844104440">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strap ECG">
-<meta property="og:title" content="Validierungsbericht – Strap ECG – Strap ECG">
-<meta property="og:description" content="Wie gut erkennt Strap ECG Vorhofflimmern? Retrospektive Validierung an 2.656 Stunden annotierter Holter-EKGs: Sensitivität 97,9 %, Fehlalarmrate 2,5 %.">
+<meta property="og:title" content="So wurde die Rhythmusprüfung von Strap ECG getestet – Validierungsbericht">
+<meta property="og:description" content="Wie genau Strap ECG Vorhofflimmern und Extrasystolen erkennt: Methoden und Ergebnisse an öffentlichen, von Kardiologen annotierten EKG-Aufzeichnungen von PhysioNet.">
 <meta property="og:url" content="https://strapecg.app/de/validation.html">
 <meta property="og:image" content="https://strapecg.app/assets/de/ai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Validierungsbericht – Strap ECG", "inLanguage": "de", "url": "https://strapecg.app/de/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Martin Horák"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
-<meta name="theme-color" content="#fbf7f4">
+<meta name="theme-color" content="#0B2A4A">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "So wurde die Rhythmusprüfung von Strap ECG getestet – Validierungsbericht", "inLanguage": "de", "url": "https://strapecg.app/de/validation.html", "datePublished": "2026-12-12", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Strap ECG"}, "about": "Atrial fibrillation detection in single-lead chest-strap ECG"}</script>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var m=localStorage.getItem("theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
-<style>:root{
- --paper:oklch(98.4% .006 40);--ink:oklch(22% .01 20);--ink2:oklch(45% .012 20);
- --red:oklch(56% .2 22);--red-d:oklch(46% .18 22);--grid:oklch(86% .06 18);--grid2:oklch(92% .035 18);
- --green:oklch(66% .17 145);--yellow:oklch(82% .16 90);--orange:oklch(72% .17 55);--crimson:oklch(60% .22 25);
- --line:oklch(90% .01 30);--card:#fff;--tag-warn:oklch(97% .04 70);--tag-warn-b:oklch(84% .1 60);--us:oklch(97% .02 20);--priv:oklch(22% .01 20);--priv-fg:oklch(84% .01 30);--badge-bg:#000;--badge-fg:#fff;--n:var(--ink);--n-fg:#fff;--band:oklch(84% .12 60/.45);--frame:#111;--shadow:oklch(40% .1 20/.35);--radius:22px;--wrap:1160px;
- --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
- --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--red-d)}
-h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:800}
-h2{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:780}
-h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
-p{text-wrap:pretty;margin:0 0 1em}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-section{scroll-margin-top:72px;max-width:var(--wrap);margin:0 auto;padding:clamp(56px,9vw,120px) 24px}
-
-/* hlavička */
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:12px max(24px,calc((100vw - var(--wrap))/2 + 24px));background:color-mix(in oklch,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.brand img{border-radius:8px}
-.top nav{display:flex;gap:22px;margin-left:auto;font-size:.95rem}
-.top nav a{color:var(--ink2);text-decoration:none}
-.top nav a:hover{color:var(--ink)}
-.lang{position:relative;font-size:.95rem}
-.lang summary{cursor:pointer;list-style:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink2)}
-.lang summary::-webkit-details-marker{display:none}
-.lang ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px oklch(20% .02 20/.12);min-width:180px}
-.lang li a{display:block;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none}
-.lang li a:hover,.lang li a[aria-current]{background:var(--grid2)}
-@media (max-width:760px){.top nav{display:none}.lang{margin-left:auto}}
-
-/* hero */
-.hero{padding-top:clamp(40px,7vw,90px);padding-bottom:40px}
-.hero-text{max-width:780px}
-.eyebrow{font-weight:650;color:var(--red-d);letter-spacing:.02em;margin-bottom:18px}
-.sub{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--ink2);max-width:640px}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
-.note{margin:0;color:var(--ink2);font-size:.95rem}
-.badge{display:inline-block;line-height:0;border-radius:9px}
-.badge img{height:54px;width:auto}
-.badge:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-
-
-/* EKG pás – skutečný záznam */
-.strip{position:relative;margin:56px 0 0;padding-right:min(26%,300px)}
-.paper{position:relative;height:clamp(180px,24vw,300px);border-radius:var(--radius);overflow:hidden;
- background-color:var(--card);
- background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
- background-size:40px 40px,40px 40px,8px 8px,8px 8px;box-shadow:0 1px 0 var(--line),0 30px 60px -30px var(--shadow)}
-.trace{position:absolute;inset:0;width:100%;height:100%}
-.trace .line{fill:none;stroke:var(--ink);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.trace .band{fill:var(--band);opacity:0;animation:fade .8s ease 3s forwards}
-.tag{position:absolute;top:14px;font-size:.85rem;font-weight:650;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
-.tag.ok::before,.tag.warn::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.tag.ok::before{background:var(--green)}
-.tag.warn{white-space:normal;max-width:calc(100% - var(--onset) - 3%);opacity:0;animation:fade .6s ease 3.4s forwards;background:var(--tag-warn);border-color:var(--tag-warn-b)}
-.tag.warn::before{background:var(--orange)}
-.strip figcaption{margin-top:12px;color:var(--ink2);font-size:.9rem}
-.hero-phone{position:absolute;right:0;top:50%;transform:translateY(-46%);width:min(25%,290px);border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 40px 80px -20px oklch(20% .03 20/.5)}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.trace .line{clip-path:none}.trace .band,.tag.warn{opacity:1;animation:none}}
-@media (max-width:760px){.strip{padding-right:0}.hero-phone{position:relative;transform:none;width:62%;margin:40px auto 0}.tag.warn{white-space:normal;max-width:52%}}
-
-/* chvíle – časová osa */
-.moment h2{max-width:720px}
-.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:repeating-linear-gradient(90deg,var(--grid) 0 10px,transparent 10px 16px)}
-.steps li{position:relative}
-.steps .n{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--n);color:var(--n-fg);font-weight:750;margin-bottom:20px}
-.steps li:nth-child(2) .n{background:var(--red)}
-.steps p{color:var(--ink2)}
-@media (max-width:760px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{display:none}}
-
-/* AI */
-.ai{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,6vw,90px);align-items:center}
-.ai-text>p{color:var(--ink2);max-width:58ch}
-.levels{list-style:none;padding:0;margin:28px 0;display:grid;gap:12px}
-.levels li{display:flex;align-items:center;gap:14px;font-weight:550}
-.dot{flex:none;width:18px;height:18px;border-radius:50%}
-.dot.green{background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.orange{background:var(--orange)}.dot.red{background:var(--crimson)}
-.stats{display:flex;gap:40px;flex-wrap:wrap;align-items:center;margin:36px 0 16px}
-.stats figure{margin:0;display:grid;justify-items:center;text-align:center;max-width:210px}
-.stats figcaption{color:var(--ink2);font-size:.92rem;line-height:1.35;margin-top:10px}
-.ring .dial{position:relative;display:block;width:150px;height:150px}
-.ring svg{display:block;width:150px;height:150px;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
-.ring .track{stroke:var(--grid2)}
-.ring .arc{stroke:var(--green);stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
-.stats.in .arc{stroke-dashoffset:6.53}
-.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
-.low strong{font-family:var(--display);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:150px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .9s,transform .8s ease .9s}
-.stats.in .low strong{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.ring .arc{transition:none}.low strong{transition:none}}
-.kicker{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:.95rem;color:var(--red-d);margin-bottom:14px}
-.ai-badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:8px 18px 8px 14px;border-radius:999px;background:oklch(62% .2 305/.12);font-weight:700;font-size:1.05rem;letter-spacing:-.005em}
-.ai-badge svg{width:22px;height:22px;flex:none}
-.ai-badge span{background:linear-gradient(90deg,#a23bd8,#5b4ee6);-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme=dark] .ai-badge{background:oklch(62% .2 305/.22)}
-:root[data-theme=dark] .ai-badge span{background-image:linear-gradient(90deg,#d08bff,#9d95ff)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ai-badge{background:oklch(62% .2 305/.22)}:root:not([data-theme=light]) .ai-badge span{background-image:linear-gradient(90deg,#d08bff,#9d95ff)}}
-.pulse{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 oklch(56% .2 22/.5);animation:pulse 1.6s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px oklch(56% .2 22/0)}100%{box-shadow:0 0 0 0 oklch(56% .2 22/0)}}
-@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
-.live{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:center}
-.live-text p:not(.kicker){color:var(--ink2);max-width:56ch}
-@media (max-width:860px){.live{grid-template-columns:1fr}.live .phone{max-width:280px;order:2}}
-.table-note{font-size:.85rem;color:var(--ink2);margin-top:14px}
-.fit{padding-top:0}
-.fit-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
-.fit-cols>div{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,36px);background:var(--card)}
-.fit ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.fit li{position:relative;padding-left:32px;color:var(--ink2)}
-.fit-yes li::before{content:"";position:absolute;left:2px;top:.42em;width:15px;height:8px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
-.fit-no li::before,.fit-no li::after{content:"";position:absolute;left:3px;top:.75em;width:15px;height:2.5px;background:var(--ink2);transform:rotate(45deg)}
-.fit-no li::after{transform:rotate(-45deg)}
-@media (max-width:760px){.fit-cols{grid-template-columns:1fr}}
-.foot{font-size:.85rem;color:var(--ink2);max-width:60ch}
-.phone{border-radius:12%/5.6%;box-shadow:0 0 0 9px var(--frame),0 30px 60px -24px oklch(20% .03 20/.45);max-width:330px;margin:0 auto;width:100%}
-@media (max-width:860px){.ai{grid-template-columns:1fr}.ai .phone{max-width:280px}}
-
-/* na co upozorní */
-.flags .lead{color:var(--ink2);max-width:60ch}
-.flag-list{list-style:none;padding:0;margin:36px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}
-.flag-list li{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.flag-list h3{margin:2px 0 4px;font-size:1.08rem}
-.flag-list p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.5}
-.ficon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
-.ficon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ficon.orange{color:oklch(66% .18 55);background:oklch(72% .17 55/.14)}
-.ficon.yellow{color:oklch(70% .15 85);background:oklch(82% .16 90/.18)}
-.ficon.teal{color:oklch(62% .11 200);background:oklch(70% .11 200/.15)}
-.ficon.gray{color:var(--ink2);background:oklch(60% .01 20/.12)}
-.ficon.teal circle{fill:currentColor;stroke:none}
-.flags .foot{font-size:.88rem;color:var(--ink2);max-width:70ch}
-@media (max-width:760px){.flag-list{grid-template-columns:1fr}}
-
-/* lékař */
-.doctor{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center}
-.pdf{position:relative;aspect-ratio:1.25}
-.pdf img{position:absolute;width:82%;border-radius:4px;box-shadow:0 20px 50px -18px oklch(20% .03 20/.4)}
-.pdf img:first-child{left:0;top:0;transform:rotate(-2.5deg)}
-.pdf img:last-child{right:0;bottom:0;transform:rotate(1.8deg)}
-.doctor-text p{color:var(--ink2)}
-.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.ticks li{padding-left:30px;position:relative}
-.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
-@media (max-width:860px){.doctor{grid-template-columns:1fr}}
-
-/* hodinky + soukromí */
-.pair{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
-.watch{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,4vw,48px)}
-.watch .phone{max-width:240px}
-.watch p,.privacy p{color:var(--ink2)}
-.privacy{position:relative;overflow:hidden;background:var(--priv);color:#fff;border-radius:var(--radius);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
-.privacy p{color:var(--priv-fg);line-height:1.7}
-.privacy h2{color:#fff}
-.lock{position:absolute;top:clamp(28px,4vw,48px);left:clamp(28px,4vw,48px);width:96px;height:120px}
-.lock .shackle{fill:none;stroke:oklch(92% .02 20);stroke-width:9;stroke-linecap:round;transform:translateY(-16px);transition:transform .7s cubic-bezier(.3,1.6,.5,1) .2s}
-.lock .body{fill:var(--red)}
-.lock .hole{fill:var(--priv)}
-.lock .ring{fill:none;stroke:var(--red);stroke-width:2;opacity:0;transform-origin:48px 82px}
-.privacy.in .shackle{transform:none}
-.privacy.in .ring{animation:ring 1.4s ease-out .8s}
-@keyframes ring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
-@media (prefers-reduced-motion:reduce){.lock .shackle{transform:none;transition:none}}
-@media (max-width:960px){.pair{grid-template-columns:1fr}.watch{grid-template-columns:1fr}.watch .phone{max-width:220px}}
-
-/* srovnání */
-.table-wrap{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:.98rem}
-th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-thead th{font-size:.9rem;color:var(--ink2);font-weight:650}
-thead th.us{color:var(--red-d)}
-tbody th{font-weight:550}
-td:nth-child(2){background:var(--us);font-weight:600}
-td{color:var(--ink2)}td:nth-child(2){color:var(--ink)}
-
-/* FAQ */
-.faq{max-width:820px}
-.faq details{border-bottom:1px solid var(--line);padding:18px 0}
-.faq summary{cursor:pointer;font-weight:650;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--red);font-weight:500;font-size:1.4rem;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq details p{margin:12px 0 0;color:var(--ink2);max-width:68ch}
-
-/* závěr */
-.final{position:relative;overflow:hidden;isolation:isolate;max-width:none;margin:0;background:var(--red);color:#fff;text-align:center}
-.final .beat{position:absolute;left:0;right:0;top:50%;height:200px;transform:translateY(-50%);z-index:-1;opacity:.32;background-repeat:repeat-x;background-size:1440px 200px;animation:beatscroll 16s linear infinite}
-@keyframes beatscroll{to{background-position:-1440px 0}}
-.final::after{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(oklch(100% 0 0/.07) 1px,transparent 1px),linear-gradient(90deg,oklch(100% 0 0/.07) 1px,transparent 1px);background-size:40px 40px}
-@keyframes scroll{to{transform:translate(-50%,-50%)}}
-@media (prefers-reduced-motion:reduce){.final .beat{animation:none}}
-.final h2{color:#fff}
-.final p{color:oklch(94% .03 20);font-size:1.15rem;margin-bottom:28px}
-
-footer{max-width:var(--wrap);margin:0 auto;padding:48px 24px 64px;color:var(--ink2);font-size:.92rem}
-footer .small{font-size:.82rem}
-footer .links a{color:var(--ink2)}
-
-
-:root[data-theme=dark]{--paper:oklch(23% .012 20);--ink:oklch(95% .006 40);--ink2:oklch(78% .012 30);--line:oklch(35% .012 20);
-  --card:oklch(28% .014 20);--grid:oklch(42% .07 20);--grid2:oklch(33% .04 20);--red-d:oklch(72% .17 22);
-  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(31% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
-  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(23% .012 20);--band:oklch(60% .14 60/.35);--frame:#0b0b0c;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
-:root[data-theme=dark]:root[data-theme=dark] .pdf img{filter:brightness(.92)}
-:root[data-theme=dark] .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
-@media (prefers-color-scheme:dark){
- :root:not([data-theme=light]){--paper:oklch(23% .012 20);--ink:oklch(95% .006 40);--ink2:oklch(78% .012 30);--line:oklch(35% .012 20);
-  --card:oklch(28% .014 20);--grid:oklch(42% .07 20);--grid2:oklch(33% .04 20);--red-d:oklch(72% .17 22);
-  --tag-warn:oklch(32% .06 60);--tag-warn-b:oklch(50% .1 60);--us:oklch(31% .04 20);--priv:oklch(30% .09 22);--priv-fg:oklch(88% .02 30);
-  --badge-bg:#fff;--badge-fg:#000;--n:oklch(95% .006 40);--n-fg:oklch(23% .012 20);--band:oklch(60% .14 60/.35);--frame:#0b0b0c;--shadow:oklch(0% 0 0/.6);color-scheme:dark}
- :root:not([data-theme=light]):root:not([data-theme=light]) .pdf img{filter:brightness(.92)}
-:root:not([data-theme=light]) .top{background:color-mix(in oklch,var(--paper) 82%,transparent)}
-}
-.theme{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink2);cursor:pointer;padding:0}
-.theme:hover{color:var(--ink)}
-.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.theme .moon{display:none}
-:root[data-theme=dark] .theme .sun{display:none}:root[data-theme=dark] .theme .moon{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:none}:root:not([data-theme=light]) .theme .moon{display:block}}
-@media (max-width:760px){.theme{margin-left:auto}.lang{margin-left:0}}
-
-/* dokumenty (podpora, ochrana soukromí) – stejné bloky jako hlavní stránka */
-.dhero{padding-bottom:clamp(40px,6vw,72px)}
-.dhero h1{font-size:clamp(2.4rem,5vw,4rem);max-width:15ch}
-.dhero .date{color:var(--ink2);font-size:.92rem;margin-top:-.4em}
-.dstrip{position:relative;overflow:hidden;height:110px;margin-top:clamp(28px,4vw,48px);border-radius:var(--radius);border:1px solid var(--line);background-color:var(--card);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:10px 10px,10px 10px,50px 50px,50px 50px}
-.dstrip .beat{position:absolute;left:0;right:0;top:50%;height:150px;transform:translateY(-50%);background-repeat:repeat-x;background-size:1440px 150px;animation:beatscroll 22s linear infinite}
-@media (prefers-reduced-motion:reduce){.dstrip .beat{animation:none}}
-.dsteps{padding-top:clamp(24px,4vw,48px)}
-.steps.five{grid-template-columns:repeat(5,1fr);gap:28px}
-.steps.five h3{font-size:1.05rem}
-.steps.five p{font-size:.95rem}
-@media (max-width:980px){.steps.five{grid-template-columns:1fr 1fr}.steps.five::before{display:none}}
-@media (max-width:600px){.steps.five{grid-template-columns:1fr}}
-.docpage .faq{padding-top:0}
-.docpage .fit{padding-top:0}
-.fit-cols p{color:var(--ink2)}
-.pill{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
-.pill:hover{background:var(--red-d);color:#fff}
-.fit-cols .warncard{background:var(--tag-warn);border-color:var(--tag-warn-b)}
-.fit-cols .warncard p{color:var(--ink)}
-.dpoints{padding-top:0;padding-bottom:clamp(24px,4vw,48px)}
-.dpoints .flag-list{margin-top:0}
-.policy{display:grid;grid-template-columns:240px 1fr;gap:clamp(32px,5vw,72px);padding-top:clamp(24px,4vw,48px);align-items:start}
-.toc{position:sticky;top:88px;font-size:.92rem}
-.toc p{font-weight:700;margin-bottom:10px}
-.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;border-left:2px solid var(--line)}
-.toc a{display:block;padding-left:14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none}
-.toc a:hover{color:var(--red-d);border-left-color:var(--red)}
-.policy-text{max-width:68ch}
-.policy-text h2{font-size:1.5rem;margin:2.2em 0 .5em;scroll-margin-top:88px}
-.policy-text h2:first-child{margin-top:0}
-.policy-text p{color:var(--ink2)}
-.policy-text .cz{margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-.policy-text .cz summary{cursor:pointer;font-weight:650;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between}
-.policy-text .cz summary::-webkit-details-marker{display:none}
-.policy-text .cz summary::after{content:"+";color:var(--red);font-size:1.4rem;line-height:1}
-.policy-text .cz[open] summary::after{content:"–"}
-.policy-text .cz h3{margin-top:18px}
-@media (max-width:860px){.policy{grid-template-columns:1fr}.toc{position:static}}
-.policy-text .tnote{background:var(--us);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.92rem;margin-bottom:28px}
-/* validační zpráva */
-.report{max-width:78ch;margin:0 auto;padding:clamp(28px,5vw,64px) 20px 24px}
-.report .eyebrow{color:var(--red-d);font-weight:650;font-size:.9rem;letter-spacing:.02em;margin:0 0 12px}
-.report h1{font-size:clamp(1.7rem,3.4vw,2.5rem)}
-.report .byline{color:var(--ink2);margin:0}
-.report .dl a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
-.report h2{font-size:1.45rem;margin:2em 0 .5em}
-.report h3{font-size:1.1rem;margin:1.6em 0 .4em}
-.report p,.report li{color:var(--ink2)}
-.report strong{color:var(--ink)}
-.report .abstract{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 26px 12px;margin-top:28px}
-.report .regnote{border-left:4px solid var(--orange);padding-left:18px}
-.report .refs li{font-size:.92rem}
-.report .small{font-size:.85rem;color:var(--ink2)}
-.vtable{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;font-variant-numeric:tabular-nums}
-.vtable th,.vtable td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.vtable th{font-weight:650;color:var(--ink);background:var(--us)}
-.vtable td{color:var(--ink2);background:none}
-.report section{padding:0;min-height:0;border:0}
-.report section.abstract{padding:4px 26px 12px}
-.vtable tr.sum td{font-weight:650;color:var(--ink)}
-.report .tablewrap{overflow-x:auto}
-@page{margin:16mm 15mm}
-@media print{.top,.final,footer,.report .dl{display:none}.report{max-width:none;padding:0}.report .abstract{border-color:#ccc}body{background:#fff;font-size:10.5pt}.report h2{margin:1.3em 0 .4em;break-after:avoid}.report h3{break-after:avoid}.vtable{break-inside:avoid}.report li,.report p{orphans:3;widows:3}}
-</style>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../style.css">
 </head>
-<body class="docpage">
-<header class="top">
- <a class="brand" href="../de/"><img src="../assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
- <nav aria-label="Main"><a href="../de/#how">So funktioniert’s</a><a href="../de/#ai">KI-Check</a><a href="../de/#doctor">Für deinen Arzt</a><a href="../de/#faq">FAQ</a></nav>
- <button class="theme" type="button" aria-label="Heller oder dunkler Modus" title="Heller oder dunkler Modus"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
- <details class="lang"><summary aria-label="Sprache">Deutsch</summary><ul><li><a href="../validation.html" hreflang="en" lang="en">English</a></li><li><a href="../cs/validation.html" hreflang="cs" lang="cs">Čeština</a></li><li><a href="../sk/validation.html" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="../de/validation.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="../fr/validation.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/validation.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/validation.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pl/validation.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../nl/validation.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../pt-BR/validation.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../ro/validation.html" hreflang="ro" lang="ro">Română</a></li><li><a href="../bg/validation.html" hreflang="bg" lang="bg">Български</a></li><li><a href="../el/validation.html" hreflang="el" lang="el">Ελληνικά</a></li></ul></details>
+<body>
+<div class="top">
+<div class="util">
+ <span class="v"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.504 .703q-.543 .082-1.039 .348-.496 .261-.879 .66l-.129 .129h-.258q-.429 0-.832 .097-.832 .208-1.449 .778-.613 .566-.902 1.363-.094 .289-.129 .5-.032 .207-.047 .512v.367l-.113 .094q-.11 .097-.254 .273-.578 .688-.754 1.567-.047 .242-.047 .609 0 .367 .047 .609 .176 .879 .754 1.567 .144 .176 .254 .273l.113 .094v.367q.015 .305 .047 .516 .035 .207 .129 .496 .257 .703 .785 1.246 .254 .258 .492 .426 .242 .168 .562 .304 .321 .133 .598 .192 .281 .055 .637 .07h.367l.176 .176q.734 .754 1.824 .961 .207 .031 .551 .031 .344 0 .535-.031 1.039-.192 1.793-.93l.207-.207h.367q.274-.015 .418-.031 .145-.016 .352-.082 .754-.192 1.328-.695 .574-.504 .879-1.207 .273-.625 .273-1.329v-.273l.129-.129q.352-.336 .606-.789 .257-.457 .371-.953 .175-.832-.09-1.664-.266-.832-.871-1.406l-.145-.145v-.273q0-1.36-.929-2.321-.399-.414-.895-.672-.398-.191-.754-.269-.351-.082-.781-.082h-.258l-.129-.129q-.316-.352-.773-.606-.457-.257-.922-.351-.254-.067-.606-.074-.351-.008-.609 .023zM8.367 2.047q.367 .051 .696 .265 .328 .215 .585 .567 .176 .242 .368 .305 .113 .046 .191 .046 .082 0 .227-.015 .527-.094 .988 .051 .465 .14 .816 .496 .356 .351 .496 .824 .145 .469 .051 .98-.031 .243 .031 .426 .063 .184 .305 .36 .559 .402 .766 .992 .097 .289 .097 .656 0 .367-.097 .656-.223 .61-.781 1.008-.227 .16-.29 .344-.062 .183-.031 .426 .078 .445-.027 .871-.102 .422-.36 .758-.476 .593-1.214 .738-.129 .031-.344 .023-.215-.008-.391-.023-.289-.047-.457 .023-.168 .071-.359 .344-.336 .434-.809 .648-.472 .215-.992 .176-.519-.039-.969-.359-.269-.176-.511-.496-.161-.242-.336-.313-.176-.07-.43-.039-.402 .063-.676 .031-.672-.113-1.133-.558-.738-.723-.562-1.793 .015-.192 .008-.297-.008-.105-.071-.215-.047-.098-.113-.16-.062-.066-.223-.176-.558-.418-.769-1.137-.031-.144-.031-.48 0-.336 .031-.48 .211-.719 .754-1.122 .269-.191 .34-.324 .074-.137 .082-.242 .007-.105-.008-.297-.094-.574 .09-1.078 .183-.504 .617-.84 .383-.305 .863-.402 .125-.031 .363-.031 .243 0 .418 .031 .145 .015 .192 .015 .051 0 .129-.015 .16-.031 .254-.102 .097-.074 .211-.234 .289-.399 .648-.606 .359-.211 .856-.257 .191-.016 .511 .031zM9.84 6.016q-.078 .031-.145 .058-.062 .024-1.214 1.172l-1.137 1.137-.465-.461q-.305-.305-.414-.387-.145-.129-.227-.16-.078-.031-.222-.031-.145 0-.192 .015-.047 .016-.113 .047-.207 .114-.32 .305-.047 .098-.047 .289v.016q0 .16 .039 .242 .043 .078 .203 .254 .109 .129 .559 .578l.046 .047q.481 .48 .633 .625 .153 .14 .231 .176 .16 .078 .336 .062 .175-.016 .32-.113 .082-.063 1.473-1.453 .992-.993 1.199-1.215 .211-.227 .242-.309 .109-.316-.066-.598-.176-.281-.512-.296-.145-.016-.207 0z" fill="currentColor" /></svg>Getestet an 2.656 Stunden EKG, annotiert von Kardiologen <a href="validation.html">Validierungsbericht →</a></span>
+ <span class="nm">Kein Medizinprodukt · Information, keine Diagnose</span>
+</div>
+<header class="nav">
+ <a class="logo" href="index.html"><img src="../assets/icon-64.png" alt="" width="32" height="32">Strap ECG</a>
+ <nav aria-label="Main"><a href="index.html#how">So funktioniert’s</a><a href="index.html#ai">KI-Check</a><a href="index.html#validation">Validierung</a><a href="index.html#doctor">Für Ihren Arzt</a><a href="index.html#faq">FAQ</a></nav>
+ <div class="acts">
+  <button class="theme" type="button" aria-label="Heller oder dunkler Modus" title="Heller oder dunkler Modus"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M8.442 1.529q-1.441 .11-2.738 .739-1.78 .865-2.878 2.469-1.099 1.6-1.297 3.577-.035 .29-.017 .875 .017 .584 .052 .874 .22 1.385 .866 2.558 .646 1.169 1.675 2.066 .72 .615 1.582 1.045 .865 .431 1.784 .611 .448 .093 .707 .119 .264 .026 .84 .026 .47 0 .65-.008 .18-.009 .396-.044 2.518-.396 4.245-2.145 1.226-1.222 1.766-2.791 .343-1.023 .413-2.012 .036-.558-.307-.892-.343-.334-.826-.334-.181 0-.326 .048-.145 .044-.36 .167-.268 .145-.343 .18-.716 .308-1.402 .343-1.098 .035-2.061-.523-.962-.558-1.45-1.547-.215-.413-.307-.808-.088-.396-.088-.884 0-.54 .114-.98 .119-.444 .409-.945 .105-.197 .149-.334 .048-.136 .048-.316 0-.18-.035-.325-.075-.303-.316-.527-.242-.229-.55-.282-.162-.017-.395 0zM7.937 3.168q-.036 .071-.123 .286-.541 1.534-.146 3.063 .343 1.402 1.385 2.43 1.226 1.24 3.023 1.512 .255 .035 .668 .035 .413 0 .686-.035 .321-.057 .716-.163 .4-.109 .65-.215l.088-.035v.053q.018 .052-.083 .395-.097 .343-.15 .541-.162 .413-.426 .883-.259 .466-.527 .809-.756 .953-1.82 1.529-1.059 .576-2.25 .712-1.186 .136-2.355-.224-1.332-.396-2.351-1.332-1.015-.936-1.521-2.232-.395-1.046-.395-2.198 0-1.151 .413-2.179 .453-1.152 1.323-2.022 .874-.874 2.026-1.345 .25-.105 .628-.21 .378-.11 .505-.11 .053 0 .053 0 0 0-.017 .052z" fill="currentColor" /></svg></button>
+  <details class="lang"><summary aria-label="Sprache"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.727 .672q-2.11 .113-3.805 1.25-1.152 .765-1.945 1.894-.793 1.129-1.114 2.473-.191 .816-.191 1.711 0 .703 .109 1.336 .114 .633 .371 1.289 .543 1.422 1.645 2.535 1.105 1.113 2.531 1.672 .672 .258 1.305 .379 .633 .117 1.367 .117 .863 0 1.637-.176 .777-.175 1.547-.543 1.441-.707 2.472-1.945 1.032-1.238 1.43-2.781 .402-1.547 .137-3.113-.262-1.571-1.16-2.883-.926-1.36-2.344-2.2-1.414-.839-3.047-.984-.559-.047-.945-.031zM6.414 2.258q-1.246 1.855-1.598 4.031-.046 .191-.082 .504-.031 .312-.031 .391v.031q0 .082-.039 .097-.039 .016-.25 .032h-2.383l.016-.114q.098-.734 .391-1.468 .296-.739 .746-1.328 1.152-1.555 3.023-2.161l.227-.066q.015 0-.02 .051zM10.129 2.398q1.184 .434 2.109 1.364 .93 .925 1.379 2.109 .254 .688 .336 1.359l.016 .114h-2.387q-.207-.016-.246-.032-.039-.015-.039-.097v-.031q0-.079-.035-.391-.031-.313-.078-.52-.352-2.16-1.582-4.015l-.051-.051 .176 .051q.16 .047 .402 .14zM8.16 2.559q.735 .945 1.199 2.121 .465 1.175 .579 2.312l.031 .352h-3.953l.047-.336q.097-1.039 .48-2.094 .387-1.059 1.008-1.953 .129-.191 .281-.399 .152-.21 .168-.203 .016 .008 .16 .2zM4.688 8.688q.015 .031 .015 .121 0 .086 .031 .398 .036 .313 .082 .504 .352 2.176 1.582 4.031l.051 .051-.176-.051q-1.906-.574-3.089-2.176-.45-.589-.746-1.324-.293-.738-.391-1.472l-.016-.114 2.434 .016q.207 0 .223 .016zM9.969 8.719q-.016 .066-.031 .273-.082 .863-.379 1.778-.293 .91-.743 1.695-.175 .305-.48 .738-.305 .43-.336 .43-.031 0-.336-.43-.305-.433-.48-.738-.45-.785-.746-1.695-.293-.915-.375-1.778l-.047-.336h3.953zM13.953 8.77q-.191 1.519-1.129 2.793-.937 1.269-2.343 1.91-.274 .113-.602 .226-.328 .11-.313 .078l.082-.113q.481-.734 .872-1.664 .39-.93 .586-1.855 .078-.321 .132-.743 .059-.425 .059-.586v-.031q0-.082 .039-.097 .039-.016 .246-.032h2.387z" fill="currentColor" /></svg>Deutsch</summary><ul><li><a href="../validation.html" hreflang="en" lang="en">English</a></li><li><a href="../cs/validation.html" hreflang="cs" lang="cs">Čeština</a></li><li><a href="../sk/validation.html" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="../de/validation.html" hreflang="de" lang="de" aria-current=true>Deutsch</a></li><li><a href="../fr/validation.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/validation.html" hreflang="es" lang="es">Español</a></li><li><a href="../it/validation.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../pl/validation.html" hreflang="pl" lang="pl">Polski</a></li><li><a href="../nl/validation.html" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../pt-BR/validation.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../pt-PT/validation.html" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="../ro/validation.html" hreflang="ro" lang="ro">Română</a></li><li><a href="../bg/validation.html" hreflang="bg" lang="bg">Български</a></li><li><a href="../el/validation.html" hreflang="el" lang="el">Ελληνικά</a></li></ul></details>
+  <a class="btn solid" href="https://apps.apple.com/app/apple-store/id6844104440?pt=119204994&amp;ct=web-nav&amp;mt=8" rel="noopener">App laden</a>
+ </div>
 </header>
+</div>
 <main>
-<article class="report">
-<p class="eyebrow">Validierungsbericht · Version 1.2 · 18. Dezember 2026</p>
-<h1>Erkennung von Vorhofflimmern im Einkanal-EKG eines Brustgurts: retrospektive Validierung des On-Device-Algorithmus von Strap ECG an 2.656 Stunden annotierter Holter-Aufzeichnungen</h1>
-<p class="byline">Martin Horák, Entwickler von Strap ECG · Kontakt: <a href="mailto:support@strapecg.app">support@strapecg.app</a></p>
-<p class="tnote">Dies ist eine Übersetzung; maßgeblich ist die englische Fassung. <a href="../validation.html" hreflang="en" lang="en">English</a></p>
-<p class="dl"><a href="../validation/strap-ecg-validation-report-de.pdf">PDF herunterladen</a></p>
-
-<section class="abstract">
-<h2>Zusammenfassung</h2>
-<p><strong>Hintergrund.</strong> Strap ECG ist eine iPhone-App, die ein Einkanal-EKG von einem Polar H10 Brustgurt (130 Hz) aufzeichnet und den Herzrhythmus direkt auf dem Gerät beurteilt. Sie kombiniert einen Detektor für die Unregelmäßigkeit der RR-Intervalle mit einem Ensemble aus vier neuronalen Netzen. Untersucht wurde, wie zuverlässig die vollständige Analyse in der ausgelieferten Form der App Vorhofflimmern (VHF) erkennt und wie häufig sie Fehlalarme auslöst.</p>
-<p><strong>Methoden.</strong> 173 Aufzeichnungen von 172 Personen aus vier öffentlichen, von Kardiologen annotierten PhysioNet-Datenbanken (MIT-BIH Atrial Fibrillation, Long-Term AF, MIT-BIH Arrhythmia, MIT-BIH Normal Sinus Rhythm; 2.656 Stunden, davon 1.127 Stunden VHF) wurden auf 130 Hz neu abgetastet und mit demselben Swift- und Core-ML-Code wie in der App verarbeitet. Angegeben werden Sensitivität und Falsch-positiv-Rate je 30-Sekunden-Segment sowie die Erkennung je Aufzeichnung, jeweils mit 95-%-Konfidenzintervallen nach Wilson.</p>
-<p><strong>Ergebnisse.</strong> Das kombinierte Ergebnis der App markierte 97,9 % (95-%-Konfidenzintervall 97,8–98,0) von 125.946 VHF-Segmenten bei einer Falsch-positiv-Rate von 2,5 % (2,5–2,6) in 164.055 Segmenten ohne VHF. 110 von 113 Aufzeichnungen mit VHF (97,3 %, 92,5–99,1) erhielten ein orangefarbenes oder rotes Ergebnis; die drei nicht erkannten Aufzeichnungen enthielten nur 1,4–1,6 Minuten VHF und wurden gelb angezeigt. In 437 Stunden normalen Sinusrhythmus von 18 gesunden Personen trat kein einziger Fehlalarm auf (0 von 45.899 Segmenten; obere 95-%-Grenze 0,008 %).</p>
-<p><strong>Schlussfolgerungen.</strong> Auf retrospektiven Referenzdaten erkennt die On-Device-Analyse VHF mit hoher Sensitivität und sehr wenigen Fehlalarmen bei gesundem Rhythmus. Fehlalarme treten gehäuft bei Patienten mit anderen Arrhythmien auf. Eine prospektive Studie mit dem auf der Brust getragenen Polar H10 steht noch aus. Strap ECG ist kein Medizinprodukt.</p>
-<p><strong>Aktualisierung 1.2 – Extrasystolen, ihr Typ und sich wiederholende Muster.</strong> Strap ECG 1.10 kombiniert Regeln mit einer KI auf dem Gerät, die jeden einzelnen Schlag beurteilt. An 197 Aufzeichnungen, in denen Kardiologen jeden einzelnen Schlag annotiert haben (MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, St Petersburg INCART; 98,6 Stunden, 52.967 Extrasystolen), fand die App 47,0 % (95-%-Konfidenzintervall 46,5–47,5) der isolierten Extrasystolen (nur Regeln in Version 1.9: 27,9 %) und 46,9 % aller Extrasystolen einschließlich derer innerhalb eines Bigeminus oder Trigeminus (1.9: 36,1 %), wobei 98,4 % ihrer Befunde echte Extrasystolen waren. Ein als ventrikulär gemeldeter Schlag war in 97,3 % der Fälle ventrikulär, ein als wahrscheinlich atrial gemeldeter in 81,3 % supraventrikulär. Die KI-Ergebnisse stammen aus Training an zwei Datenbanken und Test an der dritten (Abschnitt 5).</p>
-</section>
-
-<section>
-<h2>1. Hintergrund</h2>
-<p>Vorhofflimmern ist die häufigste anhaltende Herzrhythmusstörung; es tritt oft paroxysmal und asymptomatisch auf und kann daher bei einem kurzen EKG in der Praxis übersehen werden. Brustgurte für Endverbraucher wie der Polar H10 liefern über Stunden oder eine ganze Nacht ein kontinuierliches Einkanal-EKG in guter Qualität. Strap ECG zeichnet dieses Signal auf einem iPhone oder iPad auf, ermöglicht das Markieren von Symptomen und fasst den Rhythmus in einem Ampel-Ergebnis (grün, gelb, orange, rot) zusammen, ergänzt um einen PDF- und EDF-Bericht für die Ärztin oder den Arzt.</p>
-<p>Ziel dieses Berichts ist es, den Algorithmus zu beschreiben und transparent sowie reproduzierbar zu messen, wie er bei Aufzeichnungen mit bekanntem tatsächlichem Rhythmus abschneidet.</p>
-</section>
-
-<section>
-<h2>2. Untersuchter Algorithmus</h2>
-<p>Die gesamte Verarbeitung erfolgt auf dem Gerät; keine Daten verlassen das Telefon. Bewertet wurde die Analyse von Vorhofflimmern aus Strap ECG 1.7 (Build 19); spätere Versionen ergänzen eine Suche nach Schlägen, die nach Rauschspitzen übersehen wurden, und wurden an allen vier Datenbanken mit identischen Ergebnissen erneut geprüft (Abschnitt 4). Extrasystolen und Muster werden in der Form von Strap ECG 1.10 bewertet.</p>
-<ol>
-<li><strong>Schlagerkennung und RR-Intervall-Analyse.</strong> Im 130-Hz-Signal werden R-Zacken erkannt; 30-Sekunden-Fenster von RR-Intervallen werden hinsichtlich ihrer Unregelmäßigkeit bewertet (Maße der sukzessiven Differenzen und der Streuung). Die Schwellenwerte wurden mittels aufzeichnungsweiser Kreuzvalidierung an der MIT-BIH AF Database festgelegt. Segmente mit schlechter Signalqualität werden ausgeschlossen.</li>
-<li><strong>Neuronale Netze.</strong> Ein Ensemble aus vier publizierten Faltungs- und Attention-Netzen (ECG-DualNet, MIT-Lizenz), das ausschließlich mit den Einkanaldaten der PhysioNet/CinC Challenge 2017 trainiert wurde, klassifiziert jedes 30-Sekunden-Fenster als normal, anderer Rhythmus, VHF oder Rauschen. Die Modelle laufen in Core ML mit 8-Bit-Gewichten; die Übereinstimmung mit den Modellen in voller Genauigkeit beträgt 99,5–100 %. Keine der Testdatenbanken wurde für das Training verwendet.</li>
-<li><strong>Extrasystolen, ihr Typ und Muster</strong> (Abschnitt 5). Regeln melden einen Schlag, dessen Intervall mindestens 15 % kürzer ist als das vorherige und auf den eine längere Pause folgt. Zusätzlich klassifiziert eine KI auf dem Gerät (ein kleines Faltungsnetz und Gradient-Boosted Trees, gemittelt) jeden Schlag als normal, supraventrikulär, ventrikulär oder kein Schlag (eine T-Welle oder Rauschen, vom Detektor als Schlag gezählt); Schläge, die mit einer Wahrscheinlichkeit von über 99 % vorzeitig sind, werden ergänzt, und jede Extrasystole wird als ventrikulär oder wahrscheinlich atrial gekennzeichnet. Ist jeder zweite Schlag vorzeitig und wiederholt sich dies mindestens viermal, wird ein Bigeminus gemeldet, bei jedem dritten Schlag und mindestens drei Wiederholungen ein Trigeminus. Häufige Extrasystolen (mehr als 1 % der Schläge) oder ein sich wiederholendes Muster führen zu einem gelben Ergebnis.</li>
-<li><strong>Kombination (Ergebnis der App).</strong> Ein Zeitraum gilt als <em>bestätigter</em> unregelmäßiger Rhythmus, wenn RR-Detektor und KI über mindestens 30 Sekunden übereinstimmen. Die Aufzeichnung wird <em>orange</em> angezeigt, wenn bestätigter unregelmäßiger Rhythmus insgesamt mindestens 60 Sekunden (bzw. die Hälfte einer kurzen Aufzeichnung) andauert oder eine Pause auftritt (ein Intervall länger als 2 s und als das 1,7-Fache des lokalen Medians, bei sauberem Signal); <em>rot</em>, wenn bestätigter unregelmäßiger Rhythmus insgesamt mindestens 10 Minuten oder 5 Minuten am Stück andauert oder eine Pause 3 Sekunden erreicht; <em>gelb</em> bei kurzen oder unbestätigten Unregelmäßigkeiten oder häufigen Extraschlägen; andernfalls <em>grün</em>.</li>
-</ol>
-</section>
-
-<section>
-<h2>3. Daten und Methoden</h2>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Datenbank (PhysioNet)</th><th>Aufzeichnungen</th><th>Stunden</th><th>Stunden VHF</th><th>Population</th></tr></thead>
-<tbody>
-<tr><td>MIT-BIH Atrial Fibrillation</td><td>23</td><td>234</td><td>93</td><td>Patienten mit paroxysmalem VHF</td></tr>
-<tr><td>Long-Term AF</td><td>84</td><td>1.961</td><td>1.031</td><td>Patienten mit paroxysmalem oder anhaltendem VHF</td></tr>
-<tr><td>MIT-BIH Arrhythmia</td><td>48</td><td>24</td><td>2</td><td>Gemischte Arrhythmien (47 Personen)</td></tr>
-<tr><td>MIT-BIH Normal Sinus Rhythm</td><td>18</td><td>437</td><td>0</td><td>Gesunde Erwachsene</td></tr>
-<tr class="sum"><td>Gesamt</td><td>173</td><td>2.656</td><td>1.127</td><td>172 Personen</td></tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Signal.</strong> Der erste Kanal jeder Holter-Aufzeichnung wurde passend zum Polar H10 auf 130 Hz neu abgetastet (Polyphasenfilter) und mit demselben Swift-Code und denselben Core-ML-Modellen wie in der App verarbeitet (Kommandozeilen-Build der Analyse der App).</li>
-<li><strong>Referenz.</strong> Rhythmusannotationen durch Kardiologen. Ein 30-Sekunden-Segment gilt als VHF, wenn mehr als 15 s davon als VHF annotiert sind. Ausgeschlossen wurden Segmente mit mehr als 10 s von der App markiertem Rauschen sowie Segmente, in denen Vorhofflattern überwiegt (oft regelmäßig und nicht Ziel der Methode).</li>
-<li><strong>Segmentmetriken.</strong> Sensitivität = markierte VHF-Segmente / alle VHF-Segmente; Falsch-positiv-Rate = markierte Segmente ohne VHF / alle Segmente ohne VHF. Ein Segment gilt als markiert, wenn mehr als 15 s davon in einem von der Methode gemeldeten Zeitraum liegen.</li>
-<li><strong>Aufzeichnungsmetriken.</strong> Eine Aufzeichnung mit mindestens einer Minute VHF gilt als erkannt, wenn das Ergebnis der App orange oder rot ist.</li>
-<li><strong>Statistik.</strong> 95-%-Wilson-Score-Intervalle. Segmente derselben Aufzeichnung sind nicht unabhängig, daher sind die Intervalle auf Segmentebene optimistisch; zusätzlich werden Intervalle auf Aufzeichnungsebene angegeben.</li>
-</ul>
-</section>
-
-<section>
-<h2>4. Ergebnisse</h2>
-<h3>4.1 Segmentebene (30 s)</h3>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Methode</th><th>Sensitivität (125.946 VHF-Segmente)</th><th>Falsch-positiv-Rate (164.055 Segmente ohne VHF)</th></tr></thead>
-<tbody>
-<tr><td>RR-Intervall-Detektor allein</td><td>97,6 % (97,5–97,6)</td><td>6,5 % (6,4–6,6)</td></tr>
-<tr><td>KI-Ensemble allein</td><td>91,7 % (91,6–91,9)</td><td>1,7 % (1,7–1,8)</td></tr>
-<tr class="sum"><td>Ergebnis der App (Übereinstimmung beider)</td><td>97,9 % (97,8–98,0)</td><td>2,5 % (2,5–2,6)</td></tr>
-</tbody>
-</table></div>
-<p>Die geforderte Übereinstimmung beider Methoden erhält die Sensitivität des RR-Detektors und senkt seine falsch-positiven Befunde um mehr als die Hälfte.</p>
-
-<h3>4.2 Nach Datenbank (Ergebnis der App)</h3>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Datenbank</th><th>Sensitivität</th><th>Falsch-positiv-Rate</th><th>Erkannte VHF-Aufzeichnungen</th><th>Aufzeichnungen ohne VHF mit Orange/Rot</th></tr></thead>
-<tbody>
-<tr><td>MIT-BIH AF</td><td>97,9 % (97,6–98,2)</td><td>1,0 % (0,9–1,2)</td><td>22 / 23</td><td>–</td></tr>
-<tr><td>Long-Term AF</td><td>97,9 % (97,8–98,0)</td><td>4,0 % (3,9–4,1)</td><td>80 / 82</td><td>0 / 1</td></tr>
-<tr><td>MIT-BIH Arrhythmia</td><td>100 % (98,3–100)</td><td>2,3 % (1,8–3,0)</td><td>8 / 8</td><td>2 / 40</td></tr>
-<tr><td>Normal Sinus Rhythm</td><td>–</td><td>0,0 % (0,0–0,008)</td><td>–</td><td>0 / 18</td></tr>
-<tr class="sum"><td>Gesamt</td><td>97,9 % (97,8–98,0)</td><td>2,5 % (2,5–2,6)</td><td>110 / 113 (97,3 %, 92,5–99,1)</td><td>2 / 59 (3,4 %, 0,9–11,5)</td></tr>
-</tbody>
-</table></div>
-
-<h3>4.3 Nicht erkannte Aufzeichnungen und Fehlalarme</h3>
-<ul>
-<li><strong>Nicht erkannt:</strong> MIT-BIH AF 05091 (1,4 min VHF in 10 h), Long-Term AF 08 (1,6 min) und 37 (1,5 min). Alle drei wurden gelb (kurze Unregelmäßigkeiten) und nicht grün angezeigt.</li>
-<li><strong>Fehlalarme</strong> traten überwiegend bei Personen mit bekannten Arrhythmien auf: In der Long-Term AF Database wurden 3,7 % der Segmente ohne VHF, die mehr als 2 Minuten von einer VHF-Episode entfernt lagen, markiert (häufige Extrasystolen, Sinusbradykardie und andere Rhythmen bei VHF-Patienten). Nahe Beginn oder Ende einer VHF-Episode ist die Rate höher, weil Annotationsgrenzen und 30-Sekunden-Fenster nicht exakt übereinstimmen.</li>
-<li>In der MIT-BIH Arrhythmia Database wurden zwei Aufzeichnungen ohne VHF orange angezeigt: 207 (mehrere ventrikuläre und supraventrikuläre Arrhythmien) und 232 (Sinusbradykardie mit langen Pausen). In beiden Fällen wäre eine ärztliche Beurteilung angebracht.</li>
-<li>Bei gesunden Personen (Normal Sinus Rhythm Database, 437 h) erzeugten weder die KI noch das kombinierte Ergebnis einen einzigen Fehlalarm. Der RR-Detektor allein markierte 2,7 % dieser Segmente; deshalb verlangt die App vor einer orangefarbenen Anzeige die Übereinstimmung mit der KI.</li>
-<li><strong>Erneute Prüfung mit Strap ECG 1.10.</strong> Version 1.10 ergänzt eine Suche nach Schlägen, die der Detektor direkt nach einer Rauschspitze übersehen hat. Alle vier Datenbanken wurden erneut verarbeitet: Das Ergebnis der App war identisch (Sensitivität 97,9 %, Falsch-positiv-Rate 2,5 %, 110 von 113 VHF-Aufzeichnungen, kein Fehlalarm in 437 Stunden normalen Sinusrhythmus).</li>
-</ul>
-</section>
-
-<section>
-<h2>5. Extrasystolen, ihr Typ, Bigeminus und Trigeminus</h2>
-<p>Ergänzt in Version 1.1 und aktualisiert in Version 1.2 dieses Berichts für Strap ECG 1.10, das den Regeln von Version 1.9 eine KI auf dem Gerät für einzelne Schläge hinzufügt.</p>
-<h3>5.1 Daten und Methoden</h3>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Datenbank (PhysioNet)</th><th>Aufzeichnungen</th><th>Stunden</th><th>Extrasystolen (isolierte)</th><th>Normale Schläge</th></tr></thead>
-<tbody>
-<tr><td>MIT-BIH Arrhythmia (ohne 4 Aufzeichnungen mit Herzschrittmacher)</td><td>44</td><td>22,1</td><td>8.642 (5.498)</td><td>90.125</td></tr>
-<tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>22.164 (16.735)</td><td>162.339</td></tr>
-<tr><td>St Petersburg INCART 12-lead Arrhythmia (Ableitung II)</td><td>75</td><td>37,5</td><td>22.161 (19.367)</td><td>153.676</td></tr>
-<tr class="sum"><td>Gesamt</td><td>197</td><td>98,6</td><td>52.967 (41.600)</td><td>406.140</td></tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>Referenz.</strong> Annotation jedes einzelnen Schlags durch Kardiologen. Extrasystolen sind ventrikuläre oder supraventrikuläre Extrasystolen außerhalb von Vorhofflimmern, Vorhofflattern und Tachykardie; <em>isolierte</em> haben einen normalen Schlag auf beiden Seiten. Ein Befund gilt als Treffer, wenn er höchstens 0,3 s von einem annotierten Schlag entfernt liegt.</li>
-<li><strong>Training und Test der KI.</strong> Die KI sieht jeden Schlag so wie die App: das gefilterte Signal und die vom eigenen Code der App erkannten Schläge, ein 1,4-Sekunden-Fenster um den Schlag sowie die umgebenden Intervalle. Sie wurde an 466.097 Schlägen trainiert, darunter 9.004 Detektionen ohne Annotation durch Kardiologen (als Schläge gezählte T-Wellen und Rauschen), damit sie lernt, diese zu verwerfen. Alle KI-Zahlen unten stammen aus Training an zwei Datenbanken und Test an der dritten, nie an denselben Patienten; die App wendet anschließend dieselben Sicherungen an wie im Einsatz (keine KI-Befunde neben verrauschten Schlägen oder in Zeiträumen mit unregelmäßigem Rhythmus).</li>
-<li><strong>Bigeminus und Trigeminus.</strong> Referenzepisoden sind die Rhythmusannotationen für Bigeminus und Trigeminus, sofern vorhanden, sowie jede Folge in den Schlagannotationen, in der mindestens viermal hintereinander jeder zweite Schlag oder mindestens dreimal hintereinander jeder dritte Schlag vorzeitig ist. Eine Episode von mindestens 10 s gilt als erkannt, wenn die App für mindestens die Hälfte davon dasselbe Muster meldet; die Präzision ist der Anteil der gemeldeten Zeit, der innerhalb eines Bigeminus oder Trigeminus liegt (±2 s).</li>
-<li><strong>Signal.</strong> Wie in Abschnitt 3: ein Kanal, auf 130 Hz neu abgetastet und mit dem Swift-Code der App verarbeitet.</li>
-</ul>
-<h3>5.2 Isolierte Extrasystolen</h3>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Datenbank</th><th>Gefunden – 1.9 (Regeln)</th><th>Gefunden – 1.10 (Regeln + KI)</th><th>Ventrikulär / supraventrikulär (1.10)</th><th>Befunde, die echte Extrasystolen sind (1.10)</th><th>Falsche Befunde je 10.000 normale Schläge (1.9 → 1.10)</th></tr></thead>
-<tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>24,2 %</td><td>51,0 % (49,7–52,3)</td><td>53,2 % / 35,8 %</td><td>99,0 %</td><td>0,2 → 3,2</td></tr>
-<tr><td>MIT-BIH Supraventricular</td><td>27,0 %</td><td>36,2 % (35,5–36,9)</td><td>41,6 % / 30,8 %</td><td>96,6 %</td><td>11,1 → 13,1</td></tr>
-<tr><td>INCART</td><td>29,6 %</td><td>55,2 % (54,5–55,9)</td><td>55,3 % / 54,7 %</td><td>99,4 %</td><td>3,9 → 4,4</td></tr>
-<tr class="sum"><td>Gesamt</td><td>27,9 %</td><td>47,0 % (46,5–47,5)</td><td>51,2 % / 35,1 %</td><td>98,4 %</td><td>6,0 → 7,6</td></tr>
-</tbody>
-</table></div>
-<p>Die KI ergänzt vor allem ventrikuläre Extrasystolen, die sie an ihrer Form erkennt; supraventrikuläre Schläge haben eine normale Form und werden überwiegend anhand ihres Timings gefunden. Schläge, die weniger als etwa 15 % zu früh kommen, lassen sich nicht von der normalen Schwankung der Herzfrequenz unterscheiden. Beim Test an der jeweils ausgelassenen Datenbank stufte die KI 0 % (MIT-BIH, INCART) bzw. 2,4 % (Supraventricular) der Detektionen, die keine echten Schläge waren, als vorzeitig ein. In der Supraventricular-Datenbank stammen viele falsche Befunde aus vier Aufzeichnungen mit Schlägen, die sich vom Timing her wie Extrasystolen verhalten, aber als normal annotiert sind.</p>
-<h3>5.3 Ventrikulär oder atrial</h3>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Datenbank</th><th>Als ventrikulär gemeldet – korrekt</th><th>Als wahrscheinlich atrial gemeldet – korrekt</th><th>Insgesamt</th></tr></thead>
-<tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>99,0 % (2.670)</td><td>65,9 % (349)</td><td>95,2 %</td></tr>
-<tr><td>MIT-BIH Supraventricular</td><td>89,8 % (3.837)</td><td>95,9 % (2.342)</td><td>92,1 %</td></tr>
-<tr><td>INCART</td><td>99,9 % (9.249)</td><td>63,0 % (1.576)</td><td>94,5 %</td></tr>
-<tr class="sum"><td>Gesamt</td><td>97,3 % (15.756)</td><td>81,3 % (4.267)</td><td>93,9 %</td></tr>
-</tbody>
-</table></div>
-<p>Unter den echten Extrasystolen, die die App gefunden hat. Nach ventrikulären Extrasystolen fragen Ärztinnen und Ärzte bei Herzstolpern am häufigsten; die App kennzeichnet sie zuverlässig. Eine supraventrikuläre Einstufung wird als „wahrscheinlich atrial“ angezeigt.</p>
-<h3>5.4 Bigeminus und Trigeminus</h3>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Datenbank</th><th>Gefundene Bigeminus-Episoden</th><th>Bigeminus: korrekter Anteil der gemeldeten Zeit</th><th>Gefundene Trigeminus-Episoden</th><th>Trigeminus: korrekter Anteil der gemeldeten Zeit</th></tr></thead>
-<tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>37 / 74 (50 %, 39–61)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr>
-<tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64 %, 54–72)</td><td>95 %</td><td>86 / 118 (73 %, 64–80)</td><td>90 %</td></tr>
-<tr><td>INCART</td><td>84 / 154 (55 %, 47–62)</td><td>93 %</td><td>209 / 226 (92 %, 88–95)</td><td>99 %</td></tr>
-<tr class="sum"><td>Gesamt</td><td>188 / 333 (56 %, 51–62)</td><td>93 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr>
-</tbody>
-</table></div>
-<p>Bei breiten ventrikulären Schlägen setzt die Schlagerkennung die Spitze oft an einen anderen Punkt des Komplexes, sodass das Kurz-lang-Timing verwischt wird, während die Form deutlich alterniert; der Musterdetektor akzeptiert daher auch eine Extrasystole, die an ihrer Form erkannt wird. Eine hohe T-Welle, die gelegentlich als Schlag gezählt wird, erzeugt einen regelmäßigen Kurz-lang-Rhythmus; die Forderung von mindestens 0,40 s zwischen einem Schlag und der Extrasystole beseitigt die meisten davon. Die niedrigere Trigeminus-Präzision in MIT-BIH geht fast vollständig auf Aufzeichnung 208 zurück (ventrikuläre Schläge und Fusionsschläge im Wechsel mit normalen Schlägen).</p>
-<h3>5.5 Alle Extrasystolen</h3>
-<div class="tablewrap"><table class="vtable">
-<thead><tr><th>Datenbank</th><th>Extrasystolen</th><th>1.9 (Regeln, inkl. Muster)</th><th>1.10 als frühe Schläge</th><th>1.10 als frühe Schläge oder im Muster</th></tr></thead>
-<tbody>
-<tr><td>MIT-BIH Arrhythmia</td><td>8.642</td><td>32,6 %</td><td>34,9 %</td><td>45,5 % (44,5–46,6)</td></tr>
-<tr><td>MIT-BIH Supraventricular</td><td>22.164</td><td>32,4 %</td><td>27,9 %</td><td>36,7 % (36,1–37,3)</td></tr>
-<tr><td>INCART</td><td>22.161</td><td>41,2 %</td><td>48,9 %</td><td>57,6 % (56,9–58,2)</td></tr>
-<tr class="sum"><td>Gesamt</td><td>52.967</td><td>36,1 %</td><td>37,8 %</td><td>46,9 % (46,4–47,3)</td></tr>
-</tbody>
-</table></div>
-<p>Alle Extrasystolen – einzeln, paarweise oder in Mustern – außerhalb von Vorhofflimmern, Vorhofflattern und Tachykardie; eine Extrasystole gilt als gefunden, wenn die App sie als frühen Schlag oder als Teil einer Bigeminus- oder Trigeminus-Episode meldet.</p>
-</section>
-
-<section>
-<h2>6. Limitationen</h2>
-<ul>
-<li><strong>Retrospektiv, nicht prospektiv.</strong> Die Referenzaufzeichnungen stammen von klinischen Holter-Elektroden, nicht von einem auf der Brust getragenen Polar H10. Elektrodenposition, Bewegungsartefakte und Hautkontakt unterscheiden sich im realen Einsatz.</li>
-<li><strong>Resampling.</strong> Die Signale wurden auf 130 Hz neu abgetastet, um den Polar H10 nachzubilden; die gurteigene Filterung wird dadurch nicht reproduziert.</li>
-<li><strong>Abstimmung der Schwellenwerte.</strong> Die RR-Schwellenwerte wurden mittels aufzeichnungsweiser Kreuzvalidierung an der MIT-BIH AF Database festgelegt, daher können die Ergebnisse auf dieser Datenbank leicht optimistisch sein. Die übrigen drei Datenbanken wurden für keinerlei Abstimmung verwendet.</li>
-<li><strong>Alte Aufzeichnungen, begrenzte Diversität.</strong> Die Datenbanken wurden überwiegend in den 1980er- bis 2000er-Jahren in den USA aufgezeichnet; Alter, Geschlecht und Ethnie sind unvollständig dokumentiert.</li>
-<li><strong>Unabhängigkeit der Segmente.</strong> Konfidenzintervalle auf Segmentebene berücksichtigen die Korrelation innerhalb der Aufzeichnungen nicht.</li>
-<li><strong>Geltungsbereich.</strong> Untersucht wurden Vorhofflimmern, Extrasystolen und ihr Typ, Bigeminus und Trigeminus. Die App erkennt keine Herzinfarkte und keine anderen akuten Erkrankungen. Der Typ einer Extrasystole ist eine Schätzung aus einer einzigen Ableitung; supraventrikuläre Einstufungen sind weniger zuverlässig (81 %) als ventrikuläre (97 %).</li>
-<li><strong>Abstimmung der Detektoren für Extrasystolen und Muster.</strong> Die Regel-Schwellenwerte für vorzeitige Schläge wurden an der MIT-BIH Arrhythmia Database entwickelt und unverändert an den beiden anderen Datenbanken überprüft. Die KI wurde nur an der jeweils nicht für das Training verwendeten Datenbank bewertet; die Version in der App ist an allen drei trainiert. Die Schwellenwerte für Bigeminus und Trigeminus wurden an allen drei Datenbanken festgelegt (wenige Parameter), daher können diese Ergebnisse optimistisch sein. Schlagannotationen können Fehler enthalten, und die KI wurde noch nicht an Brustgurt-Aufzeichnungen getestet, die von Kardiologen annotiert wurden.</li>
-<li><strong>Interessenkonflikt.</strong> Der Autor entwickelt und vertreibt die App. Der Analysecode und die Ergebnisse je Aufzeichnung sind auf Anfrage erhältlich, sodass die Ergebnisse unabhängig reproduziert werden können.</li>
-</ul>
-</section>
-
-<section>
-<h2>7. Schlussfolgerung</h2>
-<p>An 2.656 Stunden öffentlicher Referenzaufzeichnungen markierte die On-Device-Analyse von Strap ECG 97,9 % der 30-Sekunden-Segmente mit Vorhofflimmern und 110 von 113 Aufzeichnungen mit VHF, ohne einen einzigen Fehlalarm in 437 Stunden gesunden Rhythmus. Mit der KI in Version 1.10 erkennt die App etwa die Hälfte aller Extrasystolen, fast alle gemeldeten Schläge sind echt, und ventrikuläre Extrasystolen werden zuverlässig erkannt – eine Information, die Ärztinnen und Ärzte nutzen, wenn sie entscheiden, ob weitere Untersuchungen nötig sind. Diese Ergebnisse stützen den Einsatz der App als Werkzeug, um Episoden zu erfassen und eine Aufzeichnung zur Ärztin oder zum Arzt mitzunehmen, nicht als Diagnose. Der nächste Schritt ist ein prospektiver Vergleich mit einem klinischen Holter-EKG bei Personen, die einen Polar H10 tragen.</p>
-</section>
-
-<section class="regnote">
-<h2>Regulatorischer Status</h2>
-<p>Strap ECG ist kein Medizinprodukt und dient nicht der Diagnose, Behandlung oder Vorbeugung von Krankheiten. Die Analyse erfolgt automatisch und kann fehlerhaft sein; eine Diagnose kann nur eine Ärztin oder ein Arzt stellen. Wenn du dich unwohl fühlst, such sofort ärztliche Hilfe.</p>
-</section>
-
-<section class="refs">
-<h2>Daten und Literatur</h2>
-<ol>
-<li>Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. <em>Circulation</em> 2000;101(23):e215–e220.</li>
-<li>Moody GB, Mark RG. A new method for detecting atrial fibrillation using R-R intervals. <em>Computers in Cardiology</em> 1983;10:227–230. (MIT-BIH Atrial Fibrillation Database)</li>
-<li>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</li>
-<li>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</li>
-<li>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</li>
-<li>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</li>
-<li>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</li>
-<li>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</li>
-<li>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</li>
-</ol>
-<p class="small">PhysioNet-Daten werden unter der Open Data Commons Attribution License v1.0 verwendet. Polar und H10 sind Marken der Polar Electro Oy; Strap ECG steht in keiner Verbindung zu Polar und wird von Polar nicht unterstützt.</p>
-</section>
-</article>
-
-<section class="final">
- <div class="beat" aria-hidden="true" style="background-image:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221440%22%20height%3D%22200%22%20viewBox%3D%220%200%201440%20200%22%3E%3Cpath%20d%3D%22M0%2C124.0%20L2%2C124.0%20L4%2C124.0%20L6%2C124.0%20L8%2C124.0%20L10%2C124.0%20L12%2C124.0%20L14%2C124.0%20L16%2C123.9%20L18%2C123.6%20L20%2C122.2%20L22%2C118.7%20L24%2C114.2%20L26%2C112.0%20L28%2C114.5%20L30%2C119.1%20L32%2C122.3%20L34%2C123.6%20L36%2C123.9%20L38%2C124.0%20L40%2C124.0%20L42%2C127.9%20L44%2C113.6%20L46%2C24.3%20L48%2C108.2%20L50%2C150.4%20L52%2C126.1%20L54%2C124.0%20L56%2C124.0%20L58%2C124.0%20L60%2C124.0%20L62%2C124.0%20L64%2C124.0%20L66%2C123.9%20L68%2C123.8%20L70%2C123.4%20L72%2C122.3%20L74%2C120.2%20L76%2C116.6%20L78%2C111.8%20L80%2C106.7%20L82%2C103.0%20L84%2C102.1%20L86%2C104.5%20L88%2C109.1%20L90%2C114.2%20L92%2C118.5%20L94%2C121.4%20L96%2C122.9%20L98%2C123.6%20L100%2C123.9%20L102%2C124.0%20L104%2C124.0%20L106%2C124.0%20L108%2C124.0%20L110%2C124.0%20L112%2C124.0%20L114%2C124.0%20L116%2C124.0%20L118%2C124.0%20L120%2C124.0%20L122%2C124.0%20L124%2C124.0%20L126%2C124.0%20L128%2C124.0%20L130%2C124.0%20L132%2C124.0%20L134%2C124.0%20L136%2C124.0%20L138%2C124.0%20L140%2C124.0%20L142%2C124.0%20L144%2C124.0%20L146%2C124.0%20L148%2C124.0%20L150%2C124.0%20L152%2C124.0%20L154%2C124.0%20L156%2C124.0%20L158%2C124.0%20L160%2C123.9%20L162%2C123.6%20L164%2C122.2%20L166%2C118.7%20L168%2C114.2%20L170%2C112.0%20L172%2C114.5%20L174%2C119.1%20L176%2C122.3%20L178%2C123.6%20L180%2C123.9%20L182%2C124.0%20L184%2C124.0%20L186%2C127.9%20L188%2C113.6%20L190%2C24.3%20L192%2C108.2%20L194%2C150.4%20L196%2C126.1%20L198%2C124.0%20L200%2C124.0%20L202%2C124.0%20L204%2C124.0%20L206%2C124.0%20L208%2C124.0%20L210%2C123.9%20L212%2C123.8%20L214%2C123.4%20L216%2C122.3%20L218%2C120.2%20L220%2C116.6%20L222%2C111.8%20L224%2C106.7%20L226%2C103.0%20L228%2C102.1%20L230%2C104.5%20L232%2C109.1%20L234%2C114.2%20L236%2C118.5%20L238%2C121.4%20L240%2C122.9%20L242%2C123.6%20L244%2C123.9%20L246%2C124.0%20L248%2C124.0%20L250%2C124.0%20L252%2C124.0%20L254%2C124.0%20L256%2C124.0%20L258%2C124.0%20L260%2C124.0%20L262%2C124.0%20L264%2C124.0%20L266%2C124.0%20L268%2C124.0%20L270%2C124.0%20L272%2C124.0%20L274%2C124.0%20L276%2C124.0%20L278%2C124.0%20L280%2C124.0%20L282%2C124.0%20L284%2C124.0%20L286%2C124.0%20L288%2C124.0%20L290%2C124.0%20L292%2C124.0%20L294%2C124.0%20L296%2C124.0%20L298%2C124.0%20L300%2C124.0%20L302%2C124.0%20L304%2C123.9%20L306%2C123.6%20L308%2C122.2%20L310%2C118.7%20L312%2C114.2%20L314%2C112.0%20L316%2C114.5%20L318%2C119.1%20L320%2C122.3%20L322%2C123.6%20L324%2C123.9%20L326%2C124.0%20L328%2C124.0%20L330%2C127.9%20L332%2C113.6%20L334%2C24.3%20L336%2C108.2%20L338%2C150.4%20L340%2C126.1%20L342%2C124.0%20L344%2C124.0%20L346%2C124.0%20L348%2C124.0%20L350%2C124.0%20L352%2C124.0%20L354%2C123.9%20L356%2C123.8%20L358%2C123.4%20L360%2C122.3%20L362%2C120.2%20L364%2C116.6%20L366%2C111.8%20L368%2C106.7%20L370%2C103.0%20L372%2C102.1%20L374%2C104.5%20L376%2C109.1%20L378%2C114.2%20L380%2C118.5%20L382%2C121.4%20L384%2C122.9%20L386%2C123.6%20L388%2C123.9%20L390%2C124.0%20L392%2C124.0%20L394%2C124.0%20L396%2C124.0%20L398%2C124.0%20L400%2C124.0%20L402%2C124.0%20L404%2C124.0%20L406%2C124.0%20L408%2C124.0%20L410%2C124.0%20L412%2C124.0%20L414%2C124.0%20L416%2C124.0%20L418%2C124.0%20L420%2C124.0%20L422%2C124.0%20L424%2C124.0%20L426%2C124.0%20L428%2C124.0%20L430%2C124.0%20L432%2C124.0%20L434%2C124.0%20L436%2C124.0%20L438%2C124.0%20L440%2C124.0%20L442%2C124.0%20L444%2C124.0%20L446%2C124.0%20L448%2C123.9%20L450%2C123.6%20L452%2C122.2%20L454%2C118.7%20L456%2C114.2%20L458%2C112.0%20L460%2C114.5%20L462%2C119.1%20L464%2C122.3%20L466%2C123.6%20L468%2C123.9%20L470%2C124.0%20L472%2C124.0%20L474%2C127.9%20L476%2C113.6%20L478%2C24.3%20L480%2C108.2%20L482%2C150.4%20L484%2C126.1%20L486%2C124.0%20L488%2C124.0%20L490%2C124.0%20L492%2C124.0%20L494%2C124.0%20L496%2C124.0%20L498%2C123.9%20L500%2C123.8%20L502%2C123.4%20L504%2C122.3%20L506%2C120.2%20L508%2C116.6%20L510%2C111.8%20L512%2C106.7%20L514%2C103.0%20L516%2C102.1%20L518%2C104.5%20L520%2C109.1%20L522%2C114.2%20L524%2C118.5%20L526%2C121.4%20L528%2C122.9%20L530%2C123.6%20L532%2C123.9%20L534%2C124.0%20L536%2C124.0%20L538%2C124.0%20L540%2C124.0%20L542%2C124.0%20L544%2C124.0%20L546%2C124.0%20L548%2C124.0%20L550%2C124.0%20L552%2C124.0%20L554%2C124.0%20L556%2C124.0%20L558%2C124.0%20L560%2C124.0%20L562%2C124.0%20L564%2C124.0%20L566%2C124.0%20L568%2C124.0%20L570%2C124.0%20L572%2C124.0%20L574%2C124.0%20L576%2C124.0%20L578%2C124.0%20L580%2C124.0%20L582%2C124.0%20L584%2C124.0%20L586%2C124.0%20L588%2C124.0%20L590%2C124.0%20L592%2C123.9%20L594%2C123.6%20L596%2C122.2%20L598%2C118.7%20L600%2C114.2%20L602%2C112.0%20L604%2C114.5%20L606%2C119.1%20L608%2C122.3%20L610%2C123.6%20L612%2C123.9%20L614%2C124.0%20L616%2C124.0%20L618%2C127.9%20L620%2C113.6%20L622%2C24.3%20L624%2C108.2%20L626%2C150.4%20L628%2C126.1%20L630%2C124.0%20L632%2C124.0%20L634%2C124.0%20L636%2C124.0%20L638%2C124.0%20L640%2C124.0%20L642%2C123.9%20L644%2C123.8%20L646%2C123.4%20L648%2C122.3%20L650%2C120.2%20L652%2C116.6%20L654%2C111.8%20L656%2C106.7%20L658%2C103.0%20L660%2C102.1%20L662%2C104.5%20L664%2C109.1%20L666%2C114.2%20L668%2C118.5%20L670%2C121.4%20L672%2C122.9%20L674%2C123.6%20L676%2C123.9%20L678%2C124.0%20L680%2C124.0%20L682%2C124.0%20L684%2C124.0%20L686%2C124.0%20L688%2C124.0%20L690%2C124.0%20L692%2C124.0%20L694%2C124.0%20L696%2C124.0%20L698%2C124.0%20L700%2C124.0%20L702%2C124.0%20L704%2C124.0%20L706%2C124.0%20L708%2C124.0%20L710%2C124.0%20L712%2C124.0%20L714%2C124.0%20L716%2C124.0%20L718%2C124.0%20L720%2C124.0%20L722%2C124.0%20L724%2C124.0%20L726%2C124.0%20L728%2C124.0%20L730%2C124.0%20L732%2C124.0%20L734%2C124.0%20L736%2C123.9%20L738%2C123.6%20L740%2C122.2%20L742%2C118.7%20L744%2C114.2%20L746%2C112.0%20L748%2C114.5%20L750%2C119.1%20L752%2C122.3%20L754%2C123.6%20L756%2C123.9%20L758%2C124.0%20L760%2C124.0%20L762%2C127.9%20L764%2C113.6%20L766%2C24.3%20L768%2C108.2%20L770%2C150.4%20L772%2C126.1%20L774%2C124.0%20L776%2C124.0%20L778%2C124.0%20L780%2C124.0%20L782%2C124.0%20L784%2C124.0%20L786%2C123.9%20L788%2C123.8%20L790%2C123.4%20L792%2C122.3%20L794%2C120.2%20L796%2C116.6%20L798%2C111.8%20L800%2C106.7%20L802%2C103.0%20L804%2C102.1%20L806%2C104.5%20L808%2C109.1%20L810%2C114.2%20L812%2C118.5%20L814%2C121.4%20L816%2C122.9%20L818%2C123.6%20L820%2C123.9%20L822%2C124.0%20L824%2C124.0%20L826%2C124.0%20L828%2C124.0%20L830%2C124.0%20L832%2C124.0%20L834%2C124.0%20L836%2C124.0%20L838%2C124.0%20L840%2C124.0%20L842%2C124.0%20L844%2C124.0%20L846%2C124.0%20L848%2C124.0%20L850%2C124.0%20L852%2C124.0%20L854%2C124.0%20L856%2C124.0%20L858%2C124.0%20L860%2C124.0%20L862%2C124.0%20L864%2C124.0%20L866%2C124.0%20L868%2C124.0%20L870%2C124.0%20L872%2C124.0%20L874%2C124.0%20L876%2C124.0%20L878%2C124.0%20L880%2C123.9%20L882%2C123.6%20L884%2C122.2%20L886%2C118.7%20L888%2C114.2%20L890%2C112.0%20L892%2C114.5%20L894%2C119.1%20L896%2C122.3%20L898%2C123.6%20L900%2C123.9%20L902%2C124.0%20L904%2C124.0%20L906%2C127.9%20L908%2C113.6%20L910%2C24.3%20L912%2C108.2%20L914%2C150.4%20L916%2C126.1%20L918%2C124.0%20L920%2C124.0%20L922%2C124.0%20L924%2C124.0%20L926%2C124.0%20L928%2C124.0%20L930%2C123.9%20L932%2C123.8%20L934%2C123.4%20L936%2C122.3%20L938%2C120.2%20L940%2C116.6%20L942%2C111.8%20L944%2C106.7%20L946%2C103.0%20L948%2C102.1%20L950%2C104.5%20L952%2C109.1%20L954%2C114.2%20L956%2C118.5%20L958%2C121.4%20L960%2C122.9%20L962%2C123.6%20L964%2C123.9%20L966%2C124.0%20L968%2C124.0%20L970%2C124.0%20L972%2C124.0%20L974%2C124.0%20L976%2C124.0%20L978%2C124.0%20L980%2C124.0%20L982%2C124.0%20L984%2C124.0%20L986%2C124.0%20L988%2C124.0%20L990%2C124.0%20L992%2C124.0%20L994%2C124.0%20L996%2C124.0%20L998%2C124.0%20L1000%2C124.0%20L1002%2C124.0%20L1004%2C124.0%20L1006%2C124.0%20L1008%2C124.0%20L1010%2C124.0%20L1012%2C124.0%20L1014%2C124.0%20L1016%2C124.0%20L1018%2C124.0%20L1020%2C124.0%20L1022%2C124.0%20L1024%2C123.9%20L1026%2C123.6%20L1028%2C122.2%20L1030%2C118.7%20L1032%2C114.2%20L1034%2C112.0%20L1036%2C114.5%20L1038%2C119.1%20L1040%2C122.3%20L1042%2C123.6%20L1044%2C123.9%20L1046%2C124.0%20L1048%2C124.0%20L1050%2C127.9%20L1052%2C113.6%20L1054%2C24.3%20L1056%2C108.2%20L1058%2C150.4%20L1060%2C126.1%20L1062%2C124.0%20L1064%2C124.0%20L1066%2C124.0%20L1068%2C124.0%20L1070%2C124.0%20L1072%2C124.0%20L1074%2C123.9%20L1076%2C123.8%20L1078%2C123.4%20L1080%2C122.3%20L1082%2C120.2%20L1084%2C116.6%20L1086%2C111.8%20L1088%2C106.7%20L1090%2C103.0%20L1092%2C102.1%20L1094%2C104.5%20L1096%2C109.1%20L1098%2C114.2%20L1100%2C118.5%20L1102%2C121.4%20L1104%2C122.9%20L1106%2C123.6%20L1108%2C123.9%20L1110%2C124.0%20L1112%2C124.0%20L1114%2C124.0%20L1116%2C124.0%20L1118%2C124.0%20L1120%2C124.0%20L1122%2C124.0%20L1124%2C124.0%20L1126%2C124.0%20L1128%2C124.0%20L1130%2C124.0%20L1132%2C124.0%20L1134%2C124.0%20L1136%2C124.0%20L1138%2C124.0%20L1140%2C124.0%20L1142%2C124.0%20L1144%2C124.0%20L1146%2C124.0%20L1148%2C124.0%20L1150%2C124.0%20L1152%2C124.0%20L1154%2C124.0%20L1156%2C124.0%20L1158%2C124.0%20L1160%2C124.0%20L1162%2C124.0%20L1164%2C124.0%20L1166%2C124.0%20L1168%2C123.9%20L1170%2C123.6%20L1172%2C122.2%20L1174%2C118.7%20L1176%2C114.2%20L1178%2C112.0%20L1180%2C114.5%20L1182%2C119.1%20L1184%2C122.3%20L1186%2C123.6%20L1188%2C123.9%20L1190%2C124.0%20L1192%2C124.0%20L1194%2C127.9%20L1196%2C113.6%20L1198%2C24.3%20L1200%2C108.2%20L1202%2C150.4%20L1204%2C126.1%20L1206%2C124.0%20L1208%2C124.0%20L1210%2C124.0%20L1212%2C124.0%20L1214%2C124.0%20L1216%2C124.0%20L1218%2C123.9%20L1220%2C123.8%20L1222%2C123.4%20L1224%2C122.3%20L1226%2C120.2%20L1228%2C116.6%20L1230%2C111.8%20L1232%2C106.7%20L1234%2C103.0%20L1236%2C102.1%20L1238%2C104.5%20L1240%2C109.1%20L1242%2C114.2%20L1244%2C118.5%20L1246%2C121.4%20L1248%2C122.9%20L1250%2C123.6%20L1252%2C123.9%20L1254%2C124.0%20L1256%2C124.0%20L1258%2C124.0%20L1260%2C124.0%20L1262%2C124.0%20L1264%2C124.0%20L1266%2C124.0%20L1268%2C124.0%20L1270%2C124.0%20L1272%2C124.0%20L1274%2C124.0%20L1276%2C124.0%20L1278%2C124.0%20L1280%2C124.0%20L1282%2C124.0%20L1284%2C124.0%20L1286%2C124.0%20L1288%2C124.0%20L1290%2C124.0%20L1292%2C124.0%20L1294%2C124.0%20L1296%2C124.0%20L1298%2C124.0%20L1300%2C124.0%20L1302%2C124.0%20L1304%2C124.0%20L1306%2C124.0%20L1308%2C124.0%20L1310%2C124.0%20L1312%2C123.9%20L1314%2C123.6%20L1316%2C122.2%20L1318%2C118.7%20L1320%2C114.2%20L1322%2C112.0%20L1324%2C114.5%20L1326%2C119.1%20L1328%2C122.3%20L1330%2C123.6%20L1332%2C123.9%20L1334%2C124.0%20L1336%2C124.0%20L1338%2C127.9%20L1340%2C113.6%20L1342%2C24.3%20L1344%2C108.2%20L1346%2C150.4%20L1348%2C126.1%20L1350%2C124.0%20L1352%2C124.0%20L1354%2C124.0%20L1356%2C124.0%20L1358%2C124.0%20L1360%2C124.0%20L1362%2C123.9%20L1364%2C123.8%20L1366%2C123.4%20L1368%2C122.3%20L1370%2C120.2%20L1372%2C116.6%20L1374%2C111.8%20L1376%2C106.7%20L1378%2C103.0%20L1380%2C102.1%20L1382%2C104.5%20L1384%2C109.1%20L1386%2C114.2%20L1388%2C118.5%20L1390%2C121.4%20L1392%2C122.9%20L1394%2C123.6%20L1396%2C123.9%20L1398%2C124.0%20L1400%2C124.0%20L1402%2C124.0%20L1404%2C124.0%20L1406%2C124.0%20L1408%2C124.0%20L1410%2C124.0%20L1412%2C124.0%20L1414%2C124.0%20L1416%2C124.0%20L1418%2C124.0%20L1420%2C124.0%20L1422%2C124.0%20L1424%2C124.0%20L1426%2C124.0%20L1428%2C124.0%20L1430%2C124.0%20L1432%2C124.0%20L1434%2C124.0%20L1436%2C124.0%20L1438%2C124.0%20L1440%2C124.0%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E&quot;)"></div>
- <h2>Lass deinen Polar H10 arbeiten.</h2>
- <p>Lade Strap ECG und nimm in einer Minute dein erstes EKG auf.</p>
- <a class="badge light" href="https://apps.apple.com/app/id6844104440" rel="noopener"><img src="../assets/badges/de.svg" alt="Laden im App Store" width="162" height="54"></a>
-</section>
+<section class="rhead navy"><div class="wrap">
+ <a class="back" href="index.html"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.887 2.687q-.11 .016-.192 .059-.078 .039-2.488 2.441-2.406 2.399-2.453 2.477-.129 .207-.082 .465 .031 .109 .078 .199 .051 .086 2.465 2.488l1.922 1.918q.429 .418 .59 .532 .097 .062 .226 .062h.047q.273 0 .481-.207 .128-.129 .167-.32 .04-.192-.023-.367-.031-.098-.297-.368-.265-.273-1.558-1.57-1.809-1.808-1.809-1.824 0-.016 3.918-.016h3.441q.512 0 .606-.039 .097-.043 .191-.137 .098-.097 .153-.214 .058-.121 .058-.266 0-.145-.047-.273-.113-.223-.336-.336l-.097-.047h-3.938q-3.949 0-3.949-.016 0-.016 1.809-1.824 1.293-1.297 1.558-1.567 .266-.273 .297-.371 .078-.238-.004-.461-.078-.226-.277-.343-.199-.121-.457-.075z" fill="currentColor" /></svg>Zurück zu Strap ECG</a>
+ <div class="ttl"><p class="eyebrow">Validierungsbericht · Version 1.2</p><h1>So wurde die Rhythmusprüfung von Strap ECG getestet</h1><p class="sub">Erkennung von Vorhofflimmern und Extrasystolen, gemessen an öffentlichen, von Kardiologen annotierten Holter-Aufzeichnungen.</p></div>
+ <div class="rmeta"><dl><div><dt>Veröffentlicht</dt><dd>18. Dezember 2026</dd></div><div><dt>Daten</dt><dd>6 PhysioNet-Datenbanken</dd></div></dl><a class="btn white" href="../validation/strap-ecg-validation-report-de.pdf"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.824 1.359q-.289 .098-.433 .352l-.047 .098v6.574l-1.137-1.137q-.719-.719-.953-.934-.231-.214-.293-.25-.227-.093-.457-.027-.231 .063-.375 .246-.145 .184-.129 .422v.031q.016 .129 .078 .227 .082 .129 .418 .48l1.375 1.375q1.746 1.743 1.824 1.793 .067 .032 .121 .039 .055 .008 .184 .008 .129 0 .184-.008 .054-.007 .121-.039 .078-.05 1.824-1.793 1.184-1.183 1.469-1.488 .289-.305 .34-.383 .109-.258 .011-.511-.093-.258-.367-.387-.094-.031-.254-.031h-.031q-.145 0-.227 .031-.109 .066-.351 .289-.176 .176-.797 .801l-1.266 1.246v-6.574l-.047-.098q-.113-.207-.32-.305-.098-.047-.258-.054-.16-.008-.207 .007zM1.824 9.359q-.289 .098-.433 .352l-.047 .098 .015 2.976q0 .27 .032 .352 .16 .558 .535 .937 .379 .375 .937 .535 .098 .032 .817 .032l4.32 .015 4.32-.015q.719 0 .817-.032 .558-.16 .933-.535 .379-.379 .539-.937 .032-.082 .032-.352l.015-2.976-.047-.098q-.113-.191-.32-.305-.066-.031-.113-.047-.047-.015-.176-.015-.129 0-.176 .015-.047 .016-.113 .047-.207 .114-.32 .305l-.047 .098-.016 3.007-.047 .114q-.16 .316-.496 .383-.113 .031-4.785 .031-4.672 0-4.785-.031-.336-.067-.496-.383l-.047-.114-.016-3.007-.047-.098q-.113-.207-.32-.305-.098-.047-.258-.054-.16-.008-.207 .007z" fill="currentColor" /></svg>Bericht als PDF herunterladen</a></div>
+ <ul class="figs"><li><b>97,9 %</b><span>von 125.946 Dreißig-Sekunden-Abschnitten mit Vorhofflimmern erkannt</span></li><li><b>110 / 113</b><span>Aufzeichnungen mit Vorhofflimmern erhielten ein oranges oder rotes Ergebnis</span></li><li><b>0</b><span>Fehlalarme in 437 Stunden gesunder Herzen von 18 Personen</span></li><li><b>2,5 %</b><span>von 164.055 Abschnitten ohne Vorhofflimmern fälschlich markiert</span></li></ul>
+</div></section>
+<div class="rbody"><div class="wrap">
+ <aside class="toc"><h2>Inhalt</h2><nav aria-label="Inhalt"><a href="#abstract">Zusammenfassung</a><a href="#background">1 Hintergrund</a><a href="#algorithm">2 Untersuchter Algorithmus</a><a href="#data">3 Daten und Methoden</a><a href="#results">4 Ergebnisse</a><a href="#premature-beats">5 Extrasystolen</a><a href="#limitations">6 Limitationen</a><a href="#conclusion">7 Schlussfolgerung</a><a href="#regulatory">Regulatorischer Status</a><a href="#references">Daten und Literatur</a></nav>
+  <div class="pdfbox"><b>Lieber auf Papier?</b><span>Das PDF enthält den vollständigen Bericht mit denselben Tabellen und Quellen.</span><a href="../validation/strap-ecg-validation-report-de.pdf">PDF herunterladen (v1.2)</a></div></aside>
+ <article class="report"><p class="trnote">Dies ist eine Übersetzung; verbindlich ist die englische Fassung. <a href="../validation.html" hreflang="en" lang="en">English</a></p><section id="abstract"><h2>Zusammenfassung</h2><p>Strap ECG ist eine iPhone-App, die ein Einkanal-EKG von einem Polar-H10-Brustgurt aufzeichnet und den Rhythmus auf dem Gerät analysiert. Dieser Bericht prüft ihre Erkennung von Vorhofflimmern an 173 öffentlichen, von Kardiologen annotierten Holter-Aufzeichnungen von 172 Personen – 2.656 Stunden, davon 1.127 mit Vorhofflimmern.</p><p>Auf 30-Sekunden-Abschnitten erreichte das kombinierte Ergebnis der App eine Sensitivität von 97,9 % bei einer Falsch-Positiv-Rate von 2,5 %. 110 von 113 Aufzeichnungen mit Vorhofflimmern erhielten ein oranges oder rotes Ergebnis, und 437 Stunden normaler Sinusrhythmus von 18 Personen ergaben keinen Fehlalarm.</p><p>Ein zweiter Teil prüft Extrasystolen an 197 Aufzeichnungen, in denen Kardiologen jeden Schlag gekennzeichnet haben. Die App fand 47,0 % der isolierten Extrasystolen, 98,4 % ihrer Befunde waren echte Extrasystolen, und ein als ventrikulär gemeldeter Schlag war in 97,3 % der Fälle ventrikulär.</p></section><section id="background"><h2><span class="n">1</span>Hintergrund</h2><p>Strap ECG zeigt seine Bewertung als Information für Sie und Ihren Arzt, nicht als Diagnose. Um sagen zu können, wie weit man dieser Information trauen kann, lief derselbe Code wie in der App über Aufzeichnungen, in denen Kardiologen bereits jeden Rhythmus markiert hatten.</p><p>Vorhofflimmern ist die häufigste anhaltende Herzrhythmusstörung. Es kommt und geht oft ohne Beschwerden, sodass ein kurzes EKG in der Praxis es verpassen kann. Ein Brustgurt wie der Polar H10 zeichnet über Stunden oder eine ganze Nacht ein durchgehendes Einkanal-EKG auf.</p></section><section id="algorithm"><h2><span class="n">2</span>Untersuchter Algorithmus</h2><p>Zwei unabhängige Verfahren lesen jede Aufzeichnung: ein Detektor, der mit den RR-Intervallen arbeitet, und ein KI-Ensemble, das die Kurve liest. Ein Abschnitt gilt als bestätigt unregelmäßig, wenn beide mindestens 30 Sekunden lang übereinstimmen. Das Ergebnis wird in einer von vier Farben angezeigt.</p><ul class="levels"><li data-s="regular"><span class="dot"></span><b>Grün</b><span>Keiner der folgenden Befunde.</span></li><li data-s="early"><span class="dot"></span><b>Gelb</b><span>Kurze oder unbestätigte Unregelmäßigkeiten, häufige frühe Schläge (mehr als 1 % der Schläge) oder ein sich wiederholendes Muster.</span></li><li data-s="irregular"><span class="dot"></span><b>Orange</b><span>Bestätigter unregelmäßiger Rhythmus von insgesamt mindestens 60 s (oder der Hälfte einer kurzen Aufzeichnung) oder eine Pause von mehr als 2 s und dem 1,7-Fachen des lokalen Medians bei sauberem Signal.</span></li><li data-s="sustained"><span class="dot"></span><b>Rot</b><span>Bestätigter unregelmäßiger Rhythmus von insgesamt mindestens 10 Minuten oder 5 Minuten am Stück oder eine Pause von 3 Sekunden oder mehr.</span></li></ul><p>Im Einzelnen:</p><ul class="blist"><li><strong>Schlagerkennung und RR-Intervall-Analyse.</strong> Im 130-Hz-Signal werden R-Zacken erkannt; 30-Sekunden-Fenster von RR-Intervallen werden hinsichtlich ihrer Unregelmäßigkeit bewertet (Maße der sukzessiven Differenzen und der Streuung). Die Schwellenwerte wurden mittels aufzeichnungsweiser Kreuzvalidierung an der MIT-BIH AF Database festgelegt. Segmente mit schlechter Signalqualität werden ausgeschlossen.</li><li><strong>Neuronale Netze.</strong> Ein Ensemble aus vier publizierten Faltungs- und Attention-Netzen (ECG-DualNet, MIT-Lizenz), das ausschließlich mit den Einkanaldaten der PhysioNet/CinC Challenge 2017 trainiert wurde, klassifiziert jedes 30-Sekunden-Fenster als normal, anderer Rhythmus, VHF oder Rauschen. Die Modelle laufen in Core ML mit 8-Bit-Gewichten; die Übereinstimmung mit den Modellen in voller Genauigkeit beträgt 99,5–100 %. Keine der Testdatenbanken wurde für das Training verwendet.</li><li><strong>Extrasystolen, ihr Typ und Muster</strong> (Abschnitt 5). Regeln melden einen Schlag, dessen Intervall mindestens 15 % kürzer ist als das vorherige und auf den eine längere Pause folgt. Zusätzlich klassifiziert eine KI auf dem Gerät (ein kleines Faltungsnetz und Gradient-Boosted Trees, gemittelt) jeden Schlag als normal, supraventrikulär, ventrikulär oder kein Schlag (eine T-Welle oder Rauschen, vom Detektor als Schlag gezählt); Schläge, die mit einer Wahrscheinlichkeit von über 99 % vorzeitig sind, werden ergänzt, und jede Extrasystole wird als ventrikulär oder wahrscheinlich atrial gekennzeichnet. Ist jeder zweite Schlag vorzeitig und wiederholt sich dies mindestens viermal, wird ein Bigeminus gemeldet, bei jedem dritten Schlag und mindestens drei Wiederholungen ein Trigeminus. Häufige Extrasystolen (mehr als 1 % der Schläge) oder ein sich wiederholendes Muster führen zu einem gelben Ergebnis.</li><li><strong>Kombination (Ergebnis der App).</strong> Ein Zeitraum gilt als <em>bestätigter</em> unregelmäßiger Rhythmus, wenn RR-Detektor und KI über mindestens 30 Sekunden übereinstimmen. Die Aufzeichnung wird <em>orange</em> angezeigt, wenn bestätigter unregelmäßiger Rhythmus insgesamt mindestens 60 Sekunden (bzw. die Hälfte einer kurzen Aufzeichnung) andauert oder eine Pause auftritt (ein Intervall länger als 2 s und als das 1,7-Fache des lokalen Medians, bei sauberem Signal); <em>rot</em>, wenn bestätigter unregelmäßiger Rhythmus insgesamt mindestens 10 Minuten oder 5 Minuten am Stück andauert oder eine Pause 3 Sekunden erreicht; <em>gelb</em> bei kurzen oder unbestätigten Unregelmäßigkeiten oder häufigen Extraschlägen; andernfalls <em>grün</em>.</li></ul></section><section id="data"><h2><span class="n">3</span>Daten und Methoden</h2><p>Alle Aufzeichnungen stammen aus vier PhysioNet-Datenbanken, die jeder herunterladen kann.</p><div class="tbl"><p class="tcap">Tabelle 1 · Verwendete Datenbanken</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Datenbank (PhysioNet)</th><th scope="col">Aufzeichnungen</th><th scope="col">Stunden</th><th scope="col">Stunden VHF</th><th scope="col">Population</th></tr></thead><tbody><tr><td>MIT-BIH Atrial Fibrillation</td><td>23</td><td>234</td><td>93</td><td>Patienten mit paroxysmalem VHF</td></tr><tr><td>Long-Term AF</td><td>84</td><td>1.961</td><td>1.031</td><td>Patienten mit paroxysmalem oder anhaltendem VHF</td></tr><tr><td>MIT-BIH Arrhythmia</td><td>48</td><td>24</td><td>2</td><td>Gemischte Arrhythmien (47 Personen)</td></tr><tr><td>MIT-BIH Normal Sinus Rhythm</td><td>18</td><td>437</td><td>0</td><td>Gesunde Erwachsene</td></tr><tr class=sum><td>Gesamt</td><td>173</td><td>2.656</td><td>1.127</td><td>172 Personen</td></tr></tbody></table></div></div><ul class="blist"><li><strong>Signal.</strong> Der erste Kanal jeder Holter-Aufzeichnung wurde passend zum Polar H10 auf 130 Hz neu abgetastet (Polyphasenfilter) und mit demselben Swift-Code und denselben Core-ML-Modellen wie in der App verarbeitet (Kommandozeilen-Build der Analyse der App).</li><li><strong>Referenz.</strong> Rhythmusannotationen durch Kardiologen. Ein 30-Sekunden-Segment gilt als VHF, wenn mehr als 15 s davon als VHF annotiert sind. Ausgeschlossen wurden Segmente mit mehr als 10 s von der App markiertem Rauschen sowie Segmente, in denen Vorhofflattern überwiegt (oft regelmäßig und nicht Ziel der Methode).</li><li><strong>Segmentmetriken.</strong> Sensitivität = markierte VHF-Segmente / alle VHF-Segmente; Falsch-positiv-Rate = markierte Segmente ohne VHF / alle Segmente ohne VHF. Ein Segment gilt als markiert, wenn mehr als 15 s davon in einem von der Methode gemeldeten Zeitraum liegen.</li><li><strong>Aufzeichnungsmetriken.</strong> Eine Aufzeichnung mit mindestens einer Minute VHF gilt als erkannt, wenn das Ergebnis der App orange oder rot ist.</li><li><strong>Statistik.</strong> 95-%-Wilson-Score-Intervalle. Segmente derselben Aufzeichnung sind nicht unabhängig, daher sind die Intervalle auf Segmentebene optimistisch; zusätzlich werden Intervalle auf Aufzeichnungsebene angegeben.</li></ul></section><section id="results"><h2><span class="n">4</span>Ergebnisse</h2><h3><span class="n">4.1</span>Segmentebene</h3><div class="tbl"><p class="tcap">Tabelle 2 · 30-Sekunden-Abschnitte, 95-%-Konfidenzintervalle in Klammern</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Methode</th><th scope="col">Sensitivität (125.946 VHF-Segmente)</th><th scope="col">Falsch-positiv-Rate (164.055 Segmente ohne VHF)</th></tr></thead><tbody><tr><td>RR-Intervall-Detektor allein</td><td>97,6 % (97,5–97,6)<span class="bar"><i style="width:97.6%"></i></span></td><td>6,5 % (6,4–6,6)<span class="bar fp"><i style="width:65.0%"></i></span></td></tr><tr><td>KI-Ensemble allein</td><td>91,7 % (91,6–91,9)<span class="bar"><i style="width:91.7%"></i></span></td><td>1,7 % (1,7–1,8)<span class="bar fp"><i style="width:17.0%"></i></span></td></tr><tr class=sum><td>Ergebnis der App (Übereinstimmung beider)</td><td>97,9 % (97,8–98,0)<span class="bar"><i style="width:97.9%"></i></span></td><td>2,5 % (2,5–2,6)<span class="bar fp"><i style="width:25.0%"></i></span></td></tr></tbody></table></div></div><p class="tnote">Balken: Sensitivität auf einer Skala von 0–100 %, Falsch-Positiv-Rate auf einer Skala von 0–10 %.</p><p>Die geforderte Übereinstimmung beider Methoden erhält die Sensitivität des RR-Detektors und senkt seine falsch-positiven Befunde um mehr als die Hälfte.</p><h3><span class="n">4.2</span>Nach Datenbank</h3><div class="tbl"><p class="tcap">Tabelle 3 · Ergebnis der App nach Datenbank</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Datenbank</th><th scope="col">Sensitivität</th><th scope="col">Falsch-positiv-Rate</th><th scope="col">Erkannte VHF-Aufzeichnungen</th><th scope="col">Aufzeichnungen ohne VHF mit Orange/Rot</th></tr></thead><tbody><tr><td>MIT-BIH AF</td><td>97,9 % (97,6–98,2)</td><td>1,0 % (0,9–1,2)</td><td>22 / 23</td><td>–</td></tr><tr><td>Long-Term AF</td><td>97,9 % (97,8–98,0)</td><td>4,0 % (3,9–4,1)</td><td>80 / 82</td><td>0 / 1</td></tr><tr><td>MIT-BIH Arrhythmia</td><td>100 % (98,3–100)</td><td>2,3 % (1,8–3,0)</td><td>8 / 8</td><td>2 / 40</td></tr><tr><td>Normal Sinus Rhythm</td><td>–</td><td>0,0 % (0,0–0,008)</td><td>–</td><td>0 / 18</td></tr><tr class=sum><td>Gesamt</td><td>97,9 % (97,8–98,0)</td><td>2,5 % (2,5–2,6)</td><td>110 / 113 (97,3 %, 92,5–99,1)</td><td>2 / 59 (3,4 %, 0,9–11,5)</td></tr></tbody></table></div></div><h3><span class="n">4.3</span>Nicht erkannte Aufzeichnungen und Fehlalarme</h3><p>Drei Aufzeichnungen mit Vorhofflimmern erreichten weder Orange noch Rot. Jede enthielt nur 1,4 bis 1,6 Minuten Vorhofflimmern und wurde gelb angezeigt. Zwei von 40 Aufzeichnungen ohne Vorhofflimmern in MIT-BIH Arrhythmia erhielten ein oranges oder rotes Ergebnis; Fehlalarme häufen sich bei Patienten mit anderen Rhythmusstörungen. In 437 Stunden normalem Sinusrhythmus gab es keinen.</p><ul class="blist"><li><strong>Nicht erkannt:</strong> MIT-BIH AF 05091 (1,4 min VHF in 10 h), Long-Term AF 08 (1,6 min) und 37 (1,5 min). Alle drei wurden gelb (kurze Unregelmäßigkeiten) und nicht grün angezeigt.</li><li><strong>Fehlalarme</strong> traten überwiegend bei Personen mit bekannten Arrhythmien auf: In der Long-Term AF Database wurden 3,7 % der Segmente ohne VHF, die mehr als 2 Minuten von einer VHF-Episode entfernt lagen, markiert (häufige Extrasystolen, Sinusbradykardie und andere Rhythmen bei VHF-Patienten). Nahe Beginn oder Ende einer VHF-Episode ist die Rate höher, weil Annotationsgrenzen und 30-Sekunden-Fenster nicht exakt übereinstimmen.</li><li>In der MIT-BIH Arrhythmia Database wurden zwei Aufzeichnungen ohne VHF orange angezeigt: 207 (mehrere ventrikuläre und supraventrikuläre Arrhythmien) und 232 (Sinusbradykardie mit langen Pausen). In beiden Fällen wäre eine ärztliche Beurteilung angebracht.</li><li>Bei gesunden Personen (Normal Sinus Rhythm Database, 437 h) erzeugten weder die KI noch das kombinierte Ergebnis einen einzigen Fehlalarm. Der RR-Detektor allein markierte 2,7 % dieser Segmente; deshalb verlangt die App vor einer orangefarbenen Anzeige die Übereinstimmung mit der KI.</li><li><strong>Erneute Prüfung mit Strap ECG 1.10.</strong> Version 1.10 ergänzt eine Suche nach Schlägen, die der Detektor direkt nach einer Rauschspitze übersehen hat. Alle vier Datenbanken wurden erneut verarbeitet: Das Ergebnis der App war identisch (Sensitivität 97,9 %, Falsch-positiv-Rate 2,5 %, 110 von 113 VHF-Aufzeichnungen, kein Fehlalarm in 437 Stunden normalen Sinusrhythmus).</li></ul></section><section id="premature-beats"><h2><span class="n">5</span>Extrasystolen, ihr Typ, Bigeminus und Trigeminus</h2><p>Ab Version 1.10 kombiniert die App ihre Regeln mit KI, um Extrasystolen zu finden und ventrikuläre von atrialen zu unterscheiden. Dieser Teil wurde an 98,6 Stunden Aufzeichnungen getestet, in denen Kardiologen jeden Schlag gekennzeichnet haben.</p><h3><span class="n">5.1</span>Daten und Methoden</h3><div class="tbl"><p class="tcap">Tabelle 4 · Daten zu Extrasystolen</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Datenbank (PhysioNet)</th><th scope="col">Aufzeichnungen</th><th scope="col">Stunden</th><th scope="col">Extrasystolen (isolierte)</th><th scope="col">Normale Schläge</th></tr></thead><tbody><tr><td>MIT-BIH Arrhythmia (ohne 4 Aufzeichnungen mit Herzschrittmacher)</td><td>44</td><td>22,1</td><td>8.642 (5.498)</td><td>90.125</td></tr><tr><td>MIT-BIH Supraventricular Arrhythmia</td><td>78</td><td>39,0</td><td>22.164 (16.735)</td><td>162.339</td></tr><tr><td>St Petersburg INCART 12-lead Arrhythmia (Ableitung II)</td><td>75</td><td>37,5</td><td>22.161 (19.367)</td><td>153.676</td></tr><tr class=sum><td>Gesamt</td><td>197</td><td>98,6</td><td>52.967 (41.600)</td><td>406.140</td></tr></tbody></table></div></div><ul class="blist"><li><strong>Referenz.</strong> Annotation jedes einzelnen Schlags durch Kardiologen. Extrasystolen sind ventrikuläre oder supraventrikuläre Extrasystolen außerhalb von Vorhofflimmern, Vorhofflattern und Tachykardie; <em>isolierte</em> haben einen normalen Schlag auf beiden Seiten. Ein Befund gilt als Treffer, wenn er höchstens 0,3 s von einem annotierten Schlag entfernt liegt.</li><li><strong>Training und Test der KI.</strong> Die KI sieht jeden Schlag so wie die App: das gefilterte Signal und die vom eigenen Code der App erkannten Schläge, ein 1,4-Sekunden-Fenster um den Schlag sowie die umgebenden Intervalle. Sie wurde an 466.097 Schlägen trainiert, darunter 9.004 Detektionen ohne Annotation durch Kardiologen (als Schläge gezählte T-Wellen und Rauschen), damit sie lernt, diese zu verwerfen. Alle KI-Zahlen unten stammen aus Training an zwei Datenbanken und Test an der dritten, nie an denselben Patienten; die App wendet anschließend dieselben Sicherungen an wie im Einsatz (keine KI-Befunde neben verrauschten Schlägen oder in Zeiträumen mit unregelmäßigem Rhythmus).</li><li><strong>Bigeminus und Trigeminus.</strong> Referenzepisoden sind die Rhythmusannotationen für Bigeminus und Trigeminus, sofern vorhanden, sowie jede Folge in den Schlagannotationen, in der mindestens viermal hintereinander jeder zweite Schlag oder mindestens dreimal hintereinander jeder dritte Schlag vorzeitig ist. Eine Episode von mindestens 10 s gilt als erkannt, wenn die App für mindestens die Hälfte davon dasselbe Muster meldet; die Präzision ist der Anteil der gemeldeten Zeit, der innerhalb eines Bigeminus oder Trigeminus liegt (±2 s).</li><li><strong>Signal.</strong> Wie in Abschnitt 3: ein Kanal, auf 130 Hz neu abgetastet und mit dem Swift-Code der App verarbeitet.</li></ul><h3><span class="n">5.2</span>Isolierte Extrasystolen</h3><p>Etwa 47 % der isolierten Extrasystolen wurden gefunden, gegenüber 27,9 % mit dem früheren regelbasierten Verfahren, und 98,4 % der Befunde waren echte Extrasystolen.</p><div class="tbl"><p class="tcap">Tabelle 5 · Isolierte Extrasystolen</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Datenbank</th><th scope="col">Gefunden – 1.9 (Regeln)</th><th scope="col">Gefunden – 1.10 (Regeln + KI)</th><th scope="col">Ventrikulär / supraventrikulär (1.10)</th><th scope="col">Befunde, die echte Extrasystolen sind (1.10)</th><th scope="col">Falsche Befunde je 10.000 normale Schläge (1.9 → 1.10)</th></tr></thead><tbody><tr><td>MIT-BIH Arrhythmia</td><td>24,2 %</td><td>51,0 % (49,7–52,3)</td><td>53,2 % / 35,8 %</td><td>99,0 %</td><td>0,2 → 3,2</td></tr><tr><td>MIT-BIH Supraventricular</td><td>27,0 %</td><td>36,2 % (35,5–36,9)</td><td>41,6 % / 30,8 %</td><td>96,6 %</td><td>11,1 → 13,1</td></tr><tr><td>INCART</td><td>29,6 %</td><td>55,2 % (54,5–55,9)</td><td>55,3 % / 54,7 %</td><td>99,4 %</td><td>3,9 → 4,4</td></tr><tr class=sum><td>Gesamt</td><td>27,9 %</td><td>47,0 % (46,5–47,5)</td><td>51,2 % / 35,1 %</td><td>98,4 %</td><td>6,0 → 7,6</td></tr></tbody></table></div></div><p>Die KI ergänzt vor allem ventrikuläre Extrasystolen, die sie an ihrer Form erkennt; supraventrikuläre Schläge haben eine normale Form und werden überwiegend anhand ihres Timings gefunden. Schläge, die weniger als etwa 15 % zu früh kommen, lassen sich nicht von der normalen Schwankung der Herzfrequenz unterscheiden. Beim Test an der jeweils ausgelassenen Datenbank stufte die KI 0 % (MIT-BIH, INCART) bzw. 2,4 % (Supraventricular) der Detektionen, die keine echten Schläge waren, als vorzeitig ein. In der Supraventricular-Datenbank stammen viele falsche Befunde aus vier Aufzeichnungen mit Schlägen, die sich vom Timing her wie Extrasystolen verhalten, aber als normal annotiert sind.</p><h3><span class="n">5.3</span>Ventrikulär oder atrial</h3><div class="tbl"><p class="tcap">Tabelle 6 · Wie oft die Einstufung zutraf (Anzahl der Schläge in Klammern)</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Datenbank</th><th scope="col">Als ventrikulär gemeldet – korrekt</th><th scope="col">Als wahrscheinlich atrial gemeldet – korrekt</th><th scope="col">Insgesamt</th></tr></thead><tbody><tr><td>MIT-BIH Arrhythmia</td><td>99,0 % (2.670)</td><td>65,9 % (349)</td><td>95,2 %</td></tr><tr><td>MIT-BIH Supraventricular</td><td>89,8 % (3.837)</td><td>95,9 % (2.342)</td><td>92,1 %</td></tr><tr><td>INCART</td><td>99,9 % (9.249)</td><td>63,0 % (1.576)</td><td>94,5 %</td></tr><tr class=sum><td>Gesamt</td><td>97,3 % (15.756)</td><td>81,3 % (4.267)</td><td>93,9 %</td></tr></tbody></table></div></div><p>Unter den echten Extrasystolen, die die App gefunden hat. Nach ventrikulären Extrasystolen fragen Ärztinnen und Ärzte bei Herzstolpern am häufigsten; die App kennzeichnet sie zuverlässig. Eine supraventrikuläre Einstufung wird als „wahrscheinlich atrial“ angezeigt.</p><h3><span class="n">5.4</span>Bigeminus und Trigeminus</h3><div class="tbl"><p class="tcap">Tabelle 7 · Bigeminus und Trigeminus</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Datenbank</th><th scope="col">Gefundene Bigeminus-Episoden</th><th scope="col">Bigeminus: korrekter Anteil der gemeldeten Zeit</th><th scope="col">Gefundene Trigeminus-Episoden</th><th scope="col">Trigeminus: korrekter Anteil der gemeldeten Zeit</th></tr></thead><tbody><tr><td>MIT-BIH Arrhythmia</td><td>37 / 74 (50 %, 39–61)</td><td>89 %</td><td>23 / 51 (45 %, 32–59)</td><td>74 %</td></tr><tr><td>MIT-BIH Supraventricular</td><td>67 / 105 (64 %, 54–72)</td><td>95 %</td><td>86 / 118 (73 %, 64–80)</td><td>90 %</td></tr><tr><td>INCART</td><td>84 / 154 (55 %, 47–62)</td><td>93 %</td><td>209 / 226 (92 %, 88–95)</td><td>99 %</td></tr><tr class=sum><td>Gesamt</td><td>188 / 333 (56 %, 51–62)</td><td>93 %</td><td>318 / 395 (81 %, 76–84)</td><td>94 %</td></tr></tbody></table></div></div><p>Bei breiten ventrikulären Schlägen setzt die Schlagerkennung die Spitze oft an einen anderen Punkt des Komplexes, sodass das Kurz-lang-Timing verwischt wird, während die Form deutlich alterniert; der Musterdetektor akzeptiert daher auch eine Extrasystole, die an ihrer Form erkannt wird. Eine hohe T-Welle, die gelegentlich als Schlag gezählt wird, erzeugt einen regelmäßigen Kurz-lang-Rhythmus; die Forderung von mindestens 0,40 s zwischen einem Schlag und der Extrasystole beseitigt die meisten davon. Die niedrigere Trigeminus-Präzision in MIT-BIH geht fast vollständig auf Aufzeichnung 208 zurück (ventrikuläre Schläge und Fusionsschläge im Wechsel mit normalen Schlägen).</p><h3><span class="n">5.5</span>Alle Extrasystolen</h3><div class="tbl"><p class="tcap">Tabelle 8 · Alle Extrasystolen</p><div class="tablewrap"><table class="vtable"><thead><tr><th scope="col">Datenbank</th><th scope="col">Extrasystolen</th><th scope="col">1.9 (Regeln, inkl. Muster)</th><th scope="col">1.10 als frühe Schläge</th><th scope="col">1.10 als frühe Schläge oder im Muster</th></tr></thead><tbody><tr><td>MIT-BIH Arrhythmia</td><td>8.642</td><td>32,6 %</td><td>34,9 %</td><td>45,5 % (44,5–46,6)</td></tr><tr><td>MIT-BIH Supraventricular</td><td>22.164</td><td>32,4 %</td><td>27,9 %</td><td>36,7 % (36,1–37,3)</td></tr><tr><td>INCART</td><td>22.161</td><td>41,2 %</td><td>48,9 %</td><td>57,6 % (56,9–58,2)</td></tr><tr class=sum><td>Gesamt</td><td>52.967</td><td>36,1 %</td><td>37,8 %</td><td>46,9 % (46,4–47,3)</td></tr></tbody></table></div></div><p>Alle Extrasystolen – einzeln, paarweise oder in Mustern – außerhalb von Vorhofflimmern, Vorhofflattern und Tachykardie; eine Extrasystole gilt als gefunden, wenn die App sie als frühen Schlag oder als Teil einer Bigeminus- oder Trigeminus-Episode meldet.</p></section><section id="limitations"><h2><span class="n">6</span>Limitationen</h2><ul class="blist"><li><strong>Retrospektiv, nicht prospektiv.</strong> Die Referenzaufzeichnungen stammen von klinischen Holter-Elektroden, nicht von einem auf der Brust getragenen Polar H10. Elektrodenposition, Bewegungsartefakte und Hautkontakt unterscheiden sich im realen Einsatz.</li><li><strong>Resampling.</strong> Die Signale wurden auf 130 Hz neu abgetastet, um den Polar H10 nachzubilden; die gurteigene Filterung wird dadurch nicht reproduziert.</li><li><strong>Abstimmung der Schwellenwerte.</strong> Die RR-Schwellenwerte wurden mittels aufzeichnungsweiser Kreuzvalidierung an der MIT-BIH AF Database festgelegt, daher können die Ergebnisse auf dieser Datenbank leicht optimistisch sein. Die übrigen drei Datenbanken wurden für keinerlei Abstimmung verwendet.</li><li><strong>Alte Aufzeichnungen, begrenzte Diversität.</strong> Die Datenbanken wurden überwiegend in den 1980er- bis 2000er-Jahren in den USA aufgezeichnet; Alter, Geschlecht und Ethnie sind unvollständig dokumentiert.</li><li><strong>Unabhängigkeit der Segmente.</strong> Konfidenzintervalle auf Segmentebene berücksichtigen die Korrelation innerhalb der Aufzeichnungen nicht.</li><li><strong>Geltungsbereich.</strong> Untersucht wurden Vorhofflimmern, Extrasystolen und ihr Typ, Bigeminus und Trigeminus. Die App erkennt keine Herzinfarkte und keine anderen akuten Erkrankungen. Der Typ einer Extrasystole ist eine Schätzung aus einer einzigen Ableitung; supraventrikuläre Einstufungen sind weniger zuverlässig (81 %) als ventrikuläre (97 %).</li><li><strong>Abstimmung der Detektoren für Extrasystolen und Muster.</strong> Die Regel-Schwellenwerte für vorzeitige Schläge wurden an der MIT-BIH Arrhythmia Database entwickelt und unverändert an den beiden anderen Datenbanken überprüft. Die KI wurde nur an der jeweils nicht für das Training verwendeten Datenbank bewertet; die Version in der App ist an allen drei trainiert. Die Schwellenwerte für Bigeminus und Trigeminus wurden an allen drei Datenbanken festgelegt (wenige Parameter), daher können diese Ergebnisse optimistisch sein. Schlagannotationen können Fehler enthalten, und die KI wurde noch nicht an Brustgurt-Aufzeichnungen getestet, die von Kardiologen annotiert wurden.</li><li><strong>Interessenkonflikt.</strong> Der Autor entwickelt und vertreibt die App. Der Analysecode und die Ergebnisse je Aufzeichnung sind auf Anfrage erhältlich, sodass die Ergebnisse unabhängig reproduziert werden können.</li></ul></section><section id="conclusion"><h2><span class="n">7</span>Schlussfolgerung</h2><p>An 2.656 Stunden öffentlicher Referenzaufzeichnungen markierte die On-Device-Analyse von Strap ECG 97,9 % der 30-Sekunden-Segmente mit Vorhofflimmern und 110 von 113 Aufzeichnungen mit VHF, ohne einen einzigen Fehlalarm in 437 Stunden gesunden Rhythmus. Mit der KI in Version 1.10 erkennt die App etwa die Hälfte aller Extrasystolen, fast alle gemeldeten Schläge sind echt, und ventrikuläre Extrasystolen werden zuverlässig erkannt – eine Information, die Ärztinnen und Ärzte nutzen, wenn sie entscheiden, ob weitere Untersuchungen nötig sind. Diese Ergebnisse stützen den Einsatz der App als Werkzeug, um Episoden zu erfassen und eine Aufzeichnung zur Ärztin oder zum Arzt mitzunehmen, nicht als Diagnose. Der nächste Schritt ist ein prospektiver Vergleich mit einem klinischen Holter-EKG bei Personen, die einen Polar H10 tragen.</p></section><section id="regulatory" class="reg"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.561 .859q-1.661 .059-3.184 .723-1.519 .659-2.72 1.812-1.196 1.147-1.919 2.646-.698 1.44-.859 3.081-.039 .278-.039 .879 0 .601 .039 .879 .161 1.641 .859 3.081 .943 2.002 2.71 3.34 1.773 1.338 3.931 1.719 .762 .141 1.621 .141 1.079 0 2.046-.22 .972-.219 1.934-.678 1.801-.884 3.09-2.432 1.289-1.548 1.792-3.491 .42-1.597 .259-3.218-.161-1.621-.859-3.101-.84-1.718-2.315-2.978-1.469-1.26-3.305-1.821-1.441-.44-3.081-.362zM10.942 2.559q1.539 .2 2.847 .971 1.309 .772 2.232 2.012 1.181 1.577 1.44 3.638 .02 .239 .02 .82 0 .581-.02 .82-.2 1.66-1.03 3.042-.83 1.377-2.193 2.32-.678 .478-1.499 .8-.82 .318-1.699 .44-.361 .059-1.04 .059-.679 0-1.04-.059-1.538-.22-2.798-.982-1.26-.761-2.182-1.982-1.182-1.577-1.441-3.638-.019-.239-.019-.82 0-.581 .019-.82 .2-1.602 .957-2.93 .762-1.328 2.046-2.271 .776-.581 1.724-.957 .952-.38 1.894-.463l.362-.04q.136-.019 .678 0 .542 .02 .742 .04zM9.858 5.859q-.258 .039-.459 .24-.297 .302-.219 .722 .078 .42 .459 .601 .141 .058 .361 .058 .361 0 .601-.239 .18-.18 .219-.439 .078-.42-.224-.718-.298-.303-.738-.225zM9.78 9.199q-.361 .122-.542 .44l-.058 .122v3.52q0 .259 .049 .381 .053 .117 .17 .239 .123 .118 .269 .191 .151 .068 .332 .068 .181 0 .327-.068 .152-.073 .269-.191 .122-.122 .171-.239 .053-.122 .053-.381v-3.52l-.058-.122q-.142-.259-.401-.381-.122-.059-.322-.069-.2-.009-.259 .01z" fill="currentColor" /></svg><div><h2>Regulatorischer Status</h2><p>Strap ECG ist kein Medizinprodukt und dient nicht der Diagnose, Behandlung oder Vorbeugung von Krankheiten. Die Analyse erfolgt automatisch und kann fehlerhaft sein; eine Diagnose kann nur eine Ärztin oder ein Arzt stellen. Wenn Sie sich unwohl fühlen, suchen Sie sofort ärztliche Hilfe.</p></div></section><section id="references"><h2>Daten und Literatur</h2><ol class="refs"><li><span>Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. <em>Circulation</em> 2000;101(23):e215–e220.</span></li><li><span>Moody GB, Mark RG. A new method for detecting atrial fibrillation using R-R intervals. <em>Computers in Cardiology</em> 1983;10:227–230. (MIT-BIH Atrial Fibrillation Database)</span></li><li><span>Petrutiu S, Sahakian AV, Swiryn S. Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans. <em>Europace</em> 2007;9:466–470. (Long-Term AF Database)</span></li><li><span>Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. <em>IEEE Eng Med Biol</em> 2001;20(3):45–50.</span></li><li><span>MIT-BIH Normal Sinus Rhythm Database. PhysioNet. doi:10.13026/C2NK5R.</span></li><li><span>Greenwald SD, Patil RS, Mark RG. Improved detection and classification of arrhythmias in noise-corrupted electrocardiograms using contextual information. <em>Computers in Cardiology</em> 1990:461–464. (MIT-BIH Supraventricular Arrhythmia Database)</span></li><li><span>St Petersburg INCART 12-lead Arrhythmia Database. PhysioNet. doi:10.13026/C2V88N.</span></li><li><span>Clifford GD et al. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. <em>Computing in Cardiology</em> 2017;44.</span></li><li><span>Reich C. ECG-DualNet: Atrial fibrillation classification in electrocardiography using deep learning (2021). github.com/ChristophReich1996/ECG_Classification, MIT licence.</span></li></ol></section></article>
+</div></div>
 </main>
-<footer>
- <p>Strap ECG ist kein Medizinprodukt und dient nicht der Diagnose, Behandlung oder Vorbeugung von Krankheiten. Wenn du dich unwohl fühlst, such sofort ärztliche Hilfe.</p>
- <p class="small">Polar und H10 sind Marken der Polar Electro Oy. Strap ECG steht in keiner Verbindung zu Polar und wird von Polar nicht unterstützt. Apple, das Apple Logo, iPhone, iPad und Apple Watch sind Marken der Apple Inc.</p>
- <p class="links"><a href="privacy.html">Datenschutzerklärung</a> · <a href="support.html">Support</a> · <a href="validation.html">Validierungsbericht</a> · © 2026 Strap ECG</p>
-</footer>
-<script>
-document.querySelector('.theme').addEventListener('click',()=>{const r=document.documentElement;
- const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
- const next=dark?'light':'dark';r.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}});
-</script>
+<footer><div class="wrap">
+ <p class="disc"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.561 .859q-1.661 .059-3.184 .723-1.519 .659-2.72 1.812-1.196 1.147-1.919 2.646-.698 1.44-.859 3.081-.039 .278-.039 .879 0 .601 .039 .879 .161 1.641 .859 3.081 .943 2.002 2.71 3.34 1.773 1.338 3.931 1.719 .762 .141 1.621 .141 1.079 0 2.046-.22 .972-.219 1.934-.678 1.801-.884 3.09-2.432 1.289-1.548 1.792-3.491 .42-1.597 .259-3.218-.161-1.621-.859-3.101-.84-1.718-2.315-2.978-1.469-1.26-3.305-1.821-1.441-.44-3.081-.362zM10.942 2.559q1.539 .2 2.847 .971 1.309 .772 2.232 2.012 1.181 1.577 1.44 3.638 .02 .239 .02 .82 0 .581-.02 .82-.2 1.66-1.03 3.042-.83 1.377-2.193 2.32-.678 .478-1.499 .8-.82 .318-1.699 .44-.361 .059-1.04 .059-.679 0-1.04-.059-1.538-.22-2.798-.982-1.26-.761-2.182-1.982-1.182-1.577-1.441-3.638-.019-.239-.019-.82 0-.581 .019-.82 .2-1.602 .957-2.93 .762-1.328 2.046-2.271 .776-.581 1.724-.957 .952-.38 1.894-.463l.362-.04q.136-.019 .678 0 .542 .02 .742 .04zM9.858 5.859q-.258 .039-.459 .24-.297 .302-.219 .722 .078 .42 .459 .601 .141 .058 .361 .058 .361 0 .601-.239 .18-.18 .219-.439 .078-.42-.224-.718-.298-.303-.738-.225zM9.78 9.199q-.361 .122-.542 .44l-.058 .122v3.52q0 .259 .049 .381 .053 .117 .17 .239 .123 .118 .269 .191 .151 .068 .332 .068 .181 0 .327-.068 .152-.073 .269-.191 .122-.122 .171-.239 .053-.122 .053-.381v-3.52l-.058-.122q-.142-.259-.401-.381-.122-.059-.322-.069-.2-.009-.259 .01z" fill="currentColor" /></svg><span>Strap ECG ist kein Medizinprodukt und dient nicht der Diagnose, Behandlung oder Vorbeugung von Krankheiten. Wenn Sie sich unwohl fühlen, suchen Sie sofort ärztliche Hilfe.</span></p>
+ <p class="tm">Polar und H10 sind Marken der Polar Electro Oy. Strap ECG steht in keiner Verbindung zu Polar und wird von Polar nicht unterstützt. Apple, das Apple Logo, iPhone, iPad und Apple Watch sind Marken der Apple Inc.</p>
+ <div class="fbar">
+  <a class="logo" href="index.html"><img src="../assets/icon-64.png" alt="" width="28" height="28">Strap ECG</a>
+  <nav aria-label="Footer"><a href="privacy.html">Datenschutzerklärung</a><a href="support.html">Support</a><a href="validation.html">Validierungsbericht</a><span>© 2026 Strap ECG</span></nav>
+ </div>
+</div></footer>
+<script src="../site.js"></script>
 </body>
 </html>
