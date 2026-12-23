@@ -2,7 +2,7 @@
 :root{
   --ink:#0C1E33;--text2:#45566A;--text3:#6A798B;--line:#DAE1E8;--surface:#FFFFFF;--surface2:#F3F6F9;
   --navy:#0B2A4A;--brand:#C8283C;--gridMinor:#F8DDE0;--gridMajor:#EDB4BA;
-  --ok:#1E9E57;--minor:#D9A400;--warn:#E8791A;--alert:#D2312F;--accent:#0B2A4A;--bezel:#0C1E33;--highlight:#EAF1F8;
+  --ok:#1E9E57;--mostly:#8CCB74;--minor:#D9A400;--warn:#E8791A;--alert:#D2312F;--accent:#0B2A4A;--bezel:#0C1E33;--highlight:#EAF1F8;
   --onnavy:#FFFFFF;--onnavy2:#C5D3E2;--onnavy3:#9FB6CF;--navyline:#2A4868;--eyebrowNavy:#FF9AA5;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --pad:clamp(20px,8.3vw,120px);--sec:clamp(56px,7vw,96px);
@@ -11,12 +11,12 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ink:#EEF1F5;--text2:#B7BEC7;--text3:#8B939E;--line:#282E36;--surface:#0E1115;--surface2:#14181D;
   --navy:#18212C;--brand:#FF6B7B;--gridMinor:#2A1820;--gridMajor:#5A2731;
-  --ok:#3CCB7F;--minor:#F2C230;--warn:#FF9A3D;--alert:#FF5A57;--accent:#93BDEB;--bezel:#3A424C;--highlight:#1A212A;
+  --ok:#3CCB7F;--mostly:#A9DE93;--minor:#F2C230;--warn:#FF9A3D;--alert:#FF5A57;--accent:#93BDEB;--bezel:#3A424C;--highlight:#1A212A;
   --navyline:#303A46;color-scheme:dark}}
 :root[data-theme="dark"]{
   --ink:#EEF1F5;--text2:#B7BEC7;--text3:#8B939E;--line:#282E36;--surface:#0E1115;--surface2:#14181D;
   --navy:#18212C;--brand:#FF6B7B;--gridMinor:#2A1820;--gridMajor:#5A2731;
-  --ok:#3CCB7F;--minor:#F2C230;--warn:#FF9A3D;--alert:#FF5A57;--accent:#93BDEB;--bezel:#3A424C;--highlight:#1A212A;
+  --ok:#3CCB7F;--mostly:#A9DE93;--minor:#F2C230;--warn:#FF9A3D;--alert:#FF5A57;--accent:#93BDEB;--bezel:#3A424C;--highlight:#1A212A;
   --navyline:#303A46;color-scheme:dark}
 
 *,::before,::after{box-sizing:border-box}
@@ -108,7 +108,7 @@ h1{font-size:clamp(36px,5vw,60px);line-height:1.08;letter-spacing:-1.4px}
 .switch button[aria-checked="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line),0 1px 3px #0C1E331A}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,var(--ok))}
 .switch button:not([aria-checked="true"]) .dot{opacity:.55}
-[data-s="regular"]{--c:var(--ok)}[data-s="early"]{--c:var(--minor)}[data-s="irregular"]{--c:var(--warn)}[data-s="sustained"]{--c:var(--alert)}
+[data-s="regular"]{--c:var(--ok)}[data-s="mostly"]{--c:var(--mostly)}[data-s="early"]{--c:var(--minor)}[data-s="irregular"]{--c:var(--warn)}[data-s="sustained"]{--c:var(--alert)}
 @media (pointer:coarse){.switch button{min-height:44px}}
 @media (max-width:760px){.switch{flex-wrap:wrap}.switch button{flex:1 1 40%;justify-content:center}}
 @media (max-width:640px){.switch{width:100%}.switch button{flex:1 1 40%;justify-content:center;padding:6px 8px;font-size:12.5px;gap:6px}}
@@ -260,7 +260,7 @@ h1{font-size:clamp(36px,5vw,60px);line-height:1.08;letter-spacing:-1.4px}
 .scale b{flex:0 0 260px;font-size:18px;font-weight:600}
 .scale span{color:var(--text2);font-size:16px}
 .foot{font-size:15px;line-height:23px;color:var(--text3)}
-@media (max-width:640px){.scale li{flex-wrap:wrap;gap:4px 12px}.scale b{flex:1 1 60%}.scale span{flex:1 1 100%;padding-left:26px}}
+@media (max-width:640px){.scale li{flex-wrap:wrap;gap:4px 12px}.scale b{flex:1 1 60%}.scale span:not(.dot){flex:1 1 100%;padding-left:26px}}
 
 /* --- validace (tmavá) --- */
 .figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--navyline);border-bottom:1px solid var(--navyline)}
@@ -557,3 +557,37 @@ footer .tm{font-size:14px;line-height:21px;color:#A9BBD0;max-width:900px}
 @media (max-width:800px){.dcontact{grid-template-columns:1fr}}
 .refs li span,.report p,.report li{overflow-wrap:anywhere}.refs li span{min-width:0}
 .util,.nav{padding-inline:max(var(--pad),calc((100% - 1200px)/2))}
+
+/* statistika: dva telefony vedle sebe, druhý posunutý níž */
+.shots2{display:flex;align-items:flex-start;gap:24px;flex:none}
+.shots2 .shot{width:250px}
+.shots2 .shot+.shot{margin-top:48px}
+@media (max-width:1100px){.shots2 .shot{width:210px}}
+@media (max-width:640px){.shots2{gap:12px;width:100%;justify-content:center}.shots2 .shot{width:calc(50% - 6px);max-width:220px;border-width:4px;border-radius:28px}.shots2 .shot+.shot{margin-top:28px}}
+
+/* --- japonština: systémové japonské písmo (latinka a číslice zůstávají Plex), vyšší řádky, lámání po frázích --- */
+html:lang(ja){
+  --jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",YuGothic,Meiryo;
+  --sans:"IBM Plex Sans",var(--jp),system-ui,sans-serif;--mono:"IBM Plex Mono",var(--jp),ui-monospace,monospace;
+  word-break:normal;word-break:auto-phrase;line-break:strict}
+html:lang(ja) body{line-height:1.75}
+html:lang(ja) :is(.phone,.wmock){font-family:Inter,var(--jp),system-ui,sans-serif;line-height:1.35}
+html:lang(ja) :is(h1,h2,h3){letter-spacing:0}
+html:lang(ja) h1{font-size:clamp(30px,4.2vw,50px);line-height:1.3}
+html:lang(ja) .rhead h1{font-size:clamp(28px,3.7vw,46px);line-height:1.3}
+html:lang(ja) h2{font-size:clamp(25px,2.9vw,35px);line-height:1.4}
+html:lang(ja) :is(.watch,.privacy,.report) h2{font-size:26px;line-height:1.4}
+html:lang(ja) .strip h2{font-size:24px}
+html:lang(ja) .reg h2{font-size:18px;line-height:1.5}
+html:lang(ja) .toc h2{font-size:12px;line-height:1.5}
+html:lang(ja) :is(.steps,.report) h3{line-height:1.45}
+html:lang(ja) .steps h3{font-size:21px}
+html:lang(ja) :is(.ftile,.limits) h3{font-size:18px;line-height:1.5}
+html:lang(ja) :is(.hero,.rhead) .sub{font-size:18px;line-height:1.75}
+html:lang(ja) :is(.lead,.expl,.steps p,.facts p,.note,.foot,.figs span,.vdetail p,.ftile p,.fp-txt>p,.limits p,.watch p,.privacy>p,.fit li,.nostrap p,.maker p,.faq-list p,.disc,footer .tm,.report,.levels span:last-child,.reg p,.dsteps p,.dpoints p,.tnote){line-height:1.75}
+html:lang(ja) .eyebrow{line-height:1.5}
+html:lang(ja) .blist li::before{top:12px}
+html:lang(ja) em{font-style:normal;font-weight:600}
+html:lang(ja) :is(.report p,.report li,.watch p){word-break:normal}
+html:lang(ja) .util a{white-space:nowrap}
+@media (min-width:641px){html:lang(ja) .watch{gap:20px;padding-inline:20px}html:lang(ja) .watch h2{font-size:23px}}
